@@ -1,125 +1,17 @@
-/* Borger FAQ */
-.borger-faq {
-  padding: 62px 0 48px;
-  background: var(--white);
-}
-
-.borger-faq__container {
-  max-width: 1000px;
-}
-
-.borger-faq h2 {
-  margin-bottom: 22px;
-}
-
-.borger-faq__item {
-  border-bottom: 1px solid #dfe6ef;
-}
-
-.borger-faq__item summary {
-  position: relative;
-  display: flex;
-  min-height: 58px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 34px 14px 0;
-  cursor: pointer;
-  list-style: none;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.borger-faq__item summary::-webkit-details-marker {
-  display: none;
-}
-
-.borger-faq__item summary::after {
-  position: absolute;
-  top: 50%;
-  right: 4px;
-  color: var(--muted);
-  font-size: 23px;
-  font-weight: 400;
-  line-height: 1;
-  content: "+";
-  transform: translateY(-50%);
-}
-
-.borger-faq__item[open] summary::after {
-  content: "−";
-}
-
-.borger-faq__item[open] > summary {
-  color: var(--blue);
-}
-
-.borger-faq__item summary:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-}
-
-.borger-faq__item p {
-  max-width: 78ch;
-  margin: 0;
-  padding: 0 36px 20px 0;
-  line-height: 1.65;
-}
-
-.borger-downloads {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 48px;
-}
-
-.borger-downloads a,
-.borger-downloads img {
-  display: block;
-}
-
-.borger-downloads img {
-  width: 120px;
-  height: 40px;
-  object-fit: contain;
-}
-
-@media (max-width: 640px) {
-  .borger-faq {
-    padding-block: 42px;
-  }
-
-  .borger-faq__item summary {
-    min-height: 56px;
-    font-size: 15px;
-  }
-
-  .borger-downloads {
-    gap: 12px;
-    margin-top: 36px;
-  }
-}
-
-
-/* Læge- og klinikpersonale-FAQ */
-.laege-faq,
-.klinikpersonale-faq {
+.faq-section {
   padding-block: clamp(44px, 7vw, 88px);
   background-color: var(--white);
 }
 
-.laege-faq h2,
-.klinikpersonale-faq h2 {
+.faq-section h2 {
   margin-bottom: 12px;
 }
 
-.laege-faq-punkt,
-.klinikpersonale-faq-punkt {
+.faq-punkt {
   border-bottom: 1px solid #d5d9df;
 }
 
-.laege-faq-punkt summary,
-.klinikpersonale-faq-punkt summary {
+.faq-punkt summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -135,13 +27,11 @@
   cursor: pointer;
 }
 
-.laege-faq-punkt summary::-webkit-details-marker,
-.klinikpersonale-faq-punkt summary::-webkit-details-marker {
+.faq-punkt summary::-webkit-details-marker {
   display: none;
 }
 
-.laege-faq-punkt summary::after,
-.klinikpersonale-faq-punkt summary::after {
+.faq-punkt summary::after {
   flex: 0 0 20px;
   height: 20px;
   color: var(--muted);
@@ -151,40 +41,34 @@
   content: "";
 }
 
-.laege-faq-punkt[open] > summary,
-.klinikpersonale-faq-punkt[open] > summary {
+.faq-punkt[open] > summary {
   color: #3180ED;
 }
 
-.laege-faq-punkt[open] > summary::after,
-.klinikpersonale-faq-punkt[open] > summary::after {
+.faq-punkt[open] > summary::after {
   color: inherit;
   background-size: 20px 1px, 0 0;
 }
 
-.laege-faq-punkt summary:focus-visible,
-.klinikpersonale-faq-punkt summary:focus-visible {
+.faq-punkt summary:focus-visible {
   outline: 2px solid #3180ED;
   outline-offset: 4px;
 }
 
-.laege-faq-punkt p,
-.klinikpersonale-faq-punkt p {
+.faq-punkt p {
   max-width: 70ch;
   margin: 0;
   padding: 0 24px 22px 0;
   font-size: 18px;
 }
 
-.laege-faq-punkt p a,
-.klinikpersonale-faq-punkt p a {
+.faq-punkt p a {
   color: var(--blue-dark);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.laege-faq-appknapper,
-.klinikpersonale-faq-appknapper {
+.faq-downloads {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -193,21 +77,17 @@
   margin-top: clamp(40px, 7vw, 88px);
 }
 
-.laege-faq-appknapper a,
-.klinikpersonale-faq-appknapper a {
+.faq-downloads a {
   display: grid;
   place-items: center;
   min-height: 44px;
 }
 
-.laege-faq-appknapper img,
-.klinikpersonale-faq-appknapper img {
+.faq-downloads img {
   width: 108px;
   height: auto;
 }
 
-
-/* Shared FAQ animation */
 .faq-punkt.animerer {
   overflow: hidden;
 }
@@ -217,9 +97,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .borger-faq__item summary,
-  .laege-faq-punkt summary,
-  .klinikpersonale-faq-punkt summary {
+  .faq-punkt summary {
     transition: color 180ms ease;
   }
 }
