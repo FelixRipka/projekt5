@@ -1,5 +1,5 @@
 function startFaqAnimation() {
-  const spoergsmaal = document.querySelectorAll(".klinikpersonale-faq-punkt");
+  const spoergsmaal = document.querySelectorAll(".faq-punkt");
   const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   spoergsmaal.forEach(punkt => {
@@ -26,10 +26,7 @@ function startFaqAnimation() {
         return;
       }
 
-      // Mål den højde, punktet skal ende på.
       const sluthoejde = punkt.getBoundingClientRect().height;
-
-      // Hold svaret synligt, mens højden animeres ned ved lukning.
       punkt.open = true;
       lukker = !skalAabne;
       punkt.classList.add("animerer");
