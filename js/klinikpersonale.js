@@ -1,4 +1,3 @@
-
 function startFaqAnimation() {
   const spoergsmaal = document.querySelectorAll(".klinikpersonale-faq-punkt");
   const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -55,3 +54,5 @@ function startFaqAnimation() {
     });
   });
 }
+
+startFaqAnimation();

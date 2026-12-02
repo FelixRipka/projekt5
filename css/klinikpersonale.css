@@ -227,3 +227,6 @@
 .klinikpersonale-faq-punkt.animerer summary:focus-visible {
   outline-offset: -2px;
 }
+.klinikpersonale-faq-punkt.animerer {
+  overflow: hidden;
+}
