@@ -241,7 +241,7 @@
 .laege-henvisning-trin {
   --trin-blaa: #3180ED;
   --trin-afstand: 16px;
-  --markoer-midte: 40px;
+  --markoer-midte: 32px;
   --linje-venstre: 16px;
 
   display: grid;
@@ -350,7 +350,7 @@
 
 @media (max-width: 520px) {
   .laege-henvisning-trin {
-    --markoer-midte: 34px;
+    --markoer-midte: 17px;
   }
 
   .laege-henvisning-trin > li {
@@ -492,4 +492,100 @@
   .laege-faq-punkt summary {
     transition: color 180ms ease;
   }
+}
+
+/* Skift mellem appskærme */
+
+.laege-appskift {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-self: center;
+  width: min(100%, 400px);
+  padding-block: 18px;
+}
+
+.laege-appskift-skaerm {
+  grid-area: 1 / 1;
+  place-self: center;
+  width: 42%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  transform: translateX(var(--forskydning, 0%)) scale(0.9);
+  transition: transform 380ms ease-in-out;
+}
+
+.laege-appskift-skaerm[data-placering="venstre"] {
+  --forskydning: -68%;
+}
+
+.laege-appskift-skaerm[data-placering="hoejre"] {
+  --forskydning: 68%;
+}
+
+.laege-appskift-skaerm[aria-pressed="true"] {
+  z-index: 1;
+  transform: translateX(0) scale(1.07);
+}
+
+.laege-appskift-skaerm img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 2.08;
+  object-fit: contain;
+}
+
+.laege-appskift-skaerm:focus-visible {
+  outline: 2px solid #3180ED;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laege-appskift-skaerm {
+    transition: none;
+  }
+}
+
+.laege-appskift-kontrol:not([hidden]) {
+  position: relative;
+  grid-area: 2 / 1;
+  display: grid;
+  justify-items: center;
+  margin-top: 16px;
+}
+
+.laege-appskift-prikker {
+  display: flex;
+}
+
+.laege-appskift-prik {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.laege-appskift-prik::before {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  content: "";
+}
+
+.laege-appskift-prik[aria-pressed="true"]::before {
+  border-color: #3180ED;
+  background-color: #3180ED;
+}
+
+.laege-appskift-kontrol button:focus-visible {
+  outline: 2px solid #3180ED;
+  outline-offset: 2px;
 }

@@ -87,8 +87,6 @@ function startHenvisningsAnimation() {
   trin.forEach(element => observer.observe(element));
 }
 
-startEffektTaellere();
-startHenvisningsAnimation();
 function startFaqAnimation() {
   const spoergsmaal = document.querySelectorAll(".laege-faq-punkt");
   const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -146,4 +144,86 @@ function startFaqAnimation() {
   });
 }
 
+function startAppskift() {
+  const appskift = document.querySelector(".laege-appskift");
+
+  if (!appskift) {
+    return;
+  }
+
+  const skaerme = Array.from(appskift.querySelectorAll(".laege-appskift-skaerm"));
+  const prikker = Array.from(appskift.querySelectorAll(".laege-appskift-prik"));
+  const kontrol = appskift.querySelector(".laege-appskift-kontrol");
+  const placeringer = ["midte", "hoejre", "venstre"];
+
+  if (!kontrol || skaerme.length !== placeringer.length || prikker.length !== skaerme.length) {
+    return;
+  }
+
+  const antal = skaerme.length;
+  const kanObservere = "IntersectionObserver" in window;
+  const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const startindeks = skaerme.findIndex(
+    skaerm => skaerm.getAttribute("aria-pressed") === "true"
+  );
+
+  let aktiv = Math.max(0, startindeks);
+  let synlig = !kanObservere;
+  let timer;
+
+  function visSkaerm(indeks) {
+    aktiv = indeks;
+
+    skaerme.forEach((skaerm, i) => {
+      const placering = (i - aktiv + antal) % antal;
+      const erAktiv = String(i === aktiv);
+
+      skaerm.dataset.placering = placeringer[placering];
+      skaerm.setAttribute("aria-pressed", erAktiv);
+      prikker[i].setAttribute("aria-pressed", erAktiv);
+    });
+  }
+
+  function opdaterLoop() {
+    window.clearInterval(timer);
+
+    if (synlig && !document.hidden && !reduceretBevaegelse.matches) {
+      timer = window.setInterval(() => {
+  visSkaerm((aktiv + 1) % antal);
+}, 2500);
+    }
+  }
+
+  function vaelgSkaerm(indeks) {
+    visSkaerm(indeks);
+    opdaterLoop();
+  }
+
+  skaerme.forEach((skaerm, indeks) => {
+    skaerm.addEventListener("click", () => vaelgSkaerm(indeks));
+    prikker[indeks].addEventListener("click", () => vaelgSkaerm(indeks));
+  });
+
+  if (kanObservere) {
+    const synligGraense = 0.25;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      synlig = entry.intersectionRatio >= synligGraense;
+      opdaterLoop();
+    }, { threshold: synligGraense });
+
+    observer.observe(appskift);
+  }
+
+  document.addEventListener("visibilitychange", opdaterLoop);
+  reduceretBevaegelse.addEventListener("change", opdaterLoop);
+
+  kontrol.hidden = false;
+  visSkaerm(aktiv);
+  opdaterLoop();
+}
+
+startEffektTaellere();
+startHenvisningsAnimation();
 startFaqAnimation();
+startAppskift();

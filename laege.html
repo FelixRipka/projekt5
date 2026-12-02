@@ -104,12 +104,51 @@
             </p>
           </div>
 
-          <img
-            class="laege-vaerktoej-billede"
-            src="files/selfback-tre-skaerme.png"
-            alt="SelfBack-appen vist på en telefon"
-            loading="lazy"
-          >
+          <div class="laege-appskift" role="group" aria-label="Vælg en skærm fra SelfBack-appen">
+            <button
+              class="laege-appskift-skaerm"
+              type="button"
+              data-placering="venstre"
+              aria-label="Dagligt skridtmål"
+              aria-pressed="false"
+            >
+              <img src="files/stepsmobil.png" alt="">
+            </button>
+
+            <button
+              class="laege-appskift-skaerm"
+              type="button"
+              data-placering="midte"
+              aria-label="Program"
+              aria-pressed="true"
+            >
+              <img src="files/planmobil.png" alt="">
+            </button>
+
+            <button
+              class="laege-appskift-skaerm"
+              type="button"
+              data-placering="hoejre"
+              aria-label="Øvelser"
+              aria-pressed="false"
+            >
+              <img src="files/programmobil.png" alt="">
+            </button>
+
+            <div class="laege-appskift-kontrol" role="group" aria-label="Styr appvisningen" hidden>
+              <div class="laege-appskift-prikker" role="group" aria-label="Vælg appskærm">
+                <button type="button" class="laege-appskift-prik" data-skaerm="0"
+                  aria-label="Vis dagligt skridtmål" aria-pressed="false"></button>
+
+                <button type="button" class="laege-appskift-prik" data-skaerm="1"
+                  aria-label="Vis program" aria-pressed="true"></button>
+
+                <button type="button" class="laege-appskift-prik" data-skaerm="2"
+                  aria-label="Vis øvelser" aria-pressed="false"></button>
+              </div>
+
+            </div>
+          </div>
         </div>
       </section>
 
@@ -137,112 +176,116 @@
           </ul>
         </div>
       </section>
+
       <section class="laege-henvisning" aria-labelledby="laege-henvisning-titel">
-  <div class="container laege-henvisning-indhold">
-    <div class="laege-ce">
-      <h2>CE-mærkning og godkendelser</h2>
+        <div class="container laege-henvisning-indhold">
+          <div class="laege-ce">
+            <h2>CE-mærkning og godkendelser</h2>
 
-      <p>
-        SelfBack er en CE-mærket medicinsk app og vurderet af Lægemiddelstyrelsens App Nævn. Det betyder, at løsningen lever op til gældende krav for sikkerhed, kvalitet og klinisk anvendelse. Derfor kan I trygt henvise patienter til SelfBack og hjælpe dem godt i gang.
-      </p>
+            <p>
+              SelfBack er en CE-mærket medicinsk app og vurderet af Lægemiddelstyrelsens App Nævn.
+              Det betyder, at løsningen lever op til gældende krav for sikkerhed, kvalitet og klinisk anvendelse.
+              Derfor kan I trygt henvise patienter til SelfBack og hjælpe dem godt i gang.
+            </p>
 
-      <img
-        class="laege-ce-illustration"
-        src="files/damemedtommelop.png"
-        alt=""
-        loading="lazy"
-      >
-    </div>
-
-    <div class="laege-henvisning-guide">
-      <h2 id="laege-henvisning-titel">Sådan henviser du til SelfBack</h2>
-
-      <ol class="laege-henvisning-trin" role="list">
-        <li>
-          <span class="laege-henvisning-nummer" aria-hidden="true">1</span>
-          <div class="laege-henvisning-kort">
-            <h3>Vurder patientens behov</h3>
-            <p>Overvej, om SelfBack kan være relevant for patienten med lænderygsmerter.</p>
+            <img
+              class="laege-ce-illustration"
+              src="files/damemedtommelop.png"
+              alt=""
+              loading="lazy"
+            >
           </div>
-        </li>
 
-        <li>
-          <span class="laege-henvisning-nummer" aria-hidden="true">2</span>
-          <div class="laege-henvisning-kort">
-            <h3>Introducér SelfBack</h3>
-            <p>Fortæl patienten om appen og dens mulighed for digital selvhjælp.</p>
+          <div class="laege-henvisning-guide">
+            <h2 id="laege-henvisning-titel">Sådan henviser du til SelfBack</h2>
+
+            <ol class="laege-henvisning-trin" role="list">
+              <li>
+                <span class="laege-henvisning-nummer" aria-hidden="true">1</span>
+                <div class="laege-henvisning-kort">
+                  <h3>Vurder patientens behov</h3>
+                  <p>Overvej, om SelfBack kan være relevant for patienten med lænderygsmerter.</p>
+                </div>
+              </li>
+
+              <li>
+                <span class="laege-henvisning-nummer" aria-hidden="true">2</span>
+                <div class="laege-henvisning-kort">
+                  <h3>Introducér SelfBack</h3>
+                  <p>Fortæl patienten om appen og dens mulighed for digital selvhjælp.</p>
+                </div>
+              </li>
+
+              <li>
+                <span class="laege-henvisning-nummer" aria-hidden="true">3</span>
+                <div class="laege-henvisning-kort">
+                  <h3>Henvis patienten</h3>
+                  <p>Henvis patienten til SelfBack gennem den gældende henvisningsprocedure.</p>
+                </div>
+              </li>
+
+              <li>
+                <span class="laege-henvisning-nummer" aria-hidden="true">4</span>
+                <div class="laege-henvisning-kort">
+                  <h3>Patienten kommer i gang</h3>
+                  <p>Patienten får adgang til appen gennem MinLæge og får en aktiveringskode og kan begynde sit digitale forløb.</p>
+                </div>
+              </li>
+            </ol>
           </div>
-        </li>
+        </div>
+      </section>
 
-        <li>
-          <span class="laege-henvisning-nummer" aria-hidden="true">3</span>
-          <div class="laege-henvisning-kort">
-            <h3>Henvis patienten</h3>
-            <p>Henvis patienten til SelfBack gennem den gældende henvisningsprocedure.</p>
+      <section class="laege-faq" aria-labelledby="laege-faq-titel">
+        <div class="container">
+          <h2 id="laege-faq-titel">Ofte stillede spørgsmål</h2>
+
+          <details class="laege-faq-punkt">
+            <summary>Hvordan foregår henvendelsen?</summary>
+            <p>
+              Hvis klinikken tilbyder SelfBack, følger I klinikkens procedure
+              for at give patienten adgang til appen.
+            </p>
+          </details>
+
+          <details class="laege-faq-punkt">
+            <summary>Hvem kan henvises til SelfBack?</summary>
+            <p>
+              SelfBack er målrettet voksne med uspecifikke lænderygsmerter.
+              Lægen vurderer, om appen er relevant som supplement til patientens behandling.
+            </p>
+          </details>
+
+          <details class="laege-faq-punkt">
+            <summary>Hvor finder jeg dokumentationen?</summary>
+            <p>
+              Læs <a href="https://pubmed.ncbi.nlm.nih.gov/34338710/">det randomiserede studie af SelfBack</a>
+              for at se, hvordan appen blev undersøgt, og hvilke resultater studiet fandt.
+            </p>
+          </details>
+
+          <details class="laege-faq-punkt">
+            <summary>Hvor kan jeg læse mere om SelfBack?</summary>
+            <p>
+              Se <a href="https://www.sundhed.dk/borger/sygdom-og-behandling/om-sundhedsvaesenet/anbefalede-sundhedsapps/selfback/">SelfBack på sundhed.dk</a>
+              for information om appens funktioner, målgruppe og adgang.
+            </p>
+          </details>
+
+          <div class="laege-faq-appknapper">
+            <a href="https://apps.apple.com/dk/app/selfback/id1599252333">
+              <img src="files/appstore-button.png" alt="Hent SelfBack i App Store" loading="lazy">
+            </a>
+
+            <a href="https://play.google.com/store/apps/details?id=dk.selfback.selfback">
+              <img src="files/googleplay-button.png" alt="Hent SelfBack på Google Play" loading="lazy">
+            </a>
           </div>
-        </li>
-
-        <li>
-          <span class="laege-henvisning-nummer" aria-hidden="true">4</span>
-          <div class="laege-henvisning-kort">
-            <h3>Patienten kommer i gang</h3>
-            <p>Patienten får adgang til appen gennem MinLæge og får en aktiveringskode og kan begynde sit digitale forløb.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-<section class="laege-faq" aria-labelledby="laege-faq-titel">
-  <div class="container">
-    <h2 id="laege-faq-titel">Ofte stillede spørgsmål</h2>
-
-    <details class="laege-faq-punkt">
-      <summary>Hvordan foregår henvendelsen?</summary>
-      <p>
-        Hvis klinikken tilbyder SelfBack, følger I klinikkens procedure
-        for at give patienten adgang til appen.
-      </p>
-    </details>
-
-    <details class="laege-faq-punkt">
-      <summary>Hvem kan henvises til SelfBack?</summary>
-      <p>
-        SelfBack er målrettet voksne med uspecifikke lænderygsmerter.
-        Lægen vurderer, om appen er relevant som supplement til patientens behandling.
-      </p>
-    </details>
-
-    <details class="laege-faq-punkt">
-      <summary>Hvor finder jeg dokumentationen?</summary>
-      <p>
-        Læs <a href="https://pubmed.ncbi.nlm.nih.gov/34338710/">det randomiserede studie af SelfBack</a>
-        for at se, hvordan appen blev undersøgt, og hvilke resultater studiet fandt.
-      </p>
-    </details>
-
-    <details class="laege-faq-punkt">
-      <summary>Hvor kan jeg læse mere om SelfBack?</summary>
-      <p>
-        Se <a href="https://www.sundhed.dk/borger/sygdom-og-behandling/om-sundhedsvaesenet/anbefalede-sundhedsapps/selfback/">SelfBack på sundhed.dk</a>
-        for information om appens funktioner, målgruppe og adgang.
-      </p>
-    </details>
-
-    <div class="laege-faq-appknapper">
-      <a href="https://apps.apple.com/dk/app/selfback/id1599252333">
-        <img src="files/appstore-button.png" alt="Hent SelfBack i App Store" loading="lazy">
-      </a>
-
-      <a href="https://play.google.com/store/apps/details?id=dk.selfback.selfback">
-        <img src="files/googleplay-button.png" alt="Hent SelfBack på Google Play" loading="lazy">
-      </a>
-    </div>
-  </div>
-</section>
+        </div>
+      </section>
     </main>
 
-<footer class="site-footer">
+    <footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-brand">
           <a class="brand brand-light" href="index.html">
