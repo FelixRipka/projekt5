@@ -195,21 +195,23 @@
     margin-top: 32px;
   }
 }
+
 /* CE-mærkning og henvisning */
 
 .laege-henvisning {
-  padding-top: clamp(40px, 6vw, 80px);
+  padding-top: clamp(44px, 7vw, 88px);
   background-color: var(--light);
 }
 
 .laege-henvisning-indhold {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(32px, 6vw, 80px);
+  gap: clamp(32px, 5vw, 68px);
 }
 
 .laege-henvisning h2 {
-  margin-bottom: 28px;
+  margin-bottom: clamp(24px, 3vw, 36px);
+  font-size: clamp(24px, 2.5vw, 32px);
 }
 
 .laege-ce {
@@ -220,7 +222,9 @@
 
 .laege-ce p {
   max-width: 46ch;
-  margin: 0 0 32px;
+  margin: 0 0 36px;
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 .laege-ce-illustration {
@@ -231,108 +235,143 @@
 }
 
 .laege-henvisning-guide {
-  padding-bottom: 40px;
+  padding-bottom: clamp(32px, 5vw, 54px);
 }
 
 .laege-henvisning-trin {
-  --grafikbredde: 128px;
-  --nummerplacering: 74%;
-  position: relative;
+  --trin-blaa: #3180ED;
+  --trin-afstand: 16px;
+  --markoer-midte: 40px;
+  --linje-venstre: 16px;
+
   display: grid;
-  grid-auto-rows: 1fr;
-  gap: 14px;
+  gap: var(--trin-afstand);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.laege-henvisning-trin::before {
+.laege-henvisning-trin > li {
+  position: relative;
+  padding-left: 84px;
+}
+
+/* Linjen forbinder dette trins markør med den næste. */
+.laege-henvisning-trin > li:not(:last-child)::before {
   position: absolute;
-  inset: 0 auto 0 0;
-  z-index: 1;
-  width: var(--grafikbredde);
-  background: url("../files/trinfraettilfire.svg") center / 100% 100% no-repeat;
-  pointer-events: none;
+  top: var(--markoer-midte);
+  bottom: calc(0px - var(--trin-afstand) - var(--markoer-midte));
+  left: var(--linje-venstre);
+  width: 2px;
+  transform: translateX(-50%);
+  background-color: var(--trin-blaa);
   content: "";
 }
 
-.laege-henvisning-trin li {
-  position: relative;
-  display: grid;
-  padding-left: calc(var(--grafikbredde) - 42px);
+.laege-henvisning-trin > li::after {
+  position: absolute;
+  z-index: 1;
+  top: var(--markoer-midte);
+  left: var(--linje-venstre);
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--light);
+  border-radius: 50%;
+  outline: 1px solid var(--trin-blaa);
+  background-color: var(--trin-blaa);
+  content: "";
 }
 
 .laege-henvisning-nummer {
   position: absolute;
   z-index: 2;
-  top: 50%;
-  left: calc(var(--grafikbredde) * 0.74);
-  transform: translate(-50%, -50%);
+  top: var(--markoer-midte);
+  left: 52px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background-color: var(--trin-blaa);
   color: var(--white);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1;
 }
 
+.laege-henvisning-nummer::before {
+  position: absolute;
+  top: 50%;
+  right: calc(100% - 3px);
+  transform: translateY(-50%);
+  border-top: 6px solid transparent;
+  border-right: 14px solid var(--trin-blaa);
+  border-bottom: 6px solid transparent;
+  content: "";
+}
+
 .laege-henvisning-kort {
-  padding: 14px 16px 14px 58px;
+  min-height: 80px;
+  padding: 14px 18px 16px 50px;
   border-radius: 8px;
   background-color: var(--white);
   box-shadow: 0 2px 6px rgba(34, 45, 61, 0.12);
 }
 
 .laege-henvisning-kort h3 {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-size: 20px;
+  line-height: 1.2;
 }
 
 .laege-henvisning-kort p {
   margin: 0;
-<<<<<<< Updated upstream
-=======
   font-size: 18px;
->>>>>>> Stashed changes
+  line-height: 1.4;
+}
+
+@media (min-width: 851px) {
+  .laege-ce-illustration {
+    transform: translateX(-24px);
+  }
 }
 
 @media (max-width: 850px) {
   .laege-henvisning-indhold {
     grid-template-columns: 1fr;
   }
+
+  .laege-ce-illustration {
+    width: min(65%, 240px);
+  }
 }
 
 @media (max-width: 520px) {
-  .laege-ce-illustration {
-    width: min(65%, 220px);
-  }
-
   .laege-henvisning-trin {
-    grid-auto-rows: auto;
+    --markoer-midte: 34px;
   }
 
-  .laege-henvisning-trin::before {
-    display: none;
-  }
-
-  .laege-henvisning-trin li {
+  .laege-henvisning-trin > li {
     padding-left: 0;
   }
 
-  .laege-henvisning-nummer {
-    display: grid;
-    place-items: center;
-    top: 14px;
-    left: 12px;
-    width: 32px;
-    height: 32px;
-    transform: none;
-    border-radius: 50%;
-    background-color: #3180ED;
-    font-size: 16px;
+  .laege-henvisning-trin > li:not(:last-child)::before,
+  .laege-henvisning-trin > li::after,
+  .laege-henvisning-nummer::before {
+    display: none;
   }
-}
-@media (min-width: 851px) {
-  .laege-ce-illustration {
-    transform: translateX(-24px);
+
+  .laege-henvisning-nummer {
+    left: 12px;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .laege-henvisning-kort {
+    padding-left: 58px;
   }
 }
 
@@ -348,6 +387,7 @@
     opacity: 1;
   }
 }
+
 /* Ofte stillede spørgsmål */
 
 .laege-faq {
