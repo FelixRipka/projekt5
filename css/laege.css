@@ -1,4 +1,6 @@
-.laege-intro { --subpage-hero-image: url("../files/hero-billede.png"); }
+.laege-intro {
+  --subpage-hero-image: url("../files/laege-hero.jpg");
+}
 
 .laege-fordele {
   padding-block: clamp(36px, 6vw, 76px);
