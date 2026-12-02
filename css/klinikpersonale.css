@@ -67,9 +67,11 @@
 
 /* SVG OG TAL */
 
+/* Tilpasset mockuppen: smallere tidslinje, centrering over kortene og større trin-tal. */
 .clinic-process__visual {
     position: relative;
-    width: 100%;
+    width: 90.5%;
+    margin: 0 auto 25px;
 }
 
 .clinic-process__visual img {
@@ -83,7 +85,7 @@
     top: 77.5%;
     transform: translate(-50%, -50%);
     color: white;
-    font-size: 19px;
+    font-size: clamp(24px, 2.2vw, 32px);
     font-weight: 700;
     z-index: 2;
 }
