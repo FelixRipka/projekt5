@@ -1,35 +1,282 @@
+
 <!doctype html>
 <html lang="da">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SelfBack | Borger</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/borger.css">
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container navbar">
-        <a class="brand" href="index.html" aria-label="SelfBack forsiden"><img src="files/selfback-logo.svg" alt=""></a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Åbn menu"><span></span><span></span><span></span></button>
-        <nav id="main-navigation" class="nav-links" aria-label="Hovednavigation">
-          <a href="index.html">Forside</a><a class="active" href="borger.html">Borger</a><a href="klinikpersonale.html">Klinikpersonale</a><a href="laege.html">Læge</a>
-        </nav>
-      </div>
-    </header>
-    <main>
-      <section class="subpage-hero">
-        <div class="container subpage-grid">
-          <div><p class="eyebrow">Til borgeren</p><h1>Selvhjælp til bedre rygfunktion</h1><p>Få en digital vejledning, der hjælper dig med at forstå og håndtere dine rygsmerter i hverdagen.</p><a class="button" href="#">Få mere at vide</a></div>
-          <div class="subpage-placeholder"><img src="files/person-borger.png" alt="Illustration til borger"></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Læs om SelfBack, et digitalt forløb med øvelser, viden og redskaber til at håndtere lænderygsmerter.">
+  <title>SelfBack | Borger</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/borger.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="index.html" aria-label="SelfBack forsiden">
+        <img src="files/selfback-logo.svg" alt="SelfBack">
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Åbn menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="main-navigation" class="nav-links" aria-label="Hovednavigation">
+        <a href="index.html">Forside</a>
+        <a class="active" href="borger.html" aria-current="page">Borger</a>
+        <a href="klinikpersonale.html">Klinikpersonale</a>
+        <a href="laege.html">Praktiserende læge</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="borger-hero" aria-labelledby="borger-hero-title">
+      <div class="container borger-hero__grid">
+
+        <div class="borger-hero__content">
+          <h1 id="borger-hero-title">Har du rygsmerter?</h1>
+
+          <p>
+            SelfBack er en app til dig, der gerne vil lære at håndtere dine
+            rygsmerter selv. Appen er udviklet i samarbejde med forskere og
+            giver dig redskaber til at arbejde med dine smerter i hverdagen.
+          </p>
         </div>
-      </section>
-      <section class="content-section"><div class="container"><h2>Sådan kan SelfBack hjælpe</h2><p>Tilføj siden indhold her.</p></div></section>
-    </main>
-    <footer class="site-footer"><div class="container footer-grid footer-simple"><a class="brand brand-light" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>SelfBack</span></a></div></footer>
-    <script src="js/main.js"></script>
-  </body>
+
+        <div class="borger-hero__phone" aria-hidden="true">
+          <img src="files/iphone-billede-transparent.png" alt="">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SÅDAN HJÆLPER SELFBACK -->
+    <section class="borger-help" aria-labelledby="borger-help-title">
+      <div class="container borger-help__grid">
+
+        <div class="borger-help__features">
+
+          <article class="borger-feature">
+            <span class="borger-feature__icon">
+              <img src="files/haandvaegt.svg" alt="">
+            </span>
+            <div>
+              <h3>Øvelser</h3>
+              <p>Daglige øvelser tilpasset dine personlige behov</p>
+            </div>
+          </article>
+
+          <article class="borger-feature">
+            <span class="borger-feature__icon">
+              <img src="files/bog.svg" alt="">
+            </span>
+            <div>
+              <h3>Viden</h3>
+              <p>Lær mere om rygsmerter og forstå din krop</p>
+            </div>
+          </article>
+
+          <article class="borger-feature">
+            <span class="borger-feature__icon">
+              <img src="files/hjerte.svg" alt="">
+            </span>
+            <div>
+              <h3>Selvhjælp</h3>
+              <p>Redskaber til at håndtere dine smerter selv</p>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="borger-help__text">
+          <h2 id="borger-help-title">Sådan fungerer SelfBack</h2>
+
+          <p>
+            SelfBack hjælper dig med at arbejde med dine rygsmerter gennem et
+            digitalt forløb med individuelt tilpassede øvelser, information
+            og redskaber til selvhjælp.
+          </p>
+
+          <img
+            class="borger-help__illustration"
+            src="files/person-borger.png"
+            alt="Illustration af en person med rygsmerter"
+            loading="lazy"
+          >
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ADGANG TIL SELFBACK -->
+    <section class="borger-access" aria-labelledby="borger-access-title">
+      <div class="container borger-access__grid">
+
+        <div class="borger-access__intro">
+          <h2 id="borger-access-title">Sådan får du adgang til SelfBack</h2>
+
+          <p>
+            Gennemgå træningen og følg med i din udvikling gennem SelfBack.
+            Få et bedre overblik over din proces og dine fremskridt undervejs.
+          </p>
+
+          <img
+            src="files/selfback-tre-skaerme.png"
+            alt="SelfBack vist på tre smartphones"
+            loading="lazy"
+          >
+        </div>
+
+        <ol class="borger-steps">
+
+          <li class="borger-step">
+            <span class="borger-step__number">1</span>
+            <div class="borger-step__card">
+              <h3>Tal med din læge</h3>
+              <p>Spørg, om SelfBack er en mulighed for dig</p>
+            </div>
+          </li>
+
+          <li class="borger-step">
+            <span class="borger-step__number">2</span>
+            <div class="borger-step__card">
+              <h3>Bliv henvist</h3>
+              <p>Din læge kan henvise dig til appen</p>
+            </div>
+          </li>
+
+          <li class="borger-step">
+            <span class="borger-step__number">3</span>
+            <div class="borger-step__card">
+              <h3>Kom i gang med appen</h3>
+              <p>Opret bruger og begynd forløbet</p>
+            </div>
+          </li>
+
+          <li class="borger-step">
+            <span class="borger-step__number">4</span>
+            <div class="borger-step__card">
+              <h3>Følg din udvikling</h3>
+              <p>Følg med i din proces og dine fremskridt</p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="borger-faq" aria-labelledby="borger-faq-title">
+      <div class="container borger-faq__container">
+
+        <h2 id="borger-faq-title">Ofte stillede spørgsmål</h2>
+
+        <details class="borger-faq__item">
+          <summary>Hvordan får jeg adgang til SelfBack?</summary>
+          <p>
+            Tal med din læge og spørg, om SelfBack er en mulighed for dig.
+            Din læge kan vejlede dig om adgang og henvisning.
+          </p>
+        </details>
+
+        <details class="borger-faq__item">
+          <summary>Hvad koster det at bruge SelfBack?</summary>
+          <p>
+            Spørg din læge, hvordan adgang til SelfBack foregår,
+            og om der er udgifter forbundet med dit forløb.
+          </p>
+        </details>
+
+        <details class="borger-faq__item">
+          <summary>Er det en godkendt medicinsk app?</summary>
+          <p>
+            SelfBack er CE-mærket som medicinsk app.
+            Tal med din læge, hvis du vil vide mere om,
+            hvad det betyder for dit forløb.
+          </p>
+        </details>
+
+        <details class="borger-faq__item">
+          <summary>Hvor kan jeg læse mere om SelfBack?</summary>
+          <p>
+            Du kan spørge din læge eller besøge SelfBacks øvrige
+            informationssider for at læse mere om appen.
+          </p>
+        </details>
+
+      </div>
+
+      <!-- APP DOWNLOAD -->
+      <div class="borger-downloads" aria-label="Hent SelfBack">
+        <a href="#" aria-label="Download SelfBack i App Store">
+          <img src="files/appstore-button.png" alt="Download på App Store">
+        </a>
+
+        <a href="#" aria-label="Download SelfBack på Google Play">
+          <img src="files/googleplay-button.png" alt="Hent den på Google Play">
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <a class="brand brand-light" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>SelfBack</span>
+        </a>
+
+        <div class="social-links" aria-label="Sociale medier">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X">x</a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Firma</h3>
+        <a href="#">Om SelfBack</a>
+        <a href="#">Kontakt SelfBack</a>
+        <a href="#">Info</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Ressourcer</h3>
+        <a href="#">SelfBack Publikationer</a>
+        <a href="#">Gode Ressourcer</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>App</h3>
+        <a href="#">FAQ</a>
+        <a href="#">Få SelfBack</a>
+        <a href="#">Tilgængelighed</a>
+        <a href="#">Erklæring</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Site</h3>
+        <a href="#">Privatlivspolitik</a>
+        <a href="#">Cookies</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
 </html>
