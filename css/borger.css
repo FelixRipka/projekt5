@@ -1,11 +1,8 @@
 
-/* =========================================
-   BORGER – SELFBACK
-   Følger global.css og fælles design
-========================================= */
+/* Borger-siden bruger farver, fonte og fælles komponenter fra global.css. */
 
 
-/* HERO */
+/* 1. Hero: baggrund, introduktion og appvisning. */
 .borger-hero {
   position: relative;
   min-height: 385px;
@@ -69,9 +66,7 @@
 }
 
 
-/* =========================================
-   2. SELFBACKS FORDELE
-========================================= */
+/* 2. Fordele: ikonbokse, forklarende tekst og yogaillustration. */
 
 .borger-help {
   padding-block: clamp(44px, 6vw, 76px);
@@ -84,8 +79,6 @@
   align-items: start;
   gap: clamp(50px, 7vw, 110px);
 }
-
-/* Venstre side – bokse */
 
 .borger-help__features {
   display: grid;
@@ -103,8 +96,6 @@
   box-shadow: 0 2px 5px rgba(34, 45, 61, 0.1);
 }
 
-/* Runde blå ikoner */
-
 .borger-feature__icon {
   display: grid;
   flex: 0 0 76px;
@@ -121,8 +112,6 @@
   object-fit: contain;
 }
 
-/* Tekst i boksene */
-
 .borger-feature h3 {
   margin: 0 0 7px;
 }
@@ -131,8 +120,6 @@
   margin: 0;
   line-height: 1.4;
 }
-
-/* Højre side – tekst og yoga */
 
 .borger-help__text {
   align-self: start;
@@ -150,8 +137,6 @@
   line-height: 1.5;
 }
 
-/* Yoga-illustration */
-
 .borger-help__illustration {
   display: block;
   width: 100%;
@@ -160,13 +145,12 @@
   margin: 18px auto 0;
   object-fit: contain;
   object-position: center;
+  /* Visuelt større uden at ændre billedets plads i layoutet. */
   transform: scale(1.8);
 }
 
 
-/* =========================================
-   3. ADGANG TIL SELFBACK
-========================================= */
+/* 3. Adgang: introduktion og illustration. */
 
 .borger-access {
   padding-block: clamp(44px, 6vw, 76px);
@@ -203,11 +187,10 @@
 }
 
 
-/* =========================================
-   4. TRINLISTE
-========================================= */
+/* 4. Trinliste: forbindelseslinje, markører, numre og tekstkort. */
 
 .borger-steps {
+  /* Samler afstande og placering, så linje og markører følger trinene. */
   --trin-blaa: #3180ed;
   --trin-afstand: 16px;
   --markoer-midte: 40px;
@@ -226,6 +209,7 @@
 }
 
 .borger-steps > li:not(:last-child)::before {
+  /* Forbind kun de trin, der efterfølges af et nyt trin. */
   position: absolute;
   top: var(--markoer-midte);
   bottom: calc(0px - var(--trin-afstand) - var(--markoer-midte));
@@ -237,6 +221,7 @@
 }
 
 .borger-steps > li::after {
+  /* Markør oven på forbindelseslinjen. */
   position: absolute;
   z-index: 1;
   top: var(--markoer-midte);
@@ -252,6 +237,7 @@
 }
 
 .borger-step__number {
+  /* Nummeret flugter med kortets øverste kant. */
   position: absolute;
   z-index: 2;
   top: 7px;
@@ -269,6 +255,7 @@
 }
 
 .borger-step__number::before {
+  /* Lille pil mellem nummeret og tekstkortet. */
   position: absolute;
   top: 50%;
   right: calc(100% - 3px);
@@ -280,6 +267,7 @@
 }
 
 .borger-step__card {
+  /* Samme lodrette forskydning som nummercirklen, så de flugter. */
   transform: translateY(7px);
   min-height: 80px;
   padding: 14px 18px 16px 50px;
@@ -301,9 +289,7 @@
 }
 
 
-/* =========================================
-   5. FAQ
-========================================= */
+/* 5. FAQ: native details/summary med tilpasset plus/minus-markør. */
 
 .borger-faq {
   padding-block: clamp(44px, 6vw, 76px);
@@ -368,9 +354,7 @@
 }
 
 
-/* =========================================
-   6. APP DOWNLOAD
-========================================= */
+/* 6. App-downloadknapper. */
 
 .borger-downloads {
   display: flex;
@@ -392,9 +376,7 @@
 }
 
 
-/* =========================================
-   7. TABLET
-========================================= */
+/* 7. Tablet: reducer størrelser og mellemrum, mens to kolonner bevares. */
 
 @media (max-width: 900px) {
   .borger-hero,
@@ -448,14 +430,10 @@
   .borger-help__illustration {
     transform: scale(1.5);
   }
-
 }
 
 
-/* =========================================
-   8. MOBIL
-========================================= */
-
+/* 8. Mobil: stabl indholdet og forenkl trinlisten. */
 @media (max-width: 640px) {
   .borger-hero {
     min-height: 0;
@@ -536,8 +514,6 @@
     transform: scale(1.3);
   }
 
-  /* Adgang */
-
   .borger-access__intro img {
     width: min(100%, 340px);
     margin-top: 18px;
@@ -570,21 +546,15 @@
     padding-left: 58px;
   }
 
-  /* FAQ */
-
   .borger-faq__item summary {
     min-height: 56px;
     font-size: 15px;
   }
 
-  /* App-download */
-
   .borger-downloads {
     gap: 12px;
     margin-top: 36px;
   }
-
-  /* Footer */
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -592,10 +562,7 @@
 }
 
 
-/* =========================================
-   9. TILGÆNGELIGHED
-========================================= */
-
+/* Respekter systemindstillingen om reduceret bevægelse. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
