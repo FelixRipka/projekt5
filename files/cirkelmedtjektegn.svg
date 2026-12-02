@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Lag_2" data-name="Lag 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40.63 40.63">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-linecap: round;
+        stroke-miterlimit: 10;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <circle class="cls-1" cx="20.31" cy="20.31" r="18.81"/>
+  <circle class="cls-1" cx="20.31" cy="20.69" r="11.82"/>
+  <polyline class="cls-1" points="15.21 20.95 18.64 24.21 25.42 17.18"/>
+</svg>

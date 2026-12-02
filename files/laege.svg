@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Lag_2" data-name="Lag 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42.71 47.2">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #000;
+        stroke-linecap: round;
+        stroke-miterlimit: 10;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <circle class="cls-1" cx="21.61" cy="10.53" r="9.03"/>
+  <path class="cls-1" d="M1.57,45.7S-.77,21.41,21.09,21.41"/>
+  <path class="cls-1" d="M41.13,45.7s2.35-24.29-19.52-24.29"/>
+  <path class="cls-1" d="M28.23,22.3s2.83,5.53,2.11,11.26"/>
+  <circle class="cls-1" cx="30.46" cy="36.1" r="2.55"/>
+  <path class="cls-1" d="M12.7,32.31c-.72-5.09,2.11-10.01,2.11-10.01"/>
+  <path class="cls-1" d="M10.38,41.27s-2.3.8-2.57-1.54c0,0-1.09-7.21,4.31-7.43"/>
+  <path class="cls-1" d="M14.81,41.27s2.3.8,2.57-1.54c0,0,1.09-7.21-4.31-7.43"/>
+</svg>

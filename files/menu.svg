@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Lag_2" data-name="Lag 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45.92 29.76">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <line class="cls-1" y1="1.5" x2="45.92" y2="1.5"/>
+  <line class="cls-1" y1="14.88" x2="45.92" y2="14.88"/>
+  <line class="cls-1" y1="28.26" x2="45.92" y2="28.26"/>
+</svg>

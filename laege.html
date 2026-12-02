@@ -1,23 +1,211 @@
 <!doctype html>
 <html lang="da">
   <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SelfBack | Læge</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/laege.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/laege.css">
   </head>
+
   <body>
-    <header class="site-header"><div class="container navbar">
-      <a class="brand" href="index.html" aria-label="SelfBack forsiden"><img src="files/selfback-logo.svg" alt=""></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Åbn menu"><span></span><span></span><span></span></button>
-      <nav id="main-navigation" class="nav-links" aria-label="Hovednavigation"><a href="index.html">Forside</a><a href="borger.html">Borger</a><a href="klinikpersonale.html">Klinikpersonale</a><a class="active" href="laege.html">Læge</a></nav>
-    </div></header>
-    <main><section class="subpage-hero"><div class="container subpage-grid">
-      <div><p class="eyebrow">Til praktiserende læger</p><h1>Faglig støtte til patienter med rygsmerter</h1><p>Læs om SelfBack og se, hvordan appen kan indgå i en samlet behandlingsplan.</p><a class="button" href="#">Læs om henvisning</a></div>
-      <div class="subpage-placeholder"><img src="files/person-laege.png" alt="Illustration til læge"></div>
-    </div></section><section class="content-section"><div class="container"><h2>Henvisning til SelfBack</h2><p>Tilføj siden indhold her.</p></div></section></main>
-    <footer class="site-footer"><div class="container footer-grid footer-simple"><a class="brand brand-light" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>SelfBack</span></a></div></footer>
-    <script src="js/main.js"></script>
+    <header class="site-header">
+      <div class="container navbar">
+        <a class="brand" href="index.html" aria-label="SelfBack forsiden">
+          <img src="files/selfback-logo.svg" alt="">
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Åbn menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="main-navigation" class="nav-links" aria-label="Hovednavigation">
+          <a href="index.html">Forside</a>
+          <a href="borger.html">Borger</a>
+          <a href="klinikpersonale.html">Klinikpersonale</a>
+          <a class="active" href="laege.html">Læge</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="laege-intro" aria-labelledby="laege-intro-titel">
+        <div class="container laege-intro-indhold">
+          <div class="laege-intro-tekst">
+            <h1 id="laege-intro-titel">Er du praktiserende læge?</h1>
+            <p>
+              SelfBack er en app til voksne med uspecifikke lænderygsmerter.
+              Appen giver patienten et individuelt program med øvelser og viden,
+              som kan bruges hjemme som supplement til den sædvanlige behandling.
+            </p>
+          </div>
+
+          <img
+            class="laege-intro-telefon"
+            src="files/iphone-billede-transparent.png"
+            alt="SelfBack-appens træningsprogram vist på en telefon"
+          >
+        </div>
+      </section>
+
+      <section class="laege-fordele" aria-labelledby="laege-fordele-titel">
+        <div class="container">
+          <h2 id="laege-fordele-titel">
+            Derfor kan du trygt henvise til SelfBack
+          </h2>
+
+          <ul class="laege-fordele-kortliste" role="list">
+            <li class="laege-fordele-kort">
+              <img src="files/cemaerke.svg" alt="" width="56" height="56">
+              <h3>CE-mærket</h3>
+              <p>Opfylder EU's krav til sikkerhed, sundhed og kvalitet.</p>
+            </li>
+
+            <li class="laege-fordele-kort">
+              <img src="files/krone.svg" alt="" width="56" height="56">
+              <h3>Officielt anbefalet</h3>
+              <p>SelfBack er anbefalet af Lægemiddelstyrelsen.</p>
+            </li>
+
+            <li class="laege-fordele-kort">
+              <img src="files/reagensglas.svg" alt="" width="56" height="56">
+              <h3>Fagligt anerkendt</h3>
+              <p>Udviklet i samarbejde med eksperter og baseret på forskning.</p>
+            </li>
+
+            <li class="laege-fordele-kort">
+              <img src="files/cirkelmedtjektegn.svg" alt="" width="56" height="56">
+              <h3>Sundhed.dk</h3>
+              <p>Er på Sundhed.dk's liste over anbefalede sundhedsapps.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="laege-vaerktoej" aria-labelledby="laege-vaerktoej-titel">
+        <div class="container laege-vaerktoej-indhold">
+          <div class="laege-vaerktoej-tekst">
+            <h2 id="laege-vaerktoej-titel">Et digitalt værktøj til lænderygsmerter</h2>
+
+            <p>
+              SelfBack er udviklet til at støtte personer med lænderygsmerter gennem
+              et digitalt selvhjælpsforløb. Appen giver patienten mulighed for at
+              arbejde aktivt med sine lænderygsmerter som en del af sit forløb.
+            </p>
+
+            <p>
+              SelfBack henvender sig til personer med rygsmerter, hvor lægen
+              vurderer, at appen kan være relevant.
+            </p>
+          </div>
+
+          <img
+            class="laege-vaerktoej-billede"
+            src="files/selfback-tre-skaerme.png"
+            alt="SelfBack-appen vist på en telefon"
+            loading="lazy"
+          >
+        </div>
+      </section>
+
+      <section class="laege-effekt" aria-labelledby="laege-effekt-titel">
+        <div class="container">
+          <h2 id="laege-effekt-titel">Dokumenteret effekt</h2>
+
+          <p class="laege-effekt-intro">
+            SelfBack har vist dokumenterbare og betydelige effekter på patienter med uspecifikke lænderygsmerter.
+          </p>
+
+          <ul class="laege-effekt-tal" role="list">
+            <li>
+              <strong><span data-effekt-tal>39</span>&nbsp;%</strong>
+              <span>Reduktion af højst oplevet smerteniveau</span>
+            </li>
+            <li>
+              <strong><span data-effekt-tal>42</span>&nbsp;%</strong>
+              <span>Forbedring i fysisk funktionsniveau</span>
+            </li>
+            <li>
+              <strong><span data-effekt-tal>38</span>&nbsp;%</strong>
+              <span>Reduktion af gns. ugentligt smerteniveau</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="laege-henvisning" aria-labelledby="laege-henvisning-titel">
+  <div class="container laege-henvisning-indhold">
+    <div class="laege-ce">
+      <h2>CE-mærkning og godkendelser</h2>
+
+      <p>
+        SelfBack er CE-mærket som medicinsk udstyr i risikoklasse I.
+        Appen er anbefalet af Nævnet for Sundhedsapps og står på
+        sundhed.dk’s liste over anbefalede sundhedsapps.
+      </p>
+
+      <img
+        class="laege-ce-illustration"
+        src="files/damemedtommelop.png"
+        alt=""
+        loading="lazy"
+      >
+    </div>
+
+    <div class="laege-henvisning-guide">
+      <h2 id="laege-henvisning-titel">Sådan henviser du til SelfBack</h2>
+
+      <ol class="laege-henvisning-trin" role="list">
+        <li>
+          <span class="laege-henvisning-nummer" aria-hidden="true">1</span>
+          <div class="laege-henvisning-kort">
+            <h3>Vurder patientens behov</h3>
+            <p>Overvej, om SelfBack kan være relevant for patienten med lænderygsmerter.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="laege-henvisning-nummer" aria-hidden="true">2</span>
+          <div class="laege-henvisning-kort">
+            <h3>Introducér SelfBack</h3>
+            <p>Fortæl patienten om appen og dens mulighed for digital selvhjælp.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="laege-henvisning-nummer" aria-hidden="true">3</span>
+          <div class="laege-henvisning-kort">
+            <h3>Henvis patienten</h3>
+            <p>Følg klinikkens henvisningsprocedure for at give patienten adgang til SelfBack.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="laege-henvisning-nummer" aria-hidden="true">4</span>
+          <div class="laege-henvisning-kort">
+            <h3>Patienten kommer i gang</h3>
+            <p>Patienten henter appen og følger klinikkens vejledning til aktivering.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid footer-simple">
+        <a class="brand brand-light" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>SelfBack</span>
+        </a>
+      </div>
+    </footer>
+
+    <script src="js/laege.js"></script>
   </body>
 </html>
