@@ -1,7 +1,5 @@
 .laege-intro { --subpage-hero-image: url("../files/hero-billede.png"); }
 
-/* Derfor kan du trygt henvise til SelfBack */
-
 .laege-fordele {
   padding-block: clamp(36px, 6vw, 76px);
   background-color: var(--light);
@@ -31,10 +29,9 @@
   width: 56px;
   height: 56px;
   box-sizing: border-box;
-  padding: 15px;
+  padding: 16px;
   margin-bottom: 16px;
-  border-radius: 50%;
-  background-color: #3180ED;
+  background: radial-gradient(circle closest-side, #3180ED 98%, transparent 100%);
   object-fit: contain;
 }
 
@@ -487,8 +484,20 @@
 }
 
 .laege-appskift-skaerm:focus-visible {
-  outline: 2px solid #3180ED;
-  outline-offset: 4px;
+  position: relative;
+  outline: none;
+}
+
+.laege-appskift-skaerm:focus-visible::after {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 20px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background-color: #3180ED;
+  content: "";
 }
 
 @media (prefers-reduced-motion: reduce) {
