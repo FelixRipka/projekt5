@@ -1,7 +1,3 @@
-
-/* Borger-siden bruger farver, fonte og fælles komponenter fra global.css. */
-
-
 /* 1. Hero: baggrund, introduktion og appvisning. */
 .borger-hero {
   position: relative;
@@ -292,36 +288,34 @@
 }
 
 
-/* 5. FAQ: native details/summary med tilpasset plus/minus-markør. */
 
 .borger-faq {
-  padding-block: clamp(44px, 6vw, 76px);
-  background: var(--white);
-}
-
-.borger-faq__container {
-  max-width: 1000px;
+  padding-block: clamp(44px, 7vw, 88px);
+  background-color: var(--white);
 }
 
 .borger-faq h2 {
-  margin-bottom: 22px;
+  margin-bottom: 12px;
 }
 
 .borger-faq__item {
-  border-bottom: 1px solid #dfe6ef;
+  border-bottom: 1px solid #d5d9df;
 }
 
 .borger-faq__item summary {
-  position: relative;
   display: flex;
-  min-height: 58px;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 34px 14px 0;
-  cursor: pointer;
-  list-style: none;
-  font-size: 18px;
+  gap: 20px;
+  min-height: 76px;
+  padding: 18px 24px 18px 0;
+  color: var(--ink);
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 20px;
   font-weight: 700;
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
 }
 
 .borger-faq__item summary::-webkit-details-marker {
@@ -329,57 +323,78 @@
 }
 
 .borger-faq__item summary::after {
-  position: absolute;
-  top: 50%;
-  right: 4px;
+  flex: 0 0 20px;
+  height: 20px;
   color: var(--muted);
-  font-size: 23px;
-  font-weight: 400;
-  line-height: 1;
-  content: "+";
-  transform: translateY(-50%);
+  background:
+    linear-gradient(currentColor, currentColor) center / 20px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 20px no-repeat;
+  content: "";
 }
 
-.borger-faq__item[open] summary::after {
-  content: "−";
+.borger-faq__item[open] > summary {
+  color: #3180ed;
+}
+
+.borger-faq__item[open] > summary::after {
+  color: inherit;
+  background-size: 20px 1px, 0 0;
 }
 
 .borger-faq__item summary:focus-visible {
   outline: 2px solid var(--blue);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 .borger-faq__item p {
-  max-width: 78ch;
+  max-width: 70ch;
   margin: 0;
-  padding: 0 36px 20px 0;
-  line-height: 1.65;
+  padding: 0 24px 22px 0;
+  font-size: 18px;
 }
 
+.borger-faq__item p a {
+  color: var(--blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
-/* 6. App-downloadknapper. */
-
-.borger-downloads {
+.borger-faq__downloads {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
-  margin-top: 48px;
+  align-items: center;
+  gap: 20px;
+  margin-top: clamp(40px, 7vw, 88px);
 }
 
-.borger-downloads a,
-.borger-downloads img {
-  display: block;
+.borger-faq__downloads a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
 }
 
-.borger-downloads img {
-  width: 120px;
-  height: 40px;
-  object-fit: contain;
+.borger-faq__downloads img {
+  width: 108px;
+  height: auto;
+}
+
+.borger-faq__item.animerer {
+  overflow: hidden;
+}
+
+.borger-faq__item.animerer summary:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .borger-faq__item summary {
+    transition: color 180ms ease;
+  }
 }
 
 
-/* 7. Tablet: reducer størrelser og mellemrum, mens to kolonner bevares. */
+/* 6. Tablet: reducer størrelser og mellemrum, mens to kolonner bevares. */
 
 @media (max-width: 900px) {
   .borger-hero,
@@ -433,7 +448,7 @@
 }
 
 
-/* 8. Mobil: stabl indholdet og forenkl trinlisten. */
+/* 7. Mobil: stabl indholdet og forenkl trinlisten. */
 @media (max-width: 640px) {
   .borger-hero {
     min-height: 0;
@@ -464,8 +479,7 @@
   }
 
   .borger-help,
-  .borger-access,
-  .borger-faq {
+  .borger-access {
     padding-block: 42px;
   }
 
@@ -547,23 +561,13 @@
     padding-left: 58px;
   }
 
-  .borger-faq__item summary {
-    min-height: 56px;
-    font-size: 15px;
-  }
-
-  .borger-downloads {
-    gap: 12px;
-    margin-top: 36px;
-  }
-
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 
-/* Respekter systemindstillingen om reduceret bevægelse. */
+/* 8. Respekter systemindstillingen om reduceret bevægelse. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
