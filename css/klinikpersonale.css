@@ -1,61 +1,11 @@
-.subpage-hero { background: linear-gradient(135deg, #397db4 0%, #31527e 100%); }
 /* HERO */
 
 
 /* HERO */
 
 .clinic-hero {
-    position: relative;
-    min-height: 330px;
-    background-image: url("../files/klinikpersonale-hero.jpg");
-    background-size: cover;
-    background-position: center 85%;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-/* Blåt transparent overlay */
-.clinic-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: rgba(37, 46, 80, 0.72);
-    z-index: -1;
-}
-
-.clinic-hero__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    min-height: 482px;
-    gap: 30px;
-}
-
-/* Tekst */
-.clinic-hero__content {
-    max-width: 360px;
-    padding: 25px 0;
-}
-
-.clinic-hero__content h1 {
-    color: #ffffff;
-    margin-bottom: 18px;
-}
-
-.clinic-hero__content {
-    max-width: 430px;
-    padding: 25px 0;
-}
-
-.clinic-hero__content h1 {
-    color: #ffffff;
-    margin-bottom: 20px;
-    line-height: 1.2;
-}
-
-.clinic-hero__content p {
-    color: #ffffff;
-    line-height: 1.6;
+    --subpage-hero-image: url("../files/klinikpersonale-hero.jpg");
+    --subpage-hero-position: center 85%;
 }
 
 /* CE-MÆRKNING */

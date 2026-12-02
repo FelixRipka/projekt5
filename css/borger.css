@@ -1,68 +1,7 @@
 
 /* BORGER – følger farver, fonte, container og navigation fra global.css */
 
-/* HERO */
-.borger-hero {
-  position: relative;
-  min-height: 385px;
-  overflow: hidden;
-  isolation: isolate;
-  color: var(--white);
-  background-color: var(--footer);
-  background-image:
-    linear-gradient(90deg, rgba(28, 40, 70, 0.82) 0%, rgba(28, 40, 70, 0.48) 100%),
-    url("../files/hero-billede.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-
-.borger-hero__grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
-  align-items: center;
-  min-height: 385px;
-  gap: 30px;
-}
-
-.borger-hero__content {
-  position: relative;
-  z-index: 2;
-  max-width: 470px;
-  padding-block: 42px;
-}
-
-.borger-hero__content h1 {
-  margin-bottom: 18px;
-  color: var(--white);
-  line-height: 1.2;
-}
-
-.borger-hero__content p {
-  max-width: 52ch;
-  margin: 0;
-  color: var(--white);
-  line-height: 1.55;
-}
-
-.borger-hero__phone {
-  position: relative;
-  align-self: stretch;
-  min-width: 0;
-  overflow: visible;
-}
-
-.borger-hero__phone img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 790px;
-  max-width: none;
-  height: auto;
-  transform: translate(-43%, -50%);
-  object-fit: contain;
-}
+.borger-hero { --subpage-hero-image: url("../files/hero-billede.png"); }
 
 
 /* SELFBACKS FORDELE */
@@ -338,21 +277,6 @@
 
 /* TABLET */
 @media (max-width: 900px) {
-  .borger-hero,
-  .borger-hero__grid {
-    min-height: 350px;
-  }
-
-  .borger-hero__grid {
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
-    gap: 10px;
-  }
-
-  .borger-hero__phone img {
-    width: 650px;
-    transform: translate(-42%, -50%);
-  }
-
   .borger-help__grid,
   .borger-access__grid {
     gap: 34px;
@@ -362,34 +286,6 @@
 
 /* MOBIL */
 @media (max-width: 640px) {
-  .borger-hero {
-    min-height: 0;
-    background-position: center;
-  }
-
-  .borger-hero__grid {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    gap: 0;
-  }
-
-  .borger-hero__content {
-    max-width: 520px;
-    padding: 42px 0 4px;
-  }
-
-  .borger-hero__phone {
-    height: 205px;
-    overflow: hidden;
-  }
-
-  .borger-hero__phone img {
-    top: 50%;
-    left: 50%;
-    width: 560px;
-    transform: translate(-50%, -50%);
-  }
-
   .borger-help,
   .borger-access {
     padding-block: 42px;
