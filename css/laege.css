@@ -413,7 +413,7 @@
   padding: 18px 24px 18px 0;
   color: var(--ink);
   font-family: "Roboto", Arial, sans-serif;
-  font-size: clamp(18px, 2vw, 24px);
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.25;
   list-style: none;
@@ -452,6 +452,7 @@
   max-width: 70ch;
   margin: 0;
   padding: 0 24px 22px 0;
+  font-size: 18px;
 }
 
 .laege-faq-punkt p a {
