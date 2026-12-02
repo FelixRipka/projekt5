@@ -33,8 +33,7 @@ h1, h2, h3 {
   line-height: 1.15;
 }
 
-h1 { font-size: 32px; }
-h2 { font-size: 28px; }
+h1, h2 { font-size: 32px; }
 h3 { font-size: 20px; }
 
 p {
@@ -195,7 +194,7 @@ p {
   padding-block: 42px;
 }
 
-.subpage-hero__content h1 {
+.subpage-hero__content h2 {
   margin-bottom: 18px;
   color: var(--white);
   line-height: 1.2;
@@ -227,7 +226,6 @@ p {
 }
 
 .content-section { padding: 70px 0 90px; background: var(--white); }
-.content-section h2 { font-size: 34px; }
 
 .footer-simple { grid-template-columns: 1fr; }
 

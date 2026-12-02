@@ -37,7 +37,7 @@
   padding-block: 42px;
 }
 
-.borger-hero__content h1 {
+.borger-hero__content h2 {
   margin-bottom: 18px;
   color: var(--white);
   line-height: 1.2;
@@ -441,10 +441,6 @@
     font-size: 14px;
   }
 
-  .borger-help__text h2 {
-    font-size: 26px;
-  }
-
   .borger-help__text p {
     font-size: 16px;
   }
@@ -527,10 +523,6 @@
 
   .borger-feature p {
     font-size: 13px;
-  }
-
-  .borger-help__text h2 {
-    font-size: 25px;
   }
 
   .borger-help__text p {
