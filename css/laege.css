@@ -161,7 +161,6 @@
 
 .laege-henvisning h2 {
   margin-bottom: clamp(24px, 3vw, 36px);
-  font-size: clamp(24px, 2.5vw, 32px);
 }
 
 .laege-ce {
@@ -347,7 +346,6 @@
 
 .laege-faq h2 {
   margin-bottom: 12px;
-  font-size: clamp(24px, 2.5vw, 32px);
 }
 
 .laege-faq-punkt {

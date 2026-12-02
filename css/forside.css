@@ -32,10 +32,9 @@
   filter: none;
 }
 
-.hero h1 {
+.hero h2 {
   max-width: 500px;
   font-family: "Open Sans", Arial, sans-serif;
-  font-size: 26px;
   line-height: 1.22;
   font-weight: 400;
   margin-bottom: 24px;
@@ -88,8 +87,12 @@
   padding: 22px 0 56px;
 }
 
+.homepage-footer {
+  position: relative;
+  z-index: 2;
+}
+
 .path-section h2 {
-  font-size: 23px;
   margin-bottom: 20px;
   color: #20293a;
 }
@@ -175,7 +178,6 @@
   .hero-grid { height: 675px; }
   .hero-image { height: 675px; }
   .hero-grid { grid-template-columns: 55% 45%; }
-  .hero h1 { font-size: 21px; }
   .hero-phone-image {
     bottom: -220px;
     width: 960px;
@@ -183,7 +185,7 @@
   }
   .path-section { padding: 18px 0 30px; }
   .path-section .container { width: min(1120px, calc(100% - 64px)); }
-  .path-section h2 { font-size: 18px; margin-bottom: 10px; }
+  .path-section h2 { margin-bottom: 10px; }
   .path-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .path-card { min-height: 204px; padding: 12px; }
   .card-label { gap: 4px; font-size: 9px; margin-bottom: 12px; }
@@ -217,7 +219,6 @@
     width: 900px;
     right: clamp(-400px, -85vw, -320px);
   }
-  .hero h1 { font-size: 20px; }
   .store-links { flex-wrap: wrap; }
   .path-section { padding-top: 34px; }
   .path-section .container { width: min(1120px, calc(100% - 32px)); }
