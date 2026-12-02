@@ -74,7 +74,7 @@
 ========================================= */
 
 .borger-help {
-  padding-block: 54px 58px;
+  padding-block: clamp(44px, 6vw, 76px);
   background: var(--white);
 }
 
@@ -169,7 +169,7 @@
 ========================================= */
 
 .borger-access {
-  padding-block: 58px 62px;
+  padding-block: clamp(44px, 6vw, 76px);
   background: var(--light);
 }
 
@@ -306,7 +306,7 @@
 ========================================= */
 
 .borger-faq {
-  padding: 62px 0 48px;
+  padding-block: clamp(44px, 6vw, 76px);
   background: var(--white);
 }
 
@@ -490,7 +490,8 @@
   }
 
   .borger-help,
-  .borger-access {
+  .borger-access,
+  .borger-faq {
     padding-block: 42px;
   }
 
@@ -578,10 +579,6 @@
   }
 
   /* FAQ */
-
-  .borger-faq {
-    padding: 44px 0 38px;
-  }
 
   .borger-faq__item summary {
     min-height: 56px;
