@@ -1,8 +1,4 @@
-
-/* Borger-siden bruger farver, fonte og fælles komponenter fra global.css. */
-
-
-/* 1. Hero: baggrund, introduktion og appvisning. */
+/* HERO */
 .borger-hero {
   position: relative;
   min-height: 385px;
@@ -66,8 +62,7 @@
 }
 
 
-/* 2. Fordele: ikonbokse, forklarende tekst og yogaillustration. */
-
+/* FORDELE */
 .borger-help {
   padding-block: clamp(44px, 6vw, 76px);
   background: var(--white);
@@ -122,7 +117,6 @@
 }
 
 .borger-help__text {
-  /* Lader illustrationen udfylde den resterende højde i kolonnen. */
   display: flex;
   flex-direction: column;
   align-self: stretch;
@@ -132,8 +126,7 @@
 }
 
 .borger-help__text h2,
-.borger-access h2,
-.borger-faq h2 {
+.borger-access h2 {
   margin-bottom: 18px;
 }
 
@@ -153,8 +146,7 @@
 }
 
 
-/* 3. Adgang: introduktion og illustration. */
-
+/* ADGANG TIL APPEN */
 .borger-access {
   padding-block: clamp(44px, 6vw, 76px);
   background: var(--light);
@@ -190,10 +182,8 @@
 }
 
 
-/* 4. Trinliste: forbindelseslinje, markører, numre og tekstkort. */
-
+/* SÅDAN KOMMER DU I GANG */
 .borger-steps {
-  /* Samler afstande og placering, så linje og markører følger trinene. */
   --trin-blaa: #3180ed;
   --trin-afstand: 16px;
   --markoer-midte: 40px;
@@ -212,7 +202,6 @@
 }
 
 .borger-steps > li:not(:last-child)::before {
-  /* Forbind kun de trin, der efterfølges af et nyt trin. */
   position: absolute;
   top: var(--markoer-midte);
   bottom: calc(0px - var(--trin-afstand) - var(--markoer-midte));
@@ -224,7 +213,6 @@
 }
 
 .borger-steps > li::after {
-  /* Markør oven på forbindelseslinjen. */
   position: absolute;
   z-index: 1;
   top: var(--markoer-midte);
@@ -240,7 +228,6 @@
 }
 
 .borger-step__number {
-  /* Nummeret flugter med kortets øverste kant. */
   position: absolute;
   z-index: 2;
   top: 7px;
@@ -258,7 +245,6 @@
 }
 
 .borger-step__number::before {
-  /* Lille pil mellem nummeret og tekstkortet. */
   position: absolute;
   top: 50%;
   right: calc(100% - 3px);
@@ -270,7 +256,6 @@
 }
 
 .borger-step__card {
-  /* Samme lodrette forskydning som nummercirklen, så de flugter. */
   transform: translateY(7px);
   min-height: 80px;
   padding: 14px 18px 16px 50px;
@@ -292,95 +277,7 @@
 }
 
 
-/* 5. FAQ: native details/summary med tilpasset plus/minus-markør. */
-
-.borger-faq {
-  padding-block: clamp(44px, 6vw, 76px);
-  background: var(--white);
-}
-
-.borger-faq__container {
-  max-width: 1000px;
-}
-
-.borger-faq h2 {
-  margin-bottom: 22px;
-}
-
-.borger-faq__item {
-  border-bottom: 1px solid #dfe6ef;
-}
-
-.borger-faq__item summary {
-  position: relative;
-  display: flex;
-  min-height: 58px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 34px 14px 0;
-  cursor: pointer;
-  list-style: none;
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.borger-faq__item summary::-webkit-details-marker {
-  display: none;
-}
-
-.borger-faq__item summary::after {
-  position: absolute;
-  top: 50%;
-  right: 4px;
-  color: var(--muted);
-  font-size: 23px;
-  font-weight: 400;
-  line-height: 1;
-  content: "+";
-  transform: translateY(-50%);
-}
-
-.borger-faq__item[open] summary::after {
-  content: "−";
-}
-
-.borger-faq__item summary:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-}
-
-.borger-faq__item p {
-  max-width: 78ch;
-  margin: 0;
-  padding: 0 36px 20px 0;
-  line-height: 1.65;
-}
-
-
-/* 6. App-downloadknapper. */
-
-.borger-downloads {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 48px;
-}
-
-.borger-downloads a,
-.borger-downloads img {
-  display: block;
-}
-
-.borger-downloads img {
-  width: 120px;
-  height: 40px;
-  object-fit: contain;
-}
-
-
-/* 7. Tablet: reducer størrelser og mellemrum, mens to kolonner bevares. */
-
+/* TABLET */
 @media (max-width: 900px) {
   .borger-hero,
   .borger-hero__grid {
@@ -429,11 +326,10 @@
   .borger-help__text p {
     font-size: 16px;
   }
-
 }
 
 
-/* 8. Mobil: stabl indholdet og forenkl trinlisten. */
+/* MOBIL */
 @media (max-width: 640px) {
   .borger-hero {
     min-height: 0;
@@ -464,8 +360,7 @@
   }
 
   .borger-help,
-  .borger-access,
-  .borger-faq {
+  .borger-access {
     padding-block: 42px;
   }
 
@@ -547,23 +442,13 @@
     padding-left: 58px;
   }
 
-  .borger-faq__item summary {
-    min-height: 56px;
-    font-size: 15px;
-  }
-
-  .borger-downloads {
-    gap: 12px;
-    margin-top: 36px;
-  }
-
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 
-/* Respekter systemindstillingen om reduceret bevægelse. */
+/* REDUCERET BEVÆGELSE */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -9,7 +9,7 @@
 
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/klinikpersonale.css">
-     <script src="klinikpersonale.js" defer></script>
+    <link rel="stylesheet" href="css/faq.css">
 </head>
 
 <body>
@@ -158,77 +158,53 @@
 </section>
 
 
-        <!-- FAQ -->
-        <section class="clinic-faq">
-            <div class="container clinic-faq__container">
+        <section class="klinikpersonale-faq" aria-labelledby="klinikpersonale-faq-titel">
+        <div class="container">
+          <h2 id="klinikpersonale-faq-titel">Ofte stillede spørgsmål</h2>
 
-                <h2>Ofte stillede spørgsmål</h2>
+          <details class="klinikpersonale-faq-punkt faq-punkt">
+            <summary>Hvordan foregår henvendelsen?</summary>
+            <p>
+              Hvis klinikken tilbyder SelfBack, følger I klinikkens procedure
+              for at give patienten adgang til appen.
+            </p>
+          </details>
 
-                <div class="clinic-faq__item">
-                    <button class="clinic-faq__question"
-                        aria-expanded="false">
-                        <span>Hvordan får jeg adgang til SelfBack?</span>
-                        <span class="clinic-faq__icon" aria-hidden="true">+</span>
-                    </button>
+          <details class="klinikpersonale-faq-punkt faq-punkt">
+            <summary>Hvem kan henvises til SelfBack?</summary>
+            <p>
+              SelfBack er målrettet voksne med uspecifikke lænderygsmerter.
+              Lægen vurderer, om appen er relevant som supplement til patientens behandling.
+            </p>
+          </details>
 
-                    <div class="clinic-faq__answer" hidden>
-                        <p>
-                            Skriv dit svar her. Du kan tilføje så meget
-                            tekst, som du har brug for.
-                        </p>
-                    </div>
-                </div>
+          <details class="klinikpersonale-faq-punkt faq-punkt">
+            <summary>Hvor finder jeg dokumentationen?</summary>
+            <p>
+              Læs <a href="https://pubmed.ncbi.nlm.nih.gov/34338710/">det randomiserede studie af SelfBack</a>
+              for at se, hvordan appen blev undersøgt, og hvilke resultater studiet fandt.
+            </p>
+          </details>
 
-                <div class="clinic-faq__item">
-                    <button class="clinic-faq__question"
-                        aria-expanded="false">
-                        <span>Hvem står bag SelfBack?</span>
-                        <span class="clinic-faq__icon" aria-hidden="true">+</span>
-                    </button>
+          <details class="klinikpersonale-faq-punkt faq-punkt">
+            <summary>Hvor kan jeg læse mere om SelfBack?</summary>
+            <p>
+              Se <a href="https://www.sundhed.dk/borger/sygdom-og-behandling/om-sundhedsvaesenet/anbefalede-sundhedsapps/selfback/">SelfBack på sundhed.dk</a>
+              for information om appens funktioner, målgruppe og adgang.
+            </p>
+          </details>
 
-                    <div class="clinic-faq__answer" hidden>
-                        <p>Skriv dit svar her.</p>
-                    </div>
-                </div>
+          <div class="klinikpersonale-faq-appknapper">
+            <a href="https://apps.apple.com/dk/app/selfback/id1599252333">
+              <img src="files/appstore-button.png" alt="Hent SelfBack i App Store" loading="lazy">
+            </a>
 
-                <div class="clinic-faq__item">
-                    <button class="clinic-faq__question"
-                        aria-expanded="false">
-                        <span>Er det en godkendt medicinsk app?</span>
-                        <span class="clinic-faq__icon" aria-hidden="true">+</span>
-                    </button>
-
-                    <div class="clinic-faq__answer" hidden>
-                        <p>Skriv dit svar her.</p>
-                    </div>
-                </div>
-
-                <div class="clinic-faq__item">
-                    <button class="clinic-faq__question"
-                        aria-expanded="false">
-                        <span>Hvor kan jeg læse mere om SelfBack?</span>
-                        <span class="clinic-faq__icon" aria-hidden="true">+</span>
-                    </button>
-
-                    <div class="clinic-faq__answer" hidden>
-                        <p>Skriv dit svar her.</p>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- APP DOWNLOAD -->
-            <div class="clinic-faq__downloads">
-                <a href="#" aria-label="Download SelfBack i App Store">
-                    <img src="files/appstore-button.png" alt="App Store">
-                </a>
-
-                <a href="#" aria-label="Download SelfBack på Google Play">
-                    <img src="files/googleplay-button.png" alt="Google Play">
-                </a>
-            </div>
-
-        </section>
+            <a href="https://play.google.com/store/apps/details?id=dk.selfback.selfback">
+              <img src="files/googleplay-button.png" alt="Hent SelfBack på Google Play" loading="lazy">
+            </a>
+          </div>
+        </div>
+      </section>
 
     </main>
      <footer class="site-footer">
@@ -270,5 +246,6 @@
       </div>
     </footer>
 
+    <script src="js/faq.js"></script>
 </body>
 </html>
