@@ -1,10 +1,78 @@
 
-/* BORGER – følger farver, fonte, container og navigation fra global.css */
+/* =========================================
+   BORGER – SELFBACK
+   Følger global.css og fælles design
+========================================= */
 
-.borger-hero { --subpage-hero-image: url("../files/hero-billede.png"); }
+
+/* HERO */
+.borger-hero {
+  position: relative;
+  min-height: 385px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--white);
+  background-color: var(--footer);
+  background-image:
+    linear-gradient(90deg, rgba(28, 40, 70, 0.82) 0%, rgba(28, 40, 70, 0.48) 100%),
+    url("../files/hero-billede.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.borger-hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+  align-items: center;
+  min-height: 385px;
+  gap: 30px;
+}
+
+.borger-hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 470px;
+  padding-block: 42px;
+}
+
+.borger-hero__content h1 {
+  margin-bottom: 18px;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.borger-hero__content p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--white);
+  line-height: 1.55;
+}
+
+.borger-hero__phone {
+  position: relative;
+  align-self: stretch;
+  min-width: 0;
+  overflow: visible;
+}
+
+.borger-hero__phone img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 790px;
+  max-width: none;
+  height: auto;
+  transform: translate(-43%, -50%);
+  object-fit: contain;
+}
 
 
-/* SELFBACKS FORDELE */
+/* =========================================
+   2. SELFBACKS FORDELE
+========================================= */
+
 .borger-help {
   padding-block: 54px 58px;
   background: var(--white);
@@ -13,45 +81,50 @@
 .borger-help__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(38px, 6vw, 84px);
+  align-items: start;
+  gap: clamp(50px, 7vw, 110px);
 }
+
+/* Venstre side – bokse */
 
 .borger-help__features {
   display: grid;
-  gap: 18px;
+  gap: 24px;
 }
 
 .borger-feature {
   display: flex;
   align-items: center;
-  min-height: 76px;
-  gap: 16px;
-  padding: 10px 18px 10px 0;
-  border-radius: 8px;
+  min-height: 102px;
+  gap: 20px;
+  padding: 10px 20px 10px 0;
+  border-radius: 10px;
   background: var(--light);
   box-shadow: 0 2px 5px rgba(34, 45, 61, 0.1);
 }
 
+/* Runde blå ikoner */
+
 .borger-feature__icon {
   display: grid;
-  flex: 0 0 58px;
-  width: 58px;
-  height: 58px;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
   place-items: center;
-  margin-left: 0;
   border-radius: 50%;
   background: var(--blue);
 }
 
 .borger-feature__icon img {
-  width: 27px;
-  height: 27px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
 }
 
+/* Tekst i boksene */
+
 .borger-feature h3 {
-  margin: 0 0 3px;
+  margin: 0 0 7px;
 }
 
 .borger-feature p {
@@ -59,8 +132,10 @@
   line-height: 1.4;
 }
 
+/* Højre side – tekst og yoga */
+
 .borger-help__text {
-  align-self: center;
+  align-self: start;
 }
 
 .borger-help__text h2,
@@ -72,20 +147,27 @@
 .borger-help__text p {
   max-width: 48ch;
   margin: 0;
-  line-height: 1.6;
+  line-height: 1.5;
 }
+
+/* Yoga-illustration */
 
 .borger-help__illustration {
   display: block;
-  width: min(100%, 300px);
-  height: 150px;
+  width: 100%;
+  max-width: 550px;
+  height: auto;
   margin: 18px auto 0;
   object-fit: contain;
   object-position: center;
+  transform: scale(1.8);
 }
 
 
-/* ADGANG OG TRIN */
+/* =========================================
+   3. ADGANG TIL SELFBACK
+========================================= */
+
 .borger-access {
   padding-block: 58px 62px;
   background: var(--light);
@@ -96,6 +178,10 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(38px, 6vw, 84px);
+}
+
+.borger-access__intro {
+  min-width: 0;
 }
 
 .borger-access__intro h2 {
@@ -109,88 +195,116 @@
 }
 
 .borger-access__intro img {
+  display: block;
   width: min(100%, 390px);
   height: auto;
   margin: 24px auto 0;
   object-fit: contain;
 }
 
+
+/* =========================================
+   4. TRINLISTE
+========================================= */
+
 .borger-steps {
-  position: relative;
+  --trin-blaa: #3180ed;
+  --trin-afstand: 16px;
+  --markoer-midte: 40px;
+  --linje-venstre: 16px;
+
   display: grid;
-  gap: 14px;
+  gap: var(--trin-afstand);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.borger-steps::before {
+.borger-steps > li {
+  position: relative;
+  padding-left: 84px;
+}
+
+.borger-steps > li:not(:last-child)::before {
   position: absolute;
-  top: 25px;
-  bottom: 25px;
-  left: 25px;
+  top: var(--markoer-midte);
+  bottom: calc(0px - var(--trin-afstand) - var(--markoer-midte));
+  left: var(--linje-venstre);
   width: 2px;
-  background: #8eb3e9;
+  transform: translateX(-50%);
+  background-color: var(--trin-blaa);
   content: "";
 }
 
-.borger-step {
-  position: relative;
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
+.borger-steps > li::after {
+  position: absolute;
+  z-index: 1;
+  top: var(--markoer-midte);
+  left: var(--linje-venstre);
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  border: 3px solid var(--light);
+  border-radius: 50%;
+  outline: 1px solid var(--trin-blaa);
+  background-color: var(--trin-blaa);
+  content: "";
 }
 
 .borger-step__number {
-  position: relative;
-  z-index: 1;
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  left: 52px;
   display: grid;
-  width: 52px;
-  height: 52px;
   place-items: center;
-  border: 2px solid var(--light);
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background: var(--blue);
+  background-color: var(--trin-blaa);
   color: var(--white);
-  font-family: "Roboto", Arial, sans-serif;
-  font-size: 21px;
+  font-size: 24px;
   font-weight: 700;
+  line-height: 1;
+}
+
+.borger-step__number::before {
+  position: absolute;
+  top: 50%;
+  right: calc(100% - 3px);
+  transform: translateY(-50%);
+  border-top: 6px solid transparent;
+  border-right: 14px solid var(--trin-blaa);
+  border-bottom: 6px solid transparent;
+  content: "";
 }
 
 .borger-step__card {
-  position: relative;
-  min-height: 68px;
-  padding: 12px 18px 11px 24px;
-  border-radius: 7px;
-  background: var(--white);
-  box-shadow: 0 2px 6px rgba(34, 45, 61, 0.1);
-}
-
-.borger-step__card::before {
-  position: absolute;
-  top: 50%;
-  left: -12px;
-  width: 0;
-  height: 0;
-  border-top: 9px solid transparent;
-  border-right: 13px solid var(--white);
-  border-bottom: 9px solid transparent;
-  content: "";
-  transform: translateY(-50%);
+  transform: translateY(7px);
+  min-height: 80px;
+  padding: 14px 18px 16px 50px;
+  border-radius: 8px;
+  background-color: var(--white);
+  box-shadow: 0 2px 6px rgba(34, 45, 61, 0.12);
 }
 
 .borger-step__card h3 {
-  margin: 0 0 3px;
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.2;
 }
 
 .borger-step__card p {
   margin: 0;
+  font-size: 18px;
   line-height: 1.4;
 }
 
 
-/* FAQ */
+/* =========================================
+   5. FAQ
+========================================= */
+
 .borger-faq {
   padding: 62px 0 48px;
   background: var(--white);
@@ -205,7 +319,7 @@
 }
 
 .borger-faq__item {
-  border-bottom: 1px solid #d5d5d5;
+  border-bottom: 1px solid #dfe6ef;
 }
 
 .borger-faq__item summary {
@@ -217,7 +331,7 @@
   padding: 14px 34px 14px 0;
   cursor: pointer;
   list-style: none;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
 }
 
@@ -229,7 +343,7 @@
   position: absolute;
   top: 50%;
   right: 4px;
-  color: #777;
+  color: var(--muted);
   font-size: 23px;
   font-weight: 400;
   line-height: 1;
@@ -254,7 +368,10 @@
 }
 
 
-/* APP DOWNLOAD */
+/* =========================================
+   6. APP DOWNLOAD
+========================================= */
+
 .borger-downloads {
   display: flex;
   align-items: center;
@@ -275,17 +392,103 @@
 }
 
 
-/* TABLET */
+/* =========================================
+   7. TABLET
+========================================= */
+
 @media (max-width: 900px) {
+  .borger-hero,
+  .borger-hero__grid {
+    min-height: 350px;
+  }
+
+  .borger-hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+    gap: 10px;
+  }
+
+  .borger-hero__phone img {
+    width: 650px;
+    transform: translate(-42%, -50%);
+  }
+
   .borger-help__grid,
   .borger-access__grid {
     gap: 34px;
   }
+
+  .borger-feature {
+    min-height: 82px;
+    gap: 14px;
+  }
+
+  .borger-feature__icon {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .borger-feature__icon img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .borger-feature h3 {
+    font-size: 17px;
+  }
+
+  .borger-feature p {
+    font-size: 14px;
+  }
+
+  .borger-help__text h2 {
+    font-size: 26px;
+  }
+
+  .borger-help__text p {
+    font-size: 16px;
+  }
+
+  .borger-help__illustration {
+    transform: scale(1.5);
+  }
+
 }
 
 
-/* MOBIL */
+/* =========================================
+   8. MOBIL
+========================================= */
+
 @media (max-width: 640px) {
+  .borger-hero {
+    min-height: 0;
+    background-position: center;
+  }
+
+  .borger-hero__grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 0;
+  }
+
+  .borger-hero__content {
+    max-width: 520px;
+    padding: 42px 0 4px;
+  }
+
+  .borger-hero__phone {
+    height: 205px;
+    overflow: hidden;
+  }
+
+  .borger-hero__phone img {
+    top: 50%;
+    left: 50%;
+    width: 560px;
+    transform: translate(-50%, -50%);
+  }
+
   .borger-help,
   .borger-access {
     padding-block: 42px;
@@ -303,6 +506,7 @@
 
   .borger-feature {
     min-height: 70px;
+    gap: 14px;
   }
 
   .borger-feature__icon {
@@ -311,10 +515,35 @@
     height: 54px;
   }
 
-  .borger-help__illustration {
-    width: min(85%, 280px);
-    height: 135px;
+  .borger-feature__icon img {
+    width: 27px;
+    height: 27px;
   }
+
+  .borger-feature h3 {
+    font-size: 16px;
+  }
+
+  .borger-feature p {
+    font-size: 13px;
+  }
+
+  .borger-help__text h2 {
+    font-size: 25px;
+  }
+
+  .borger-help__text p {
+    font-size: 16px;
+  }
+
+  .borger-help__illustration {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    transform: scale(1.3);
+  }
+
+  /* Adgang */
 
   .borger-access__intro img {
     width: min(100%, 340px);
@@ -322,28 +551,33 @@
   }
 
   .borger-steps {
-    gap: 12px;
+    --markoer-midte: 34px;
   }
 
-  .borger-step {
-    grid-template-columns: 46px minmax(0, 1fr);
-    gap: 10px;
+  .borger-steps > li {
+    padding-left: 0;
   }
 
-  .borger-steps::before {
-    left: 22px;
+  .borger-steps > li:not(:last-child)::before,
+  .borger-steps > li::after,
+  .borger-step__number::before {
+    display: none;
   }
 
   .borger-step__number {
-    width: 46px;
-    height: 46px;
+    top: 7px;
+    left: 12px;
+    width: 34px;
+    height: 34px;
+    transform: none;
     font-size: 18px;
   }
 
   .borger-step__card {
-    min-height: 62px;
-    padding: 10px 12px 10px 18px;
+    padding-left: 58px;
   }
+
+  /* FAQ */
 
   .borger-faq {
     padding: 44px 0 38px;
@@ -354,10 +588,14 @@
     font-size: 15px;
   }
 
+  /* App-download */
+
   .borger-downloads {
     gap: 12px;
     margin-top: 36px;
   }
+
+  /* Footer */
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -365,7 +603,10 @@
 }
 
 
-/* TILGÆNGELIGHED */
+/* =========================================
+   9. TILGÆNGELIGHED
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
