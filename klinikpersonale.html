@@ -3,21 +3,270 @@
   <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SelfBack | Klinikpersonale</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/klinikpersonale.css">
-  </head>
-  <body>
-    <header class="site-header"><div class="container navbar">
-      <a class="brand" href="index.html" aria-label="SelfBack forsiden"><img src="files/selfback-logo.svg" alt=""></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Åbn menu"><span></span><span></span><span></span></button>
-      <nav id="main-navigation" class="nav-links" aria-label="Hovednavigation"><a href="index.html">Forside</a><a href="borger.html">Borger</a><a class="active" href="klinikpersonale.html">Klinikpersonale</a><a href="laege.html">Læge</a></nav>
-    </div></header>
-    <main><section class="subpage-hero"><div class="container subpage-grid">
-      <div><p class="eyebrow">Til klinikpersonale</p><h1>Støt borgeren med en digital løsning</h1><p>Få overblik over SelfBack og lær, hvordan du kan hjælpe patienter i gang med appen.</p><a class="button" href="#">Se ressourcer</a></div>
-      <div class="subpage-placeholder"><img src="files/person-klinik.png" alt="Illustration til klinikpersonale"></div>
-    </div></section><section class="content-section"><div class="container"><h2>Sådan bruger klinikken SelfBack</h2><p>Tilføj siden indhold her.</p></div></section></main>
-    <footer class="site-footer"><div class="container footer-grid footer-simple"><a class="brand brand-light" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span>SelfBack</span></a></div></footer>
-    <script src="js/main.js"></script>
-  </body>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/klinikpersonale.css">
+     <script src="klinikpersonale.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container navbar">
+
+            <a class="brand" href="index.html" aria-label="SelfBack forsiden">
+                <img src="files/selfback-logo.svg" alt="">
+            </a>
+
+            <button class="nav-toggle" type="button"
+                aria-expanded="false"
+                aria-controls="main-navigation"
+                aria-label="Åbn menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="main-navigation" class="nav-links" aria-label="Hovednavigation">
+                <a href="index.html">Forside</a>
+                <a href="borger.html">Borger</a>
+                <a class="active" href="klinikpersonale.html">Klinikpersonale</a>
+                <a href="laege.html">Læge</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="clinic-hero">
+            <div class="container clinic-hero__grid">
+
+                <div class="clinic-hero__content">
+                    <h1>Er du klinikpersonale?</h1>
+
+                    <p>
+                        SelfBack er en app til borgere med lænderygsmerter. Appen tilbyder daglige skræddersyedee aktiviteter til lindring af smerter. Øvelserne kan laves derhjemme og hjælper borgere med at selvstændigt at tage hånd om deres helbred. Data trackes og kan nemt tilgås af læge til fremtidig konsultationer
+                    </p>
+                </div>
+
+                <div class="clinic-hero__image">
+                    <img src="files/iphone-billede-transparent.png"
+                        alt="SelfBack-appen vist på en smartphone">
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CE-MÆRKNING -->
+        <section class="clinic-approval">
+            <div class="container clinic-approval__grid">
+
+                <div class="clinic-approval__image">
+                    <img src="files/thumb.png"
+                        alt="">
+                </div>
+
+                <div class="clinic-approval__content">
+                    <h2>CE-mærkning og godkendelser</h2>
+
+                    <p>
+                        SelfBack er en CE-mærket medicinsk app og vurderet
+                        af Lægemiddelstyrelsens App Nævn.
+                        <br><br>
+                        Det betyder, at løsningen lever op til gældende
+                        krav for sikkerhed, kvalitet og klinisk anvendelse.
+                        Derfor kan I trygt henvise patienter til SelfBack
+                        og hjælpe dem godt i gang.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- FORLØB -->
+        <section class="clinic-process">
+            <div class="container">
+
+                <div class="clinic-process__timeline">
+
+                    <article class="clinic-process__step">
+                        <span class="clinic-process__number">1</span>
+                        <div class="clinic-process__card">
+                            <h3>Konsultation hos læge</h3>
+                            <p>Borger taler med læge.</p>
+                        </div>
+                    </article>
+
+                    <article class="clinic-process__step">
+                        <span class="clinic-process__number">2</span>
+                        <div class="clinic-process__card">
+                            <h3>Henvisning</h3>
+                            <p>Læge kan henvise borger til appen.</p>
+                        </div>
+                    </article>
+
+                    <article class="clinic-process__step">
+                        <span class="clinic-process__number">3</span>
+                        <div class="clinic-process__card">
+                            <h3>Borger modtager recept</h3>
+                            <p>
+                                Appen kan downloades via MinSundhed,
+                                hvor der medfølger en unik kode, som
+                                giver adgang til SelfBack.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="clinic-process__step">
+                        <span class="clinic-process__number">4</span>
+                        <div class="clinic-process__card">
+                            <h3>Borger opretter sig</h3>
+                            <p>
+                                Borgeren kan følge sin udvikling,
+                                mens egen læge har adgang til data.
+                                Data kan bruges ved fremtidige
+                                konsultationer.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="clinic-process__step">
+                        <span class="clinic-process__number">5</span>
+                        <div class="clinic-process__card">
+                            <h3>Borgerens udvikling</h3>
+                            <p>
+                                Borgeren besvarer nogle indledende
+                                spørgsmål. Herefter er appen klar med
+                                et skræddersyet program.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FAQ -->
+        <section class="clinic-faq">
+            <div class="container clinic-faq__container">
+
+                <h2>Ofte stillede spørgsmål</h2>
+
+                <div class="clinic-faq__item">
+                    <button class="clinic-faq__question"
+                        aria-expanded="false">
+                        <span>Hvordan får jeg adgang til SelfBack?</span>
+                        <span class="clinic-faq__icon" aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="clinic-faq__answer" hidden>
+                        <p>
+                            Skriv dit svar her. Du kan tilføje så meget
+                            tekst, som du har brug for.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="clinic-faq__item">
+                    <button class="clinic-faq__question"
+                        aria-expanded="false">
+                        <span>Hvem står bag SelfBack?</span>
+                        <span class="clinic-faq__icon" aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="clinic-faq__answer" hidden>
+                        <p>Skriv dit svar her.</p>
+                    </div>
+                </div>
+
+                <div class="clinic-faq__item">
+                    <button class="clinic-faq__question"
+                        aria-expanded="false">
+                        <span>Er det en godkendt medicinsk app?</span>
+                        <span class="clinic-faq__icon" aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="clinic-faq__answer" hidden>
+                        <p>Skriv dit svar her.</p>
+                    </div>
+                </div>
+
+                <div class="clinic-faq__item">
+                    <button class="clinic-faq__question"
+                        aria-expanded="false">
+                        <span>Hvor kan jeg læse mere om SelfBack?</span>
+                        <span class="clinic-faq__icon" aria-hidden="true">+</span>
+                    </button>
+
+                    <div class="clinic-faq__answer" hidden>
+                        <p>Skriv dit svar her.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- APP DOWNLOAD -->
+            <div class="clinic-faq__downloads">
+                <a href="#" aria-label="Download SelfBack i App Store">
+                    <img src="files/appstore-button.png" alt="App Store">
+                </a>
+
+                <a href="#" aria-label="Download SelfBack på Google Play">
+                    <img src="files/googleplay-button.png" alt="Google Play">
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+     <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="index.html">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>SelfBack</span>
+          </a>
+          <div class="social-links" aria-label="Sociale medier">
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="X">x</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Firma</h3>
+          <a href="#">Om SelfBack</a>
+          <a href="#">Kontakt SelfBack</a>
+          <a href="#">Info</a>
+        </div>
+        <div class="footer-column">
+          <h3>Ressourcer</h3>
+          <a href="#">SelfBack Publikationer</a>
+          <a href="#">Gode Ressourcer</a>
+        </div>
+        <div class="footer-column">
+          <h3>App</h3>
+          <a href="#">FAQ</a>
+          <a href="#">Få SelfBack</a>
+          <a href="#">Tilgængelighed</a>
+          <a href="#">Erklæring</a>
+        </div>
+        <div class="footer-column">
+          <h3>Site</h3>
+          <a href="#">Privatlivspolitik</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </footer>
+
+</body>
 </html>

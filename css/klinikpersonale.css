@@ -1,1 +1,255 @@
 .subpage-hero { background: linear-gradient(135deg, #397db4 0%, #31527e 100%); }
+/* HERO */
+
+
+/* HERO */
+
+.clinic-hero {
+    position: relative;
+    min-height: 330px;
+    background-image: url("../files/klinikpersonale-hero.jpg");
+    background-size: cover;
+    background-position: center 85%;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Blåt transparent overlay */
+.clinic-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(37, 46, 80, 0.72);
+    z-index: -1;
+}
+
+.clinic-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 482px;
+    gap: 30px;
+}
+
+/* Tekst */
+.clinic-hero__content {
+    max-width: 360px;
+    padding: 25px 0;
+}
+
+.clinic-hero__content h1 {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.clinic-hero__content {
+    max-width: 430px;
+    padding: 25px 0;
+}
+
+.clinic-hero__content h1 {
+    color: #ffffff;
+    font-size: 32px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.clinic-hero__content p {
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* CE-MÆRKNING */
+
+.clinic-approval {
+    background: white;
+    padding: 45px 0 0;
+    overflow: hidden;
+}
+
+.clinic-approval__grid {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    align-items: stretch;
+    gap: 0;
+    min-height: 350px;
+}
+
+/* Illustration */
+.clinic-approval__image {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-width: 0;
+    overflow: visible;
+}
+
+.clinic-approval__image img {
+    width: 700px;
+    max-width: none;
+    height: auto;
+    display: block;
+}
+
+/* Tekst */
+.clinic-approval__content {
+    align-self: center;
+    padding: 35px 30px 35px 20px;
+    min-width: 0;
+}
+
+.clinic-approval__content h2 {
+    margin-bottom: 25px;
+}
+
+.clinic-approval__content p {
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+
+/* PROCES */
+
+.clinic-process {
+    background: #f3f5fa;
+    padding: 60px 0;
+}
+
+.clinic-process__timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    position: relative;
+}
+
+.clinic-process__timeline::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: #3981df;
+}
+
+.clinic-process__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.clinic-process__number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #3981df;
+    color: white;
+    border: 5px solid #f3f5fa;
+    outline: 1px solid #3981df;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.clinic-process__card {
+    width: 100%;
+    background: white;
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #e1e3e8;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.07);
+}
+
+.clinic-process__card h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.clinic-process__card p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* FAQ */
+
+.clinic-faq {
+    background: white;
+    padding: 65px 0 55px;
+}
+
+.clinic-faq__container {
+    max-width: 1000px;
+}
+
+.clinic-faq__container h2 {
+    margin-bottom: 25px;
+}
+
+.clinic-faq__item {
+    border-bottom: 1px solid #d5d5d5;
+}
+
+.clinic-faq__question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 19px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    color: inherit;
+}
+
+.clinic-faq__question:hover {
+    color: #3981df;
+}
+
+.clinic-faq__question:focus-visible {
+    outline: 2px solid #3981df;
+    outline-offset: 4px;
+}
+
+.clinic-faq__icon {
+    font-size: 25px;
+    font-weight: 400;
+    color: #888;
+    padding-left: 15px;
+}
+
+.clinic-faq__answer {
+    padding: 0 40px 22px 0;
+    max-width: 800px;
+}
+
+.clinic-faq__answer p {
+    line-height: 1.7;
+}
+
+
+/* APP DOWNLOAD */
+
+.clinic-faq__downloads {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 55px;
+}
+
+.clinic-faq__downloads img {
+    height: 38px;
+    width: auto;
+}
+
