@@ -76,7 +76,7 @@
 .borger-help__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: clamp(50px, 7vw, 110px);
 }
 
@@ -122,7 +122,13 @@
 }
 
 .borger-help__text {
-  align-self: start;
+  /* Lader illustrationen udfylde den resterende højde i kolonnen. */
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+  width: 100%;
+  max-width: 48ch;
 }
 
 .borger-help__text h2,
@@ -132,21 +138,18 @@
 }
 
 .borger-help__text p {
-  max-width: 48ch;
   margin: 0;
   line-height: 1.5;
 }
 
 .borger-help__illustration {
   display: block;
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
-  max-width: 550px;
-  height: auto;
-  margin: 18px auto 0;
+  margin: 18px 0 0;
   object-fit: contain;
-  object-position: center;
-  /* Visuelt større uden at ændre billedets plads i layoutet. */
-  transform: scale(1.8);
+  object-position: center bottom;
 }
 
 
@@ -427,9 +430,6 @@
     font-size: 16px;
   }
 
-  .borger-help__illustration {
-    transform: scale(1.5);
-  }
 }
 
 
@@ -475,6 +475,10 @@
     gap: 34px;
   }
 
+  .borger-help__text {
+    display: block;
+  }
+
   .borger-help__features {
     gap: 12px;
   }
@@ -508,10 +512,7 @@
   }
 
   .borger-help__illustration {
-    width: 100%;
-    max-width: 400px;
     height: auto;
-    transform: scale(1.3);
   }
 
   .borger-access__intro img {
