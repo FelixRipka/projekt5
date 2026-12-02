@@ -39,7 +39,6 @@
 
 .clinic-hero__content h1 {
     color: #ffffff;
-    font-size: 22px;
     margin-bottom: 18px;
 }
 
@@ -50,14 +49,12 @@
 
 .clinic-hero__content h1 {
     color: #ffffff;
-    font-size: 32px;
     margin-bottom: 20px;
     line-height: 1.2;
 }
 
 .clinic-hero__content p {
     color: #ffffff;
-    font-size: 18px;
     line-height: 1.6;
 }
 
@@ -167,12 +164,11 @@
 }
 
 .clinic-process__card h3 {
-    font-size: 15px;
+    
     margin-bottom: 6px;
 }
 
 .clinic-process__card p {
-    font-size: 13px;
     line-height: 1.5;
 }
 
@@ -252,4 +248,3 @@
     height: 38px;
     width: auto;
 }
-

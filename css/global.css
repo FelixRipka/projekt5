@@ -19,7 +19,7 @@ body {
   color: var(--ink);
   background: var(--white);
   font-family: "Open Sans", Arial, sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
 }
 
@@ -31,6 +31,15 @@ h1, h2, h3 {
   font-family: "Roboto", Arial, sans-serif;
   font-weight: 700;
   line-height: 1.15;
+}
+
+h1 { font-size: 32px; }
+h2 { font-size: 28px; }
+h3 { font-size: 20px; }
+
+p {
+  margin-top: 0;
+  font-size: 18px;
 }
 
 .container {
@@ -171,7 +180,7 @@ h1, h2, h3 {
   padding: 50px 0;
 }
 
-.subpage-grid h1 { font-size: 48px; max-width: 620px; }
+.subpage-grid h1 { max-width: 620px; }
 .subpage-grid p { max-width: 570px; }
 .subpage-grid .eyebrow { text-transform: uppercase; letter-spacing: 1.5px; font-size: 12px; font-weight: 700; }
 .subpage-grid .button { margin-top: 18px; background: var(--white); color: var(--blue-dark); }
@@ -213,5 +222,4 @@ h1, h2, h3 {
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
   .subpage-grid { grid-template-columns: 1fr; }
-  .subpage-grid h1 { font-size: 38px; }
 }
