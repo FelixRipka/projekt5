@@ -1,4 +1,4 @@
-/* 1. Hero: baggrund, introduktion og appvisning. */
+/* HERO */
 .borger-hero {
   position: relative;
   min-height: 385px;
@@ -62,8 +62,7 @@
 }
 
 
-/* 2. Fordele: ikonbokse, forklarende tekst og yogaillustration. */
-
+/* FORDELE */
 .borger-help {
   padding-block: clamp(44px, 6vw, 76px);
   background: var(--white);
@@ -118,7 +117,6 @@
 }
 
 .borger-help__text {
-  /* Lader illustrationen udfylde den resterende højde i kolonnen. */
   display: flex;
   flex-direction: column;
   align-self: stretch;
@@ -149,8 +147,7 @@
 }
 
 
-/* 3. Adgang: introduktion og illustration. */
-
+/* ADGANG TIL APPEN */
 .borger-access {
   padding-block: clamp(44px, 6vw, 76px);
   background: var(--light);
@@ -186,10 +183,8 @@
 }
 
 
-/* 4. Trinliste: forbindelseslinje, markører, numre og tekstkort. */
-
+/* SÅDAN KOMMER DU I GANG */
 .borger-steps {
-  /* Samler afstande og placering, så linje og markører følger trinene. */
   --trin-blaa: #3180ed;
   --trin-afstand: 16px;
   --markoer-midte: 40px;
@@ -208,7 +203,6 @@
 }
 
 .borger-steps > li:not(:last-child)::before {
-  /* Forbind kun de trin, der efterfølges af et nyt trin. */
   position: absolute;
   top: var(--markoer-midte);
   bottom: calc(0px - var(--trin-afstand) - var(--markoer-midte));
@@ -220,7 +214,6 @@
 }
 
 .borger-steps > li::after {
-  /* Markør oven på forbindelseslinjen. */
   position: absolute;
   z-index: 1;
   top: var(--markoer-midte);
@@ -236,7 +229,6 @@
 }
 
 .borger-step__number {
-  /* Nummeret flugter med kortets øverste kant. */
   position: absolute;
   z-index: 2;
   top: 7px;
@@ -254,7 +246,6 @@
 }
 
 .borger-step__number::before {
-  /* Lille pil mellem nummeret og tekstkortet. */
   position: absolute;
   top: 50%;
   right: calc(100% - 3px);
@@ -266,7 +257,6 @@
 }
 
 .borger-step__card {
-  /* Samme lodrette forskydning som nummercirklen, så de flugter. */
   transform: translateY(7px);
   min-height: 80px;
   padding: 14px 18px 16px 50px;
@@ -288,34 +278,35 @@
 }
 
 
-
+/* FAQ */
 .borger-faq {
-  padding-block: clamp(44px, 7vw, 88px);
-  background-color: var(--white);
+  padding: 62px 0 48px;
+  background: var(--white);
+}
+
+.borger-faq__container {
+  max-width: 1000px;
 }
 
 .borger-faq h2 {
-  margin-bottom: 12px;
+  margin-bottom: 22px;
 }
 
 .borger-faq__item {
-  border-bottom: 1px solid #d5d9df;
+  border-bottom: 1px solid #dfe6ef;
 }
 
 .borger-faq__item summary {
+  position: relative;
   display: flex;
+  min-height: 58px;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  min-height: 76px;
-  padding: 18px 24px 18px 0;
-  color: var(--ink);
-  font-family: "Roboto", Arial, sans-serif;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
-  list-style: none;
+  padding: 14px 34px 14px 0;
   cursor: pointer;
+  list-style: none;
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .borger-faq__item summary::-webkit-details-marker {
@@ -323,79 +314,56 @@
 }
 
 .borger-faq__item summary::after {
-  flex: 0 0 20px;
-  height: 20px;
+  position: absolute;
+  top: 50%;
+  right: 4px;
   color: var(--muted);
-  background:
-    linear-gradient(currentColor, currentColor) center / 20px 1px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 1px 20px no-repeat;
-  content: "";
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1;
+  content: "+";
+  transform: translateY(-50%);
 }
 
-.borger-faq__item[open] > summary {
-  color: #3180ed;
-}
-
-.borger-faq__item[open] > summary::after {
-  color: inherit;
-  background-size: 20px 1px, 0 0;
+.borger-faq__item[open] summary::after {
+  content: "−";
 }
 
 .borger-faq__item summary:focus-visible {
   outline: 2px solid var(--blue);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 .borger-faq__item p {
-  max-width: 70ch;
+  max-width: 78ch;
   margin: 0;
-  padding: 0 24px 22px 0;
-  font-size: 18px;
+  padding: 0 36px 20px 0;
+  line-height: 1.65;
 }
 
-.borger-faq__item p a {
-  color: var(--blue-dark);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
-.borger-faq__downloads {
+/* APP DOWNLOAD */
+.borger-downloads {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 20px;
-  margin-top: clamp(40px, 7vw, 88px);
+  justify-content: center;
+  gap: 16px;
+  margin-top: 48px;
 }
 
-.borger-faq__downloads a {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
+.borger-downloads a,
+.borger-downloads img {
+  display: block;
 }
 
-.borger-faq__downloads img {
-  width: 108px;
-  height: auto;
-}
-
-.borger-faq__item.animerer {
-  overflow: hidden;
-}
-
-.borger-faq__item.animerer summary:focus-visible {
-  outline-offset: -2px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .borger-faq__item summary {
-    transition: color 180ms ease;
-  }
+.borger-downloads img {
+  width: 120px;
+  height: 40px;
+  object-fit: contain;
 }
 
 
-/* 6. Tablet: reducer størrelser og mellemrum, mens to kolonner bevares. */
-
+/* TABLET */
 @media (max-width: 900px) {
   .borger-hero,
   .borger-hero__grid {
@@ -444,11 +412,10 @@
   .borger-help__text p {
     font-size: 16px;
   }
-
 }
 
 
-/* 7. Mobil: stabl indholdet og forenkl trinlisten. */
+/* MOBIL */
 @media (max-width: 640px) {
   .borger-hero {
     min-height: 0;
@@ -479,7 +446,8 @@
   }
 
   .borger-help,
-  .borger-access {
+  .borger-access,
+  .borger-faq {
     padding-block: 42px;
   }
 
@@ -561,13 +529,23 @@
     padding-left: 58px;
   }
 
+  .borger-faq__item summary {
+    min-height: 56px;
+    font-size: 15px;
+  }
+
+  .borger-downloads {
+    gap: 12px;
+    margin-top: 36px;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 
-/* 8. Respekter systemindstillingen om reduceret bevægelse. */
+/* REDUCERET BEVÆGELSE */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
