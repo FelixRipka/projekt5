@@ -1,24 +1,58 @@
-// FAQ – åbne og lukke spørgsmål
+function startFaqAnimation() {
+  const spoergsmaal = document.querySelectorAll(".klinikpersonale-faq-punkt");
+  const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const faqQuestions = document.querySelectorAll(
-    ".clinic-faq__question"
-);
+  spoergsmaal.forEach(punkt => {
+    const overskrift = punkt.querySelector("summary");
+    let animation;
+    let lukker = false;
 
-faqQuestions.forEach((question) => {
+    overskrift.addEventListener("click", event => {
+      if (typeof punkt.animate !== "function") {
+        return;
+      }
 
-    question.addEventListener("click", () => {
+      event.preventDefault();
 
-        const answer = question.nextElementSibling;
-        const isOpen =
-            question.getAttribute("aria-expanded") === "true";
+      const skalAabne = lukker || !punkt.open;
+      const starthoejde = punkt.getBoundingClientRect().height;
 
-        question.setAttribute("aria-expanded", !isOpen);
-        answer.hidden = isOpen;
+      animation?.cancel();
+      punkt.open = skalAabne;
 
-        const icon = question.querySelector(".clinic-faq__icon");
+      if (reduceretBevaegelse.matches) {
+        lukker = false;
+        punkt.classList.remove("animerer");
+        return;
+      }
 
-        icon.textContent = isOpen ? "+" : "−";
+      // Mål den højde, punktet skal ende på.
+      const sluthoejde = punkt.getBoundingClientRect().height;
 
+      // Hold svaret synligt, mens højden animeres ned ved lukning.
+      punkt.open = true;
+      lukker = !skalAabne;
+      punkt.classList.add("animerer");
+
+      animation = punkt.animate(
+        [
+          { height: `${starthoejde}px` },
+          { height: `${sluthoejde}px` }
+        ],
+        {
+          duration: 350,
+          easing: "ease-in-out"
+        }
+      );
+
+      animation.onfinish = () => {
+        punkt.open = skalAabne;
+        punkt.classList.remove("animerer");
+        lukker = false;
+        animation = undefined;
+      };
     });
+  });
+}
 
-});
+startFaqAnimation();
