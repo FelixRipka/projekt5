@@ -1,3 +1,5 @@
+const APPSKIFT_INTERVAL = 2500;
+
 function startEffektTaellere() {
   const talgruppe = document.querySelector(".laege-effekt-tal");
 
@@ -174,14 +176,14 @@ function startAppskift() {
   function visSkaerm(indeks) {
     aktiv = indeks;
 
-    skaerme.forEach((skaerm, i) => {
+    for (let i = 0; i < antal; i += 1) {
       const placering = (i - aktiv + antal) % antal;
       const erAktiv = String(i === aktiv);
 
-      skaerm.dataset.placering = placeringer[placering];
-      skaerm.setAttribute("aria-pressed", erAktiv);
+      skaerme[i].dataset.placering = placeringer[placering];
+      skaerme[i].setAttribute("aria-pressed", erAktiv);
       prikker[i].setAttribute("aria-pressed", erAktiv);
-    });
+    }
   }
 
   function opdaterLoop() {
@@ -189,8 +191,8 @@ function startAppskift() {
 
     if (synlig && !document.hidden && !reduceretBevaegelse.matches) {
       timer = window.setInterval(() => {
-  visSkaerm((aktiv + 1) % antal);
-}, 2500);
+        visSkaerm((aktiv + 1) % antal);
+      }, APPSKIFT_INTERVAL);
     }
   }
 
@@ -202,6 +204,33 @@ function startAppskift() {
   skaerme.forEach((skaerm, indeks) => {
     skaerm.addEventListener("click", () => vaelgSkaerm(indeks));
     prikker[indeks].addEventListener("click", () => vaelgSkaerm(indeks));
+  });
+
+  appskift.addEventListener("keydown", event => {
+    let indeks;
+
+    switch (event.key) {
+      case "ArrowLeft":
+        indeks = (aktiv - 1 + antal) % antal;
+        break;
+      case "ArrowRight":
+        indeks = (aktiv + 1) % antal;
+        break;
+      case "Home":
+        indeks = 0;
+        break;
+      case "End":
+        indeks = antal - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    vaelgSkaerm(indeks);
+
+    const knapper = prikker.includes(event.target) ? prikker : skaerme;
+    knapper[indeks].focus();
   });
 
   if (kanObservere) {
