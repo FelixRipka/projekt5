@@ -2,14 +2,12 @@
 <svg id="Lag_2" data-name="Lag 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.71 10.02">
   <defs>
     <style>
-      /* Tyndere streger giver linjer og yderringe samme lette udtryk som mockuppen. */
       .cls-1 {
         fill: none;
         stroke: #3180ed;
         stroke-miterlimit: 10;
         stroke-width: .1px;
       }
-
       .cls-2 {
         fill: #3180ed;
       }
@@ -19,11 +17,6 @@
   <circle class="cls-1" cx="2.26" cy="1.5" r="1.38"/>
   <circle class="cls-2" cx="12.81" cy="1.5" r="1.05"/>
   <circle class="cls-1" cx="12.81" cy="1.5" r="1.38"/>
-  <!-- Skaleret ned til mockuppens cirkelstørrelse; samme for de resterende trinmarkører. -->
-  <g transform="translate(2.26 7.76) scale(.9) translate(-2.26 -7.76)">
-    <ellipse class="cls-2" cx="2.26" cy="7.76" rx="2.26" ry="2.27"/>
-    <polyline class="cls-2" points="2.82 5.85 2.28 4.45 1.7 5.85"/>
-  </g>
   <line class="cls-1" x1="3.64" y1="1.5" x2="11.43" y2="1.5"/>
   <circle class="cls-2" cx="23.35" cy="1.5" r="1.05"/>
   <circle class="cls-1" cx="23.35" cy="1.5" r="1.38"/>
@@ -34,6 +27,10 @@
   <circle class="cls-2" cx="44.45" cy="1.5" r="1.05"/>
   <circle class="cls-1" cx="44.45" cy="1.5" r="1.38"/>
   <line class="cls-1" x1="35.28" y1="1.5" x2="43.07" y2="1.5"/>
+  <g transform="translate(2.26 7.76) scale(.9) translate(-2.26 -7.76)">
+    <ellipse class="cls-2" cx="2.26" cy="7.76" rx="2.26" ry="2.27"/>
+    <polyline class="cls-2" points="2.82 5.85 2.28 4.45 1.7 5.85"/>
+  </g>
   <g transform="translate(12.81 7.76) scale(.9) translate(-12.81 -7.76)">
     <ellipse class="cls-2" cx="12.81" cy="7.76" rx="2.26" ry="2.27"/>
     <polyline class="cls-2" points="13.37 5.85 12.82 4.45 12.25 5.85"/>
