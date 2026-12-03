@@ -121,8 +121,8 @@
 /* Et digitalt værktøj til lænderygsmerter */
 
 .laege-vaerktoej {
-  padding-top: clamp(16px, 2.5vw, 32px);
-  padding-bottom: clamp(44px, 7vw, 88px);
+padding-top: clamp(12px, 1.8vw, 24px);
+padding-bottom: clamp(32px, 5vw, 64px);
   background-color: var(--light);
 }
 
@@ -634,13 +634,28 @@
   outline-offset: 2px;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .laege-fordele-kort {
-    transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+@media (min-width: 641px) {
+  .laege-fordele {
+    padding-bottom: 28px;
   }
 
-  .laege-fordele-kort:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 4px 8px rgba(34, 45, 61, 0.13);
+  .laege-vaerktoej {
+    padding-top: 12px;
+    padding-bottom: 32px;
+  }
+
+  .laege-vaerktoej-indhold {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(28px, 5vw, 72px);
+  }
+
+  .laege-vaerktoej .laege-appskift {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: min(100%, 330px);
+    padding-block: 12px 0;
   }
 }
