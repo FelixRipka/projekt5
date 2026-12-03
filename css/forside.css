@@ -24,7 +24,7 @@
 
 .hero-brand {
   display: block;
-  margin-bottom: 18px;
+  margin-bottom: 42px;
 }
 
 .hero-logo {
@@ -38,7 +38,7 @@
   font-family: "Open Sans", Arial, sans-serif;
   line-height: 1.22;
   font-weight: 400;
-  margin-bottom: 24px;
+  margin-bottom: 46px;
 }
 
 .store-links { display: flex; gap: 12px; }
@@ -69,9 +69,9 @@
 
 .hero-phone-image {
   position: absolute;
-  bottom: -220px;
+  bottom: -250px;
   right: clamp(-400px, -26.5vw, -200px);
-  width: 1300px;
+  width: 1500px;
   max-width: none;
   height: auto;
   transform: translateY(var(--phone-offset, 0));
@@ -304,7 +304,7 @@
   }
 
   body.homepage .hero-brand {
-    margin-bottom: 16px;
+    margin-bottom: 34px;
   }
 
   body.homepage .hero-logo {
@@ -321,7 +321,7 @@
   body.homepage .store-links {
     position: absolute;
     left: 0;
-    bottom: 25px;
+    bottom: 40px;
     flex-direction: column;
     gap: 8px;
   }
