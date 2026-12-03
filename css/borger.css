@@ -173,15 +173,6 @@
   line-height: 1.6;
 }
 
-.borger-access__intro img {
-  display: block;
-  width: min(100%, 390px);
-  height: auto;
-  margin: 24px auto 0;
-  object-fit: contain;
-}
-
-
 /* SÅDAN KOMMER DU I GANG */
 .borger-steps {
   --trin-blaa: #3180ed;
@@ -383,12 +374,6 @@
     gap: 14px;
   }
 
-  .borger-feature__icon {
-    flex-basis: 54px;
-    width: 54px;
-    height: 54px;
-  }
-
   .borger-feature__icon img {
     width: 27px;
     height: 27px;
@@ -408,11 +393,6 @@
 
   .borger-help__illustration {
     height: auto;
-  }
-
-  .borger-access__intro img {
-    width: min(100%, 340px);
-    margin-top: 18px;
   }
 
   .borger-steps {
@@ -452,5 +432,128 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+
+/* APP-SKÆRME */
+.borger-appskift {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-self: center;
+  width: min(100%, 400px);
+  padding-block: 18px;
+}
+
+.borger-appskift-skaerm {
+  grid-area: 1 / 1;
+  place-self: center;
+  width: 42%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  transform: translateX(var(--forskydning, 0%)) scale(0.9);
+  transition: transform 380ms ease-in-out;
+}
+
+.borger-appskift-skaerm[data-placering="venstre"] {
+  --forskydning: -68%;
+}
+
+.borger-appskift-skaerm[data-placering="hoejre"] {
+  --forskydning: 68%;
+}
+
+.borger-appskift-skaerm[aria-pressed="true"] {
+  z-index: 1;
+  transform: translateX(0) scale(1.07);
+}
+
+.borger-appskift-skaerm img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 2.08;
+  object-fit: contain;
+}
+
+.borger-appskift-skaerm:focus-visible {
+  position: relative;
+  outline: none;
+}
+
+.borger-appskift-skaerm:focus-visible::after {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 20px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background-color: #3180ED;
+  content: "";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .borger-appskift-skaerm {
+    transition: none;
+  }
+}
+
+.borger-appskift-kontrol:not([hidden]) {
+  position: relative;
+  grid-area: 2 / 1;
+  display: grid;
+  justify-items: center;
+  margin-top: 16px;
+}
+
+.borger-appskift-prikker {
+  display: flex;
+}
+
+.borger-appskift-prik {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.borger-appskift-prik::before {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  content: "";
+}
+
+.borger-appskift-prik[aria-pressed="true"]::before {
+  border-color: #3180ED;
+  background-color: #3180ED;
+}
+
+.borger-appskift-kontrol button:focus-visible {
+  outline: 2px solid #3180ED;
+  outline-offset: 2px;
+}
+
+
+/* TRININDFADE */
+@media (prefers-reduced-motion: no-preference) {
+  .borger-steps.har-indfading .borger-step__card,
+  .borger-steps.har-indfading .borger-step__number {
+    opacity: 0;
+    transition: opacity 900ms ease-in-out;
+  }
+
+  .borger-steps.har-indfading .er-synligt .borger-step__card,
+  .borger-steps.har-indfading .er-synligt .borger-step__number {
+    opacity: 1;
   }
 }

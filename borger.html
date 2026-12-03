@@ -87,7 +87,7 @@
 
           <article class="borger-feature">
             <span class="borger-feature__icon">
-              <img src="files/hjerte.svg" alt="">
+              <img src="files/cirkelmedtjektegn.svg" alt="">
             </span>
             <div>
               <h3>Selvhjælp</h3>
@@ -129,11 +129,50 @@
             Få et bedre overblik over din proces og dine fremskridt undervejs.
           </p>
 
-          <img
-            src="files/selfback-tre-skaerme.png"
-            alt="SelfBack vist på tre smartphones"
-            loading="lazy"
-          >
+          <div class="borger-appskift" role="group" aria-label="Vælg en skærm fra SelfBack-appen">
+            <button
+              class="borger-appskift-skaerm"
+              type="button"
+              data-placering="venstre"
+              aria-label="Dagligt skridtmål"
+              aria-pressed="false"
+            >
+              <img src="files/stepsmobil.png" alt="">
+            </button>
+
+            <button
+              class="borger-appskift-skaerm"
+              type="button"
+              data-placering="midte"
+              aria-label="Program"
+              aria-pressed="true"
+            >
+              <img src="files/planmobil.png" alt="">
+            </button>
+
+            <button
+              class="borger-appskift-skaerm"
+              type="button"
+              data-placering="hoejre"
+              aria-label="Øvelser"
+              aria-pressed="false"
+            >
+              <img src="files/programmobil.png" alt="">
+            </button>
+
+            <div class="borger-appskift-kontrol" role="group" aria-label="Styr appvisningen" hidden>
+              <div class="borger-appskift-prikker" role="group" aria-label="Vælg appskærm">
+                <button type="button" class="borger-appskift-prik" data-skaerm="0"
+                  aria-label="Vis dagligt skridtmål" aria-pressed="false"></button>
+
+                <button type="button" class="borger-appskift-prik" data-skaerm="1"
+                  aria-label="Vis program" aria-pressed="true"></button>
+
+                <button type="button" class="borger-appskift-prik" data-skaerm="2"
+                  aria-label="Vis øvelser" aria-pressed="false"></button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <ol class="borger-steps" aria-label="Fire trin til at komme i gang med SelfBack">
@@ -276,6 +315,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/borger.js"></script>
   <script src="js/faq.js"></script>
 </body>
 </html>
