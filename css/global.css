@@ -2,10 +2,10 @@
   --header-height: 90px;
   --blue: #3180ed;
   --blue-dark: #1846a3;
-  --ink: #222d3d;
+  --ink: #121212;
   --white: #ffffff;
   --light: #f4f6f9;
-  --muted: #687285;
+  --muted: #121212;
   --footer: #384d79;
 }
 
@@ -100,11 +100,11 @@ p {
 }
 
 .nav-links a:hover {
-  color: #000;
+  color: #121212;
 }
 
 .nav-links a.active {
-  color: #000;
+  color: #121212;
 }
 
 .nav-links a.active { font-weight: 700; }
