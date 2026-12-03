@@ -1,17 +1,12 @@
 /* HERO */
 .borger-hero {
+  --subpage-hero-image: url("../files/borger-hero.jpg");
+
   position: relative;
   min-height: 385px;
   overflow: hidden;
   isolation: isolate;
   color: var(--white);
-  background-color: var(--footer);
-  background-image:
-    linear-gradient(90deg, rgba(28, 40, 70, 0.82) 0%, rgba(28, 40, 70, 0.48) 100%),
-    url("../files/hero-billede.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
 }
 
 .borger-hero__grid {
@@ -82,13 +77,15 @@
 
 .borger-feature {
   position: relative;
-  --feature-overhang: clamp(12px, calc(50vw - 560px), 51px);
+  --feature-overlap: 51px;
 
   display: flex;
   align-items: center;
   min-height: 102px;
   gap: 20px;
-  padding: 0 20px 0 calc(102px - var(--feature-overhang) + 20px);
+  width: calc(100% - var(--feature-overlap));
+  margin-left: var(--feature-overlap);
+  padding: 0 20px 0 calc(102px - var(--feature-overlap) + 20px);
   border-radius: 10px;
   background: var(--light);
   box-shadow: 0 2px 5px rgba(34, 45, 61, 0.1);
@@ -97,7 +94,7 @@
 .borger-feature__icon {
   position: absolute;
   top: 50%;
-  left: calc(0px - var(--feature-overhang));
+  left: calc(0px - var(--feature-overlap));
   display: grid;
   flex: 0 0 102px;
   width: 102px;
@@ -298,9 +295,11 @@
   }
 
   .borger-feature {
+    --feature-overlap: 41px;
+
     min-height: 82px;
     gap: 14px;
-    padding-left: calc(82px - var(--feature-overhang) + 14px);
+    padding-left: calc(82px - var(--feature-overlap) + 14px);
   }
 
   .borger-feature__icon {
