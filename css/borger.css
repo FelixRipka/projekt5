@@ -445,6 +445,8 @@
 
 /* APP-SKÆRME */
 .borger-appskift {
+  --appskift-vertikal-forskydning: 30px;
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-self: center;
@@ -461,7 +463,7 @@
   border-radius: 12px;
   background: transparent;
   cursor: pointer;
-  transform: translateX(var(--forskydning, 0%)) scale(0.9);
+  transform: translateY(var(--appskift-vertikal-forskydning)) translateX(var(--forskydning, 0%)) scale(0.9);
   transition: transform 380ms ease-in-out;
 }
 
@@ -475,7 +477,7 @@
 
 .borger-appskift-skaerm[aria-pressed="true"] {
   z-index: 1;
-  transform: translateX(0) scale(1.07);
+  transform: translateY(var(--appskift-vertikal-forskydning)) translateX(0) scale(1.07);
 }
 
 .borger-appskift-skaerm img {
@@ -514,6 +516,7 @@
   display: grid;
   justify-items: center;
   margin-top: 16px;
+  transform: translateY(var(--appskift-vertikal-forskydning));
 }
 
 .borger-appskift-prikker {
