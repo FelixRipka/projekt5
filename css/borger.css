@@ -81,24 +81,31 @@
 }
 
 .borger-feature {
+  position: relative;
+  --feature-overhang: clamp(12px, calc(50vw - 560px), 51px);
+
   display: flex;
   align-items: center;
   min-height: 102px;
   gap: 20px;
-  padding: 10px 20px 10px 0;
+  padding: 0 20px 0 calc(102px - var(--feature-overhang) + 20px);
   border-radius: 10px;
   background: var(--light);
   box-shadow: 0 2px 5px rgba(34, 45, 61, 0.1);
 }
 
 .borger-feature__icon {
+  position: absolute;
+  top: 50%;
+  left: calc(0px - var(--feature-overhang));
   display: grid;
-  flex: 0 0 76px;
-  width: 76px;
-  height: 76px;
+  flex: 0 0 102px;
+  width: 102px;
+  height: 102px;
   place-items: center;
   border-radius: 50%;
   background: var(--blue);
+  transform: translateY(-50%);
 }
 
 .borger-feature__icon img {
@@ -293,12 +300,13 @@
   .borger-feature {
     min-height: 82px;
     gap: 14px;
+    padding-left: calc(82px - var(--feature-overhang) + 14px);
   }
 
   .borger-feature__icon {
-    flex-basis: 64px;
-    width: 64px;
-    height: 64px;
+    flex-basis: 82px;
+    width: 82px;
+    height: 82px;
   }
 
   .borger-feature__icon img {
@@ -370,7 +378,7 @@
   }
 
   .borger-feature {
-    min-height: 70px;
+    min-height: 82px;
     gap: 14px;
   }
 
