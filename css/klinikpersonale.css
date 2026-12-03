@@ -58,11 +58,15 @@
 
 .clinic-process {
     background: #f3f5fa;
-    padding: 45px 0 70px;
+    padding-block: clamp(44px, 7vw, 88px);
 }
 
 .clinic-process__timeline {
     width: 100%;
+}
+
+.clinic-process__timeline h2 {
+    margin-bottom: clamp(24px, 3vw, 36px);
 }
 
 /* SVG OG TAL */
