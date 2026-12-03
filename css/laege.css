@@ -199,10 +199,40 @@
   line-height: 1;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
+  .laege-vaerktoej,
+  .laege-effekt + .laege-henvisning {
+    background-color: var(--white);
+  }
+
+  .laege-effekt {
+    padding-block: 24px;
+    background-color: var(--light);
+  }
+
+  .laege-effekt-intro {
+    font-size: 17px;
+    line-height: 1.45;
+  }
+
   .laege-effekt-tal {
     grid-template-columns: 1fr;
-    margin-top: 32px;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .laege-effekt-tal strong {
+    margin-bottom: 5px;
+    font-size: 42px;
+  }
+
+  .laege-effekt-tal li > span {
+    display: block;
+    max-width: 19ch;
+    margin-inline: auto;
+    font-size: 22px;
+    line-height: 1.35;
+    text-wrap: balance;
   }
 }
 
@@ -357,30 +387,129 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 640px) {
+  .laege-henvisning-guide {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    padding: 22px clamp(4px, 3vw, 14px) 28px;
+  }
+
+  .laege-henvisning-guide::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-color: var(--light);
+    box-shadow: 0 0 0 100vmax var(--light);
+    clip-path: inset(0 -100vmax);
+    content: "";
+  }
+
+.laege-henvisning-guide h2 {
+  margin-inline: calc(0px - clamp(4px, 3vw, 14px));
+}
+
   .laege-henvisning-trin {
-    --markoer-midte: 17px;
+    --trin-blaa: #3180ed;
+    --trin-afstand: 14px;
+    --grafik-bredde: 110px;
+    --grafik-hoejde: 56px;
+
+    display: grid;
+    gap: var(--trin-afstand);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .laege-henvisning-trin > li {
-    padding-left: 0;
+    position: relative;
+    min-width: 0;
+    padding-left: 72px;
+    list-style: none;
   }
 
-  .laege-henvisning-trin > li:not(:last-child)::before,
-  .laege-henvisning-trin > li::after,
-  .laege-henvisning-nummer::before {
-    display: none;
+  .laege-henvisning-trin > li:not(:last-child)::before {
+    position: absolute;
+    top: 42px;
+    bottom: calc(0px - var(--trin-afstand) - 14px);
+    left: 13.65px;
+    display: block;
+    width: 1.8px;
+    transform: translateX(-50%);
+    background-color: var(--trin-blaa);
+    content: "";
+  }
+
+  .laege-henvisning-trin > li::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto auto 0;
+    display: block;
+    width: var(--grafik-bredde);
+    height: var(--grafik-hoejde);
+    transform: none;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background: url("../files/trinfraettilfire.svg") 0 var(--trin-grafik-y, 0px) / 100% auto no-repeat;
+    pointer-events: none;
+    content: "";
+  }
+
+  /* Udsnit af SVG'en ved de fire trin. */
+  .laege-henvisning-trin > li:nth-child(2) {
+    --trin-grafik-y: -97.69px;
+  }
+
+  .laege-henvisning-trin > li:nth-child(3) {
+    --trin-grafik-y: -195.38px;
+  }
+
+  .laege-henvisning-trin > li:nth-child(4) {
+    --trin-grafik-y: -293.14px;
   }
 
   .laege-henvisning-nummer {
-    left: 12px;
-    width: 34px;
-    height: 34px;
-    font-size: 18px;
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 82.2px;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    transform: translateX(-50%);
+    background: none;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .laege-henvisning-nummer::before {
+    content: none;
   }
 
   .laege-henvisning-kort {
-    padding-left: 58px;
+    box-sizing: border-box;
+    min-height: 70px;
+    padding: 8px 12px 8px 51px;
+    border-radius: 11px;
+    background-color: var(--white, #fff);
+    box-shadow: 0 2px 4px rgba(34, 45, 61, 0.22);
+  }
+
+  .laege-henvisning-kort h3 {
+    margin: 0 0 3px;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .laege-henvisning-kort p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.35;
   }
 }
 
