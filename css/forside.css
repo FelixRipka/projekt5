@@ -88,11 +88,6 @@
   padding: 22px 0 56px;
 }
 
-.homepage-footer {
-  position: relative;
-  z-index: 2;
-}
-
 .path-section h2 {
   margin-bottom: 20px;
   color: #121212;
@@ -262,7 +257,6 @@
   .card-bottom { margin-top: 14px; }
   .card-bottom .button { width: 168px; min-height: 44px; padding: 10px 20px; font-size: 12px; }
   .card-illustration { width: 160px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 620px) {
@@ -439,41 +433,4 @@
     right: -80px;
   }
 
-  body.homepage .homepage-footer {
-    min-height: 0;
-    padding: 26px 0 40px;
-  }
-
-  body.homepage .homepage-footer .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 18px;
-  }
-
-  body.homepage .homepage-footer .footer-brand {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  body.homepage .homepage-footer .brand img {
-    width: 86px;
-  }
-
-  body.homepage .homepage-footer .social-links {
-    margin: 0;
-  }
-
-  body.homepage .homepage-footer .footer-column {
-    gap: 6px;
-  }
-
-  body.homepage .homepage-footer .footer-column h3 {
-    margin-bottom: 2px;
-    font-size: 14px;
-  }
-
-  body.homepage .homepage-footer .footer-column span {
-    font-size: 14px;
-  }
 }
