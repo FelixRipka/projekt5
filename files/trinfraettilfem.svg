@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Lag_2" data-name="Lag 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.71 10.02">
+<svg id="Lag_6" data-name="Lag 6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.71 10.02">
   <defs>
     <style>
       .cls-1 {
@@ -17,34 +17,29 @@
   <circle class="cls-1" cx="2.26" cy="1.5" r="1.38"/>
   <circle class="cls-2" cx="12.81" cy="1.5" r="1.05"/>
   <circle class="cls-1" cx="12.81" cy="1.5" r="1.38"/>
-  <line class="cls-1" x1="3.64" y1="1.5" x2="11.43" y2="1.5"/>
   <circle class="cls-2" cx="23.35" cy="1.5" r="1.05"/>
   <circle class="cls-1" cx="23.35" cy="1.5" r="1.38"/>
-  <line class="cls-1" x1="14.19" y1="1.5" x2="21.97" y2="1.5"/>
   <circle class="cls-2" cx="33.9" cy="1.5" r="1.05"/>
   <circle class="cls-1" cx="33.9" cy="1.5" r="1.38"/>
-  <line class="cls-1" x1="24.73" y1="1.5" x2="32.52" y2="1.5"/>
   <circle class="cls-2" cx="44.45" cy="1.5" r="1.05"/>
   <circle class="cls-1" cx="44.45" cy="1.5" r="1.38"/>
+  <line class="cls-1" x1="3.64" y1="1.5" x2="11.43" y2="1.5"/>
+  <line class="cls-1" x1="14.19" y1="1.5" x2="21.97" y2="1.5"/>
+  <line class="cls-1" x1="24.73" y1="1.5" x2="32.52" y2="1.5"/>
   <line class="cls-1" x1="35.28" y1="1.5" x2="43.07" y2="1.5"/>
   <g transform="translate(2.26 7.76) scale(.9) translate(-2.26 -7.76)">
     <ellipse class="cls-2" cx="2.26" cy="7.76" rx="2.26" ry="2.27"/>
-    <polyline class="cls-2" points="2.82 5.85 2.28 4.45 1.7 5.85"/>
   </g>
   <g transform="translate(12.81 7.76) scale(.9) translate(-12.81 -7.76)">
     <ellipse class="cls-2" cx="12.81" cy="7.76" rx="2.26" ry="2.27"/>
-    <polyline class="cls-2" points="13.37 5.85 12.82 4.45 12.25 5.85"/>
   </g>
   <g transform="translate(23.35 7.76) scale(.9) translate(-23.35 -7.76)">
     <ellipse class="cls-2" cx="23.35" cy="7.76" rx="2.26" ry="2.27"/>
-    <polyline class="cls-2" points="23.91 5.85 23.37 4.45 22.79 5.85"/>
   </g>
   <g transform="translate(33.9 7.76) scale(.9) translate(-33.9 -7.76)">
     <ellipse class="cls-2" cx="33.9" cy="7.76" rx="2.26" ry="2.27"/>
-    <polyline class="cls-2" points="34.46 5.85 33.92 4.45 33.34 5.85"/>
   </g>
   <g transform="translate(44.45 7.76) scale(.9) translate(-44.45 -7.76)">
     <ellipse class="cls-2" cx="44.45" cy="7.76" rx="2.26" ry="2.27"/>
-    <polyline class="cls-2" points="45.01 5.85 44.46 4.45 43.89 5.85"/>
   </g>
 </svg>
