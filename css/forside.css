@@ -165,7 +165,7 @@
   z-index: 3;
   min-width: 230px;
   min-height: 58px;
-  font-size: 14px;
+  font-size: clamp(14px, calc(1vw + 9px), 18px);
 }
 
 .card-illustration {
@@ -228,7 +228,6 @@
     min-width: 0;
     min-height: 30px;
     padding: 6px 12px;
-    font-size: 10px;
     white-space: nowrap;
   }
   .card-illustration { right: 8px; width: 140px; height: auto; }
@@ -255,7 +254,7 @@
   .path-card h3 { font-size: 18px; margin-bottom: 10px; }
   .path-card > p:not(.card-label) { width: 72%; min-height: 78px; font-size: 13px; }
   .card-bottom { margin-top: 14px; }
-  .card-bottom .button { width: 168px; min-height: 44px; padding: 10px 20px; font-size: 12px; }
+  .card-bottom .button { width: 168px; min-height: 44px; padding: 10px 20px; }
   .card-illustration { width: 160px; }
 }
 
@@ -411,7 +410,6 @@
     min-width: 0;
     min-height: 42px;
     padding: 8px 12px;
-    font-size: 16px;
   }
 
   body.homepage .card-illustration {
