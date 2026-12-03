@@ -66,10 +66,6 @@
 
 /* SVG OG TAL */
 
-.clinic-process__vertical {
-    display: none;
-}
-
 /* Tilpasset mockuppen: smallere tidslinje, centrering over kortene og større trin-tal. */
 .clinic-process__visual {
     position: relative;
@@ -148,16 +144,5 @@
 
     .clinic-process__number.er-synligt {
         opacity: 1;
-    }
-}
-
-@media (max-width: 640px) {
-    .brand img {
-        width: 88px;
-    }
-
-    .clinic-hero .subpage-hero__visual img {
-        width: 620px;
-        transform: translate(-50%, -52%);
     }
 }
