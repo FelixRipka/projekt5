@@ -340,10 +340,11 @@ p {
   }
 
   .site-footer.homepage-footer .footer-brand {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: contents;
+  }
+
+  .site-footer.homepage-footer .brand {
+    grid-column: 1;
   }
 
   .site-footer.homepage-footer .brand img {
@@ -351,6 +352,8 @@ p {
   }
 
   .site-footer.homepage-footer .social-links {
+    grid-column: 2;
+    align-self: center;
     margin: 0;
   }
 
