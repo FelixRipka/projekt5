@@ -70,7 +70,7 @@
             Derfor kan du trygt henvise til SelfBack
           </h2>
 
-          <ul class="laege-fordele-kortliste" role="list">
+          <ul id="laege-fordele-kortliste" class="laege-fordele-kortliste" role="list" aria-labelledby="laege-fordele-titel">
             <li class="laege-fordele-kort">
               <img src="files/cemaerke.svg" alt="" width="56" height="56">
               <h3>CE-mærket</h3>
@@ -330,6 +330,9 @@
         </div>
         <div class="footer-column">
           <h3>Site</h3>
+          <span>Om SelfBack</span>
+          <span>Kontakt SelfBack</span>
+          <span>Vilkår</span>
           <span>Privatlivspolitik</span>
           <span>Cookies</span>
         </div>
@@ -338,5 +341,75 @@
 
     <script src="js/laege.js"></script>
     <script src="js/faq.js"></script>
+    <script>
+      (() => {
+        const liste = document.querySelector("#laege-fordele-kortliste");
+        const kort = Array.from(liste.children);
+        const mobil = window.matchMedia("(max-width: 640px)");
+        const mindreBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let traek = null;
+
+        function kortposition(element) {
+          return element.offsetLeft - kort[0].offsetLeft;
+        }
+
+        function aktivtKort() {
+          const kortafstand = kortposition(kort[1]);
+          return Math.round(liste.scrollLeft / kortafstand);
+        }
+
+        function gaaTilKort(indeks) {
+          const gyldigtIndeks = Math.max(0, Math.min(indeks, kort.length - 1));
+          liste.scrollTo({
+            left: kortposition(kort[gyldigtIndeks]),
+            behavior: mindreBevaegelse.matches ? "auto" : "smooth"
+          });
+        }
+
+        function opdaterFokus() {
+          if (mobil.matches) {
+            liste.tabIndex = 0;
+          } else {
+            liste.removeAttribute("tabindex");
+          }
+        }
+
+        liste.addEventListener("keydown", (event) => {
+          if (!mobil.matches || event.target !== liste) return;
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+          event.preventDefault();
+          gaaTilKort(aktivtKort() + (event.key === "ArrowRight" ? 1 : -1));
+        });
+
+        liste.addEventListener("pointerdown", (event) => {
+          if (!mobil.matches || event.pointerType !== "mouse" || event.button !== 0) return;
+
+          traek = { id: event.pointerId, x: event.clientX, start: liste.scrollLeft };
+          liste.setPointerCapture(event.pointerId);
+          liste.classList.add("er-under-traek");
+          event.preventDefault();
+        });
+
+        liste.addEventListener("pointermove", (event) => {
+          if (traek?.id !== event.pointerId) return;
+
+          liste.scrollLeft = traek.start + traek.x - event.clientX;
+        });
+
+        function afslutTraek(event) {
+          if (traek?.id !== event.pointerId) return;
+
+          const indeks = mobil.matches ? aktivtKort() : 0;
+          traek = null;
+          liste.classList.remove("er-under-traek");
+          if (mobil.matches) gaaTilKort(indeks);
+        }
+
+        liste.addEventListener("lostpointercapture", afslutTraek);
+        mobil.addEventListener("change", opdaterFokus);
+        opdaterFokus();
+      })();
+    </script>
   </body>
 </html>
