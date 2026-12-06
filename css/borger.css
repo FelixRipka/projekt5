@@ -56,6 +56,15 @@
   object-fit: contain;
 }
 
+@media (max-width: 640px) {
+  .borger-hero .subpage-hero__visual {
+    height: 260px;
+  }
+
+  .borger-hero .subpage-hero__visual video {
+    width: 530px;
+  }
+}
 
 /* FORDELE */
 .borger-help {
@@ -368,12 +377,26 @@
     gap: 34px;
   }
 
+  .borger-help__grid {
+    row-gap: 0;
+  }
+
   .borger-help__text {
-    display: block;
+    display: contents;
+  }
+
+  .borger-help__text h2 {
+    grid-row: 1;
+  }
+
+  .borger-help__text p {
+    grid-row: 2;
   }
 
   .borger-help__features {
+    grid-row: 3;
     gap: 12px;
+    margin-block: 34px;
   }
 
   .borger-feature {
@@ -399,7 +422,9 @@
   }
 
   .borger-help__illustration {
+    grid-row: 4;
     height: auto;
+    margin-top: 0;
   }
 
   .borger-steps {

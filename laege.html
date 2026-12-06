@@ -41,7 +41,7 @@
           <div class="subpage-hero__content">
             <h2 id="laege-intro-titel">Er du praktiserende læge?</h2>
             <p>
-              SelfBack er en digital app til selvhjælp og behandling af lænderygsmerter. Fra 2027 skal danske borgere kunne få adgang til appen gratis gennem henvisning fra deres praktiserende læge.
+             SelfBack er en digital app til selvhjælp og behandling af lænderygsmerter. Fra 2027 skal danske borgere kunne få adgang til appen gratis gennem henvisning fra deres praktiserende læge. Her kan du få et overblik over SelfBack, appens godkendelsesstatus og hvordan den kan indgå i patientens behandlingsforløb.
 
 
             </p>
@@ -70,31 +70,34 @@
             Derfor kan du trygt henvise til SelfBack
           </h2>
 
-          <ul id="laege-fordele-kortliste" class="laege-fordele-kortliste" role="list" aria-labelledby="laege-fordele-titel">
-            <li class="laege-fordele-kort">
-              <img src="files/cemaerke.svg" alt="" width="56" height="56">
-              <h3>CE-mærket</h3>
-              <p>Opfylder EU's krav til sikkerhed, sundhed og kvalitet.</p>
-            </li>
+          <div class="laege-fordele-karrusel">
+            <ul id="laege-fordele-kortliste" class="laege-fordele-kortliste" role="list" aria-labelledby="laege-fordele-titel">
+              <li class="laege-fordele-kort">
+                <img src="files/cemaerke.svg" alt="" width="56" height="56">
+                <h3>CE-mærket</h3>
+                <p>Opfylder EU's krav til sikkerhed, sundhed og kvalitet.</p>
+              </li>
 
-            <li class="laege-fordele-kort">
-              <img src="files/krone.svg" alt="" width="56" height="56">
-              <h3>Officielt anbefalet</h3>
-              <p>SelfBack er anbefalet af Lægemiddelstyrelsen.</p>
-            </li>
+              <li class="laege-fordele-kort">
+                <img src="files/krone.svg" alt="" width="56" height="56">
+                <h3>Officielt anbefalet</h3>
+                <p>SelfBack er anbefalet af Lægemiddelstyrelsen.</p>
+              </li>
 
-            <li class="laege-fordele-kort">
-              <img src="files/reagensglas.svg" alt="" width="56" height="56">
-              <h3>Fagligt anerkendt</h3>
-              <p>Udviklet i samarbejde med eksperter og baseret på forskning.</p>
-            </li>
+              <li class="laege-fordele-kort">
+                <img src="files/reagensglas.svg" alt="" width="56" height="56">
+                <h3>Fagligt anerkendt</h3>
+                <p>Udviklet i samarbejde med eksperter og baseret på forskning.</p>
+              </li>
 
-            <li class="laege-fordele-kort">
-              <img src="files/hjerte.svg" alt="" width="56" height="56">
-              <h3>Sundhed.dk</h3>
-              <p>Er på Sundhed.dk's liste over anbefalede sundhedsapps.</p>
-            </li>
-          </ul>
+              <li class="laege-fordele-kort">
+                <img src="files/hjerte.svg" alt="" width="56" height="56">
+                <h3>Sundhed.dk</h3>
+                <p>Er på Sundhed.dk's liste over anbefalede sundhedsapps.</p>
+              </li>
+            </ul>
+            <span class="laege-fordele-karrusel__hint" aria-hidden="true">›</span>
+          </div>
         </div>
       </section>
 
@@ -338,23 +341,32 @@
       </div>
     </footer>
 
+    <script src="js/main.js"></script>
     <script src="js/laege.js"></script>
     <script src="js/faq.js"></script>
     <script>
       (() => {
         const liste = document.querySelector("#laege-fordele-kortliste");
-        const kort = Array.from(liste.children);
+        if (!liste) return;
+
+        const originaleKort = Array.from(liste.children);
         const mobil = window.matchMedia("(max-width: 640px)");
         const mindreBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let kort = originaleKort;
         let traek = null;
+        let loopTimer;
+        let originalStart = 0;
+        let cyklusLaengde = 0;
 
         function kortposition(element) {
           return element.offsetLeft - kort[0].offsetLeft;
         }
 
         function aktivtKort() {
-          const kortafstand = kortposition(kort[1]);
-          return Math.round(liste.scrollLeft / kortafstand);
+          return kort.reduce((naermeste, element, indeks) => {
+            const afstand = Math.abs(kortposition(element) - liste.scrollLeft);
+            return afstand < naermeste.afstand ? { indeks, afstand } : naermeste;
+          }, { indeks: 0, afstand: Infinity }).indeks;
         }
 
         function gaaTilKort(indeks) {
@@ -365,12 +377,59 @@
           });
         }
 
-        function opdaterFokus() {
-          if (mobil.matches) {
-            liste.tabIndex = 0;
-          } else {
+        function lavKlon(element) {
+          const klon = element.cloneNode(true);
+          klon.setAttribute("aria-hidden", "true");
+          klon.setAttribute("inert", "");
+          klon.dataset.karruselKlon = "";
+          return klon;
+        }
+
+        function opdaterKarrusel() {
+          window.clearTimeout(loopTimer);
+          liste.querySelectorAll("[data-karrusel-klon]").forEach(klon => klon.remove());
+          liste.scrollLeft = 0;
+          kort = originaleKort;
+          originalStart = 0;
+          cyklusLaengde = 0;
+
+          if (!mobil.matches || originaleKort.length < 2) {
             liste.removeAttribute("tabindex");
+            return;
           }
+
+          const foerKloner = document.createDocumentFragment();
+          const efterKloner = document.createDocumentFragment();
+          const foersteEfterKlon = lavKlon(originaleKort[0]);
+
+          originaleKort.forEach(element => {
+            foerKloner.append(lavKlon(element));
+            efterKloner.append(element === originaleKort[0] ? foersteEfterKlon : lavKlon(element));
+          });
+
+          liste.prepend(foerKloner);
+          liste.append(efterKloner);
+          kort = Array.from(liste.children);
+          originalStart = kortposition(originaleKort[0]);
+          cyklusLaengde = foersteEfterKlon.offsetLeft - originaleKort[0].offsetLeft;
+          liste.scrollLeft = originalStart;
+          liste.tabIndex = 0;
+        }
+
+        function planlaLoop() {
+          window.clearTimeout(loopTimer);
+
+          if (!mobil.matches || !cyklusLaengde) return;
+
+          loopTimer = window.setTimeout(() => {
+            if (traek) return;
+
+            if (liste.scrollLeft < originalStart) {
+              liste.scrollLeft += cyklusLaengde;
+            } else if (liste.scrollLeft >= originalStart + cyklusLaengde) {
+              liste.scrollLeft -= cyklusLaengde;
+            }
+          }, 120);
         }
 
         liste.addEventListener("keydown", (event) => {
@@ -402,12 +461,19 @@
           const indeks = mobil.matches ? aktivtKort() : 0;
           traek = null;
           liste.classList.remove("er-under-traek");
-          if (mobil.matches) gaaTilKort(indeks);
+          if (mobil.matches) {
+            gaaTilKort(indeks);
+            planlaLoop();
+          }
         }
 
+        liste.addEventListener("scroll", planlaLoop, { passive: true });
         liste.addEventListener("lostpointercapture", afslutTraek);
-        mobil.addEventListener("change", opdaterFokus);
-        opdaterFokus();
+        mobil.addEventListener("change", opdaterKarrusel);
+        window.addEventListener("resize", () => {
+          if (mobil.matches) opdaterKarrusel();
+        });
+        opdaterKarrusel();
       })();
     </script>
   </body>
