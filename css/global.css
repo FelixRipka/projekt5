@@ -7,11 +7,11 @@
   --header-height: 90px;
   --blue: #3180ed;
   --blue-hover: #236fd1;
-  --blue-dark: #1846a3;
+  --blue-link: #1846a3;
   --ink: #121212;
   --white: #ffffff;
   --light: #f4f6f9;
-  --footer: #384d79;
+  --deep-blue: #464f74;
 }
 
 /* BASIS */
@@ -186,7 +186,7 @@ p {
 .site-footer {
   position: relative;
   z-index: 2;
-  background: var(--footer);
+  background: var(--deep-blue);
   color: var(--white);
   min-height: 230px;
   padding: 54px 0;
@@ -288,7 +288,7 @@ p {
   overflow: hidden;
   isolation: isolate;
   color: var(--white);
-  background-color: var(--footer);
+  background-color: var(--deep-blue);
   background-image:
     linear-gradient(90deg, rgba(28, 40, 70, 0.82) 0%, rgba(28, 40, 70, 0.48) 100%),
     var(--subpage-hero-image, none);

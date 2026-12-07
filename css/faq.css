@@ -73,7 +73,7 @@
 
 /* Links i svaret */
 .faq-punkt p a {
-  color: var(--blue-dark);
+  color: var(--blue-link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
