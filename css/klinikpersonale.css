@@ -156,17 +156,9 @@
 
 /* Mobil (højst 640px): kompakt layout og lodret tidslinje */
 @media (max-width: 640px) {
-  /* Mindre header og margener (kun på denne side) */
-  :root {
-    --header-height: 80px;
-  }
-
+  /* Mindre sidemargener (kun på denne side) */
   .container {
     width: min(100% - 44px, 1120px);
-  }
-
-  .site-header .brand img {
-    width: 66px;
   }
 
   /* Hero: mørkere overlay og mindre tekst */
@@ -179,16 +171,6 @@
   .clinic-hero .subpage-hero__content {
     max-width: none;
     padding: 18px 0 4px;
-  }
-
-  .clinic-hero .subpage-hero__content h2 {
-    margin-bottom: 14px;
-    font-size: 18px;
-  }
-
-  .clinic-hero .subpage-hero__content p {
-    font-size: 14px;
-    line-height: 1.45;
   }
 
   /* CE-mærkning: én kolonne, illustrationen skjules */
@@ -209,21 +191,15 @@
     padding: 0;
   }
 
-  /* Mindre overskrifter i sektionerne */
+  /* Mindre afstand under overskrifterne */
   .clinic-approval__content h2,
   .clinic-process__timeline h2,
   .faq-section h2 {
     margin-bottom: 14px;
-    font-size: 18px;
-  }
-
-  .clinic-approval__content h2 {
-    max-width: 230px;
   }
 
   .clinic-approval__content p {
     margin: 0;
-    font-size: 14px;
     line-height: 1.4;
   }
 
@@ -234,10 +210,6 @@
   /* Forløb: kompakt sektion, tidslinjebilledet skjules */
   .clinic-process {
     padding-block: 18px 22px;
-  }
-
-  .clinic-process__timeline h2 {
-    max-width: 180px;
   }
 
   .clinic-process__visual {
@@ -322,37 +294,5 @@
     margin: 0;
     font-size: 10px;
     line-height: 1.35;
-  }
-
-  /* FAQ: mindre størrelser (overskrifter, spørgsmål, svar og download-knapper) */
-  .faq-section {
-    padding-block: 22px 24px;
-  }
-
-  .faq-section .faq-punkt summary {
-    gap: 8px;
-    min-height: 48px;
-    padding: 12px 0;
-    font-size: 13px;
-  }
-
-  .faq-section .faq-punkt summary::after {
-    flex-basis: 16px;
-    height: 16px;
-    background-size: 16px 1px, 1px 16px;
-  }
-
-  .faq-section .faq-punkt p {
-    padding: 0 0 14px;
-    font-size: 14px;
-  }
-
-  .faq-section .faq-downloads {
-    gap: 24px;
-    margin-top: 24px;
-  }
-
-  .faq-section .faq-downloads img {
-    width: 96px;
   }
 }

@@ -361,18 +361,3 @@
     white-space: nowrap;
   }
 }
-
-/* Smal mobil (højst 620px): højere header, smallere navbar og mindre logo */
-@media (max-width: 620px) {
-  .homepage {
-    --header-height: 94px;
-  }
-
-  .homepage .navbar {
-    width: calc(100% - 52px);
-  }
-
-  .homepage .site-header .brand img {
-    width: 80px;
-  }
-}

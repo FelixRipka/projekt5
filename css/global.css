@@ -161,6 +161,15 @@ p {
   .nav-links a { height: 48px; padding: 0 10px; }
 }
 
+/* Smal mobil (højst 620px): højere header, smallere navbar og mindre logo */
+@media (max-width: 620px) {
+  :root { --header-height: 94px; }
+
+  .site-header .navbar { width: calc(100% - 52px); }
+
+  .site-header .brand img { width: 80px; }
+}
+
 /* KNAP */
 
 /* Blå knap, bruges til links og handlinger */
