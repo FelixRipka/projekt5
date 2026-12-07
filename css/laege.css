@@ -408,6 +408,57 @@ padding-bottom: clamp(32px, 5vw, 64px);
   line-height: 1.4;
 }
 
+@media (min-width: 641px) {
+  .laege-henvisning-trin > li:not(:last-child)::before {
+    top: 78.48px;
+    bottom: calc(4px - var(--trin-afstand));
+    left: 6px;
+    width: 2.69px;
+  }
+
+  .laege-henvisning-trin > li::after {
+    top: -5px;
+    left: -14.74px;
+    width: 167.13px;
+    height: 84.48px;
+    transform: none;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    background: url("../files/trinfraettilfire.svg") 0 var(--trin-grafik-y, 0px) / 100% auto no-repeat;
+    pointer-events: none;
+  }
+
+  .laege-henvisning-trin > li:nth-child(2) {
+    --trin-grafik-y: -148.43px;
+  }
+
+  .laege-henvisning-trin > li:nth-child(3) {
+    --trin-grafik-y: -296.86px;
+  }
+
+  .laege-henvisning-trin > li:nth-child(4) {
+    --trin-grafik-y: -445.4px;
+  }
+
+  .laege-henvisning-nummer {
+    top: -5px;
+    left: 67.91px;
+    width: 84.48px;
+    height: 84.48px;
+    transform: none;
+    background: none;
+  }
+
+  .laege-henvisning-nummer::before {
+    content: none;
+  }
+
+  .laege-henvisning-kort {
+    padding-left: 82px;
+  }
+}
+
 @media (min-width: 851px) {
   .laege-ce-illustration {
     transform: translateX(-24px);
