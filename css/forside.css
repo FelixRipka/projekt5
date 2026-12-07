@@ -1,3 +1,8 @@
+/* FORSIDE */
+
+/* HERO */
+
+/* Heroens baggrund */
 .hero {
   height: 675px;
   position: relative;
@@ -5,9 +10,10 @@
   overflow-x: clip;
   overflow-y: visible;
   color: var(--white);
-  background: url("../files/hero-billede.png?v=20261201-1204") center center / cover no-repeat;
+  background: url("../files/hero-billede.png") center center / cover no-repeat;
 }
 
+/* To kolonner: tekst og telefonbillede */
 .hero-grid {
   height: 100%;
   display: grid;
@@ -15,6 +21,7 @@
   align-items: end;
 }
 
+/* Heroens tekstkolonne */
 .hero-content {
   align-self: center;
   padding-bottom: 22px;
@@ -22,17 +29,18 @@
   z-index: 2;
 }
 
+/* Logo-blokken i heroen */
 .hero-brand {
-  display: block;
   margin-bottom: 42px;
 }
 
+/* Logoet skalerer med skærmbredden */
 .hero-logo {
   width: clamp(280px, 33vw, 500px);
   height: auto;
-  filter: none;
 }
 
+/* Heroens overskrift (h2) */
 .hero h2 {
   max-width: 500px;
   font-family: "Open Sans", Arial, sans-serif;
@@ -41,6 +49,7 @@
   margin-bottom: 46px;
 }
 
+/* App Store / Google Play-knapper */
 .store-links { display: flex; gap: 12px; }
 
 .store-link {
@@ -50,13 +59,14 @@
   overflow: hidden;
 }
 
+/* Størrelse på butiksbilleder */
 .store-link img {
   width: 96px;
   height: 32px;
-  display: block;
   object-fit: contain;
 }
 
+/* Kolonnen med telefonbilledet */
 .hero-image {
   height: 675px;
   position: relative;
@@ -64,9 +74,9 @@
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  padding-right: 0;
 }
 
+/* Telefonbilledet: stort, rager ud af heroen og glider ind via --phone-offset (sat af JS) */
 .hero-phone-image {
   position: absolute;
   bottom: -250px;
@@ -80,30 +90,38 @@
   object-position: bottom;
 }
 
+/* VÆLG DIN VEJ */
+
+/* Sektionen med de tre path cards */
 .path-section {
-  min-height: 259px;
   position: relative;
   z-index: 3;
   background: var(--light);
   padding: 47px 0 66px;
 }
 
+/* Sektionens overskrift */
 .path-section h2 {
   margin-bottom: 20px;
-  color: #121212;
 }
 
+/* Bredere indholdsbredde end standard */
 .path-section .container {
   width: min(1292px, calc(100% - 64px));
 }
 
+/* Kortene ligger i en række (liste uden punkter) */
 .path-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, 420px);
   justify-content: start;
   gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
+/* Ét path card med illustration nederst til højre */
 .path-card {
   position: relative;
   width: 420px;
@@ -116,24 +134,26 @@
   overflow: hidden;
 }
 
+/* Lille label øverst på kortet ("Til borgerne" osv.) */
 .card-label {
   position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #121212;
   font-size: 14px;
   font-weight: 700;
   margin: 0 0 20px;
 }
 
+/* Ikon i labelen */
 .label-icon {
   width: 22px;
   height: 22px;
   object-fit: contain;
 }
 
+/* Kortets overskrift */
 .path-card h3 {
   position: relative;
   z-index: 2;
@@ -141,16 +161,18 @@
   margin-bottom: 12px;
 }
 
+/* Kortets beskrivelse */
 .path-card > p:not(.card-label) {
   width: 78%;
   min-height: 112px;
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.45;
   position: relative;
   z-index: 2;
 }
 
+/* Området med knappen nederst på kortet */
 .card-bottom {
   position: absolute;
   right: 26px;
@@ -160,6 +182,7 @@
   align-items: center;
 }
 
+/* Knappen på kortet */
 .card-bottom .button {
   position: relative;
   z-index: 3;
@@ -168,6 +191,7 @@
   font-size: clamp(14px, calc(1vw + 9px), 18px);
 }
 
+/* Illustrationen bag teksten */
 .card-illustration {
   position: absolute;
   right: -80px;
@@ -179,6 +203,7 @@
   object-position: bottom;
 }
 
+/* Finjustering af hver illustrations placering */
 .card-illustration--clinic {
   transform: translateX(24px);
 }
@@ -191,111 +216,21 @@
   transform: translateX(22px);
 }
 
-@media (max-width: 900px) {
-  .hero { height: 675px; }
-  .hero-grid { height: 675px; }
-  .hero-image { height: 675px; }
-  .hero-grid { grid-template-columns: 55% 45%; }
-  .hero-phone-image {
-    bottom: -220px;
-    width: 960px;
-    right: clamp(-440px, -50vw, -320px);
-  }
-  .path-section { padding: 43px 0 40px; }
-  .path-section .container { width: min(1120px, calc(100% - 64px)); }
-  .path-section h2 { margin-bottom: 10px; }
-  .path-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .path-card {
-    width: auto;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 438 / 400;
-    padding: 12px;
-    border-radius: 8px;
-  }
-  .card-label { gap: 4px; font-size: 9px; margin-bottom: 12px; }
-  .label-icon { width: 14px; height: 14px; }
-  .path-card h3 { font-size: 14px; margin-bottom: 6px; }
-  .path-card > p:not(.card-label) {
-    width: 78%;
-    min-height: 60px;
-    font-size: 10px;
-    line-height: 1.4;
-  }
-  .card-bottom { position: relative; inset: auto; margin-top: 10px; }
-  .card-bottom .button {
-    width: auto;
-    min-width: 0;
-    min-height: 30px;
-    padding: 6px 12px;
-    white-space: nowrap;
-  }
-  .card-illustration { right: 8px; width: 140px; height: auto; }
-}
-
-@media (max-width: 620px) {
-  .hero { height: 675px; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-content { padding: 52px 0 20px; }
-  .hero-image { height: 360px; justify-content: center; }
-  .hero-phone-image {
-    top: 220px;
-    bottom: auto;
-    width: 900px;
-    right: clamp(-400px, -85vw, -320px);
-  }
-  .store-links { flex-wrap: wrap; }
-  .path-section { padding-top: 34px; }
-  .path-section .container { width: min(1120px, calc(100% - 32px)); }
-  .path-grid { grid-template-columns: 1fr; }
-  .path-card { min-height: 250px; aspect-ratio: auto; padding: 18px 20px; }
-  .card-label { gap: 6px; font-size: 10px; margin-bottom: 14px; }
-  .label-icon { width: 18px; height: 18px; }
-  .path-card h3 { font-size: 18px; margin-bottom: 10px; }
-  .path-card > p:not(.card-label) { width: 72%; min-height: 78px; font-size: 13px; }
-  .card-bottom { margin-top: 14px; }
-  .card-bottom .button { width: 168px; min-height: 44px; padding: 10px 20px; }
-  .card-illustration { width: 160px; }
-}
-
-@media (max-width: 620px) {
-  body.homepage {
-    padding-top: 94px;
-  }
-
-  body.homepage .site-header,
-  body.homepage .navbar {
-    height: 94px;
-  }
-
-  body.homepage .navbar.container {
-    width: calc(100% - 52px);
-  }
-
-  body.homepage .navbar .brand img {
-    width: 80px;
-  }
-
-  body.homepage .nav-links {
-    top: 94px;
-  }
-}
-
+/* TABLET OG MOBIL (højst 1362px) */
 @media (max-width: 1362px) {
-  body.homepage .hero {
+  /* Lavere hero; teksten placeres frit oven på billedet */
+  .hero {
     height: 493px;
     overflow: hidden;
-    background-position: center center;
   }
 
-  body.homepage .hero-grid {
+  .hero-grid {
     position: relative;
     display: block;
     width: 100%;
-    height: 100%;
   }
 
-  body.homepage .hero-content {
+  .hero-content {
     position: absolute;
     top: 72px;
     left: 26px;
@@ -304,22 +239,23 @@
     padding: 0;
   }
 
-  body.homepage .hero-brand {
+  .hero-brand {
     margin-bottom: 34px;
   }
 
-  body.homepage .hero-logo {
+  .hero-logo {
     width: 190px;
   }
 
-  body.homepage .hero h2 {
+  .hero h2 {
     max-width: 340px;
     margin: 0;
     font-size: 20px;
     line-height: 1.32;
   }
 
-  body.homepage .store-links {
+  /* Butiksknapper under hinanden nederst i heroen */
+  .store-links {
     position: absolute;
     left: 0;
     bottom: 40px;
@@ -327,110 +263,116 @@
     gap: 8px;
   }
 
-  body.homepage .store-link,
-  body.homepage .store-link img {
+  .store-link,
+  .store-link img {
     width: 115px;
     height: 38px;
   }
 
-  body.homepage .hero-image {
+  /* Telefonbilledet dækker hele heroen */
+  .hero-image {
     position: absolute;
     inset: 0;
     height: auto;
-    padding: 0;
   }
 
-  body.homepage .hero-phone-image {
+  .hero-phone-image {
     top: 190px;
     right: clamp(-375px, calc(53.5vw - 541px), -209px);
     bottom: auto;
     width: 900px;
-    transform: none;
   }
 
-  body.homepage .path-section {
-    min-height: 0;
+  /* Path cards-sektionen: mindre afstande og kortene under hinanden */
+  .path-section {
     padding: 49px 0 58px;
   }
 
-  body.homepage .path-section .container {
+  .path-section .container {
     width: calc(100% - 52px);
   }
 
-  body.homepage .path-section h2 {
+  .path-section h2 {
     margin-bottom: 10px;
     font-size: 20px;
   }
 
-  body.homepage .path-grid {
+  .path-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
 
-  body.homepage .path-card {
+  /* Mindre kort */
+  .path-card {
     width: auto;
     height: 294px;
-    min-height: 0;
-    aspect-ratio: auto;
     padding: 18px 19px;
     border-radius: 16px;
   }
 
-  body.homepage .card-label {
+  .card-label {
     gap: 5px;
     margin-bottom: 12px;
     font-size: 12px;
   }
 
-  body.homepage .label-icon {
+  .label-icon {
     width: 15px;
     height: 15px;
   }
 
-  body.homepage .path-card h3 {
+  .path-card h3 {
     margin-bottom: 8px;
     font-size: 20px;
   }
 
-  body.homepage .path-card > p:not(.card-label) {
-    width: 78%;
+  .path-card > p:not(.card-label) {
     min-height: 0;
     font-size: 16px;
     line-height: 1.35;
   }
 
-  body.homepage .card-bottom {
-    position: absolute;
+  .card-bottom {
     right: auto;
     bottom: 44px;
     left: 19px;
-    margin: 0;
   }
 
-  body.homepage .card-bottom .button {
+  .card-bottom .button {
     width: 164px;
     min-width: 0;
     min-height: 42px;
     padding: 8px 12px;
   }
 
-  body.homepage .card-illustration {
-    right: -80px;
-    bottom: 0;
-    width: 350px;
-    height: auto;
-  }
-
-  body.homepage .card-illustration--citizen {
+  /* Illustrationerne justeres, så de ikke dækker teksten */
+  .card-illustration--citizen {
     right: -115px;
   }
 
-  body.homepage .card-illustration--clinic {
-    right: -45px;
+  .card-illustration--clinic {
+    right: -70px;
+  }
+}
+
+/* Knaptekst på path cards brydes ikke over flere linjer (højst 900px) */
+@media (max-width: 900px) {
+  .card-bottom .button {
+    white-space: nowrap;
+  }
+}
+
+/* Smal mobil (højst 620px): højere header, smallere navbar og mindre logo */
+@media (max-width: 620px) {
+  .homepage {
+    --header-height: 94px;
   }
 
-  body.homepage .card-illustration--doctor {
-    right: -80px;
+  .homepage .navbar {
+    width: calc(100% - 52px);
   }
 
+  .homepage .site-header .brand img {
+    width: 80px;
+  }
 }

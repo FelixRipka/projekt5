@@ -1,6 +1,9 @@
+// Borgersiden: skiftende app-skærme og fade-in af de fire trin i "Sådan får du adgang til SelfBack"
+
+// Tid mellem automatisk skift af app-skærm (ms)
 const BORGER_APPSKIFT_INTERVAL = 2500;
 
-/* Appskærme: automatisk skift, knapper og tastaturstyring. */
+// Skifter automatisk app-skærm hvert 2,5 sekund, og lader brugeren vælge med klik, prikker og tastatur
 function startBorgerAppskift() {
   const appskift = document.querySelector(".borger-appskift");
 
@@ -8,6 +11,7 @@ function startBorgerAppskift() {
     return;
   }
 
+  // Henter skærme, prikker og kontrol; stopper hvis markup ikke passer (3 skærme og 3 prikker)
   const skaerme = Array.from(appskift.querySelectorAll(".borger-appskift-skaerm"));
   const prikker = Array.from(appskift.querySelectorAll(".borger-appskift-prik"));
   const kontrol = appskift.querySelector(".borger-appskift-kontrol");
@@ -17,6 +21,7 @@ function startBorgerAppskift() {
     return;
   }
 
+  // Tilstand: aktiv skærm, om sektionen er synlig, og timer til autoskift
   const antal = skaerme.length;
   const kanObservere = "IntersectionObserver" in window;
   const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,6 +33,7 @@ function startBorgerAppskift() {
   let synlig = !kanObservere;
   let timer;
 
+  // Sætter placering (midte/højre/venstre) og aria-pressed ud fra den aktive skærm
   function visSkaerm(indeks) {
     aktiv = indeks;
 
@@ -41,6 +47,7 @@ function startBorgerAppskift() {
     }
   }
 
+  // Starter/stopper autoskift: kun når sektionen er synlig, fanen er aktiv og bevægelse er tilladt
   function opdaterLoop() {
     window.clearInterval(timer);
 
@@ -51,16 +58,19 @@ function startBorgerAppskift() {
     }
   }
 
+  // Brugervalg af skærm: viser den og genstarter timeren
   function vaelgSkaerm(indeks) {
     visSkaerm(indeks);
     opdaterLoop();
   }
 
+  // Klik på skærm eller prik vælger skærmen
   skaerme.forEach((skaerm, indeks) => {
     skaerm.addEventListener("click", () => vaelgSkaerm(indeks));
     prikker[indeks].addEventListener("click", () => vaelgSkaerm(indeks));
   });
 
+  // Tastaturstyring: pile skifter, Home/End går til første/sidste
   appskift.addEventListener("keydown", event => {
     let indeks;
 
@@ -84,10 +94,12 @@ function startBorgerAppskift() {
     event.preventDefault();
     vaelgSkaerm(indeks);
 
+    // Flytter fokus til den valgte knap (prik eller skærm)
     const knapper = prikker.includes(event.target) ? prikker : skaerme;
     knapper[indeks].focus();
   });
 
+  // Pauser autoskift, når under 25 % af sektionen er synlig
   if (kanObservere) {
     const synligGraense = 0.25;
 
@@ -99,18 +111,21 @@ function startBorgerAppskift() {
     observer.observe(appskift);
   }
 
+  // Pauser også ved skjult fane eller ændret bevægelsesindstilling
   document.addEventListener("visibilitychange", opdaterLoop);
   reduceretBevaegelse.addEventListener("change", opdaterLoop);
 
+  // Viser kontrollen (skjult uden JS) og starter
   kontrol.hidden = false;
   visSkaerm(aktiv);
   opdaterLoop();
 }
 
-/* Trin: fade ind i rækkefølge, når de kommer ind i synsfeltet. */
+// Får trinene til at fade ind ét ad gangen, når de kommer ind i synsfeltet
 function startBorgerTrinAnimation() {
   const trinliste = document.querySelector(".borger-steps");
 
+  // Stopper, hvis listen mangler, IntersectionObserver ikke findes, eller bevægelse er slået fra
   if (
     !trinliste ||
     !("IntersectionObserver" in window) ||
@@ -119,6 +134,7 @@ function startBorgerTrinAnimation() {
     return;
   }
 
+  // Hvert trin får klassen er-synligt, når 30 % er i syne, med 520 ms mellem trinene
   const trin = Array.from(trinliste.children);
   const synligGraense = 0.3;
   const tidMellemTrin = 520;
@@ -142,10 +158,11 @@ function startBorgerTrinAnimation() {
     });
   }, { threshold: synligGraense });
 
+  // Skjuler trinene (via CSS) og observerer hvert trin
   trinliste.classList.add("har-indfading");
   trin.forEach(element => observer.observe(element));
 }
 
-/* Start borgersidens effekter. */
+// Starter borgersidens effekter
 startBorgerAppskift();
 startBorgerTrinAnimation();

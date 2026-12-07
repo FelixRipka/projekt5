@@ -1,26 +1,36 @@
-.laege-intro {
+/* LÆGESIDEN */
+
+/* HERO */
+
+/* Billede bag heroen */
+.laege-hero {
   --subpage-hero-image: url("../files/laege-hero.jpg");
 }
 
-@media (max-width: 640px) {
-  .laege-intro .subpage-hero__visual {
-    height: 260px;
-  }
+/* DERFOR KAN DU TRYGT HENVISE */
 
-  .laege-intro .subpage-hero__visual video {
-    width: 530px;
-  }
-}
-
+/* Sektionen med fire fordelskort */
 .laege-fordele {
-  padding-block: clamp(36px, 6vw, 76px);
+  padding-block: clamp(36px, 6vw, 76px) 28px;
   background-color: var(--light);
 }
 
+/* Sektionens overskrift */
 .laege-fordele h2 {
   margin-bottom: clamp(22px, 3vw, 40px);
 }
 
+/* Ramme om kortlisten (bruges til karrusel på mobil) */
+.laege-fordele-karrusel {
+  position: relative;
+}
+
+/* Pil-hint til karrusellen: skjult på desktop */
+.laege-fordele-karrusel__hint {
+  display: none;
+}
+
+/* Kortlisten: fire kolonner på desktop (liste uden punkter) */
 .laege-fordele-kortliste {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -30,14 +40,7 @@
   list-style: none;
 }
 
-.laege-fordele-karrusel {
-  position: relative;
-}
-
-.laege-fordele-karrusel__hint {
-  display: none;
-}
-
+/* Ét fordelskort */
 .laege-fordele-kort {
   padding: clamp(16px, 2vw, 24px);
   border-radius: 6px;
@@ -45,16 +48,17 @@
   box-shadow: 0 2px 6px rgba(34, 45, 61, 0.1);
 }
 
+/* Ikon i blå cirkel */
 .laege-fordele-kort img {
   width: 56px;
   height: 56px;
-  box-sizing: border-box;
   padding: 16px;
   margin-bottom: 16px;
-  background: radial-gradient(circle closest-side, #3180ED 98%, transparent 100%);
+  background: radial-gradient(circle closest-side, var(--blue) 98%, transparent 100%);
   object-fit: contain;
 }
 
+/* Kortets overskrift og tekst */
 .laege-fordele-kort h3 {
   margin: 0 0 8px;
 }
@@ -63,13 +67,182 @@
   margin: 0;
 }
 
+/* ET DIGITALT VÆRKTØJ TIL LÆNDERYGSMERTER */
+
+/* Sektionen med tekst og app-skærme */
+.laege-vaerktoej {
+  padding-block: 12px 32px;
+  background-color: var(--light);
+}
+
+/* To kolonner: tekst og app-skærme */
+.laege-vaerktoej-indhold {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+/* Tekstkolonnen */
+.laege-vaerktoej-tekst h2 {
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.laege-vaerktoej-tekst p {
+  max-width: 39ch;
+  margin: 0;
+}
+
+/* Afstand mellem afsnit */
+.laege-vaerktoej-tekst p + p {
+  margin-top: 20px;
+}
+
+/* DOKUMENTERET EFFEKT */
+
+/* Sektion med nøgletal */
+.laege-effekt {
+  padding-block: clamp(42px, 6vw, 78px);
+  background-color: var(--white);
+}
+
+.laege-effekt h2 {
+  margin-bottom: 24px;
+}
+
+/* Introtekst over tallene */
+.laege-effekt-intro {
+  max-width: 70ch;
+  margin: 0;
+}
+
+/* Tre tal ved siden af hinanden (liste uden punkter) */
+.laege-effekt-tal {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 72px);
+  max-width: 900px;
+  margin: 44px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+/* Selve tallet (tælles op af JS) */
+.laege-effekt-tal strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--blue);
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* CE-MÆRKNING OG HENVISNING */
+
+/* Sektionen med CE-mærke og henvisningstrin */
+.laege-henvisning {
+  padding-top: clamp(44px, 7vw, 88px);
+  background-color: var(--light);
+}
+
+/* To kolonner: CE-mærke og guide */
+.laege-henvisning-indhold {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 68px);
+}
+
+.laege-henvisning h2 {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+/* CE-kolonnen: tekst øverst og illustration nederst */
+.laege-ce {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.laege-ce p {
+  max-width: 46ch;
+  margin: 0 0 36px;
+}
+
+.laege-ce-illustration {
+  align-self: center;
+  width: min(72%, 320px);
+  height: auto;
+  margin-top: auto;
+}
+
+/* Guide-kolonnen med trin */
+.laege-henvisning-guide {
+  padding-bottom: clamp(32px, 5vw, 54px);
+}
+
+/* Mål og placering for trin-komponenten (se komponenter.css), desktop */
+.laege-henvisning-trin {
+  --trin-liste-venstre: 84px;
+  --trin-linje-top: 78.48px;
+  --trin-linje-bund: -12px;
+  --trin-linje-venstre: 6px;
+  --trin-linje-bredde: 2.69px;
+  --trin-grafik-top: -5px;
+  --trin-grafik-venstre: -14.74px;
+  --trin-grafik-bredde: 167.13px;
+  --trin-grafik-hoejde: 84.48px;
+  --trin-grafik-y2: -148.43px;
+  --trin-grafik-y3: -296.86px;
+  --trin-grafik-y4: -445.4px;
+  --trin-nummer-venstre: 67.91px;
+  --trin-kort-padding: 14px 18px 16px 82px;
+}
+
+/* CE-illustrationen flyttes lidt til venstre på bredere skærme */
+@media (min-width: 851px) {
+  .laege-ce-illustration {
+    transform: translateX(-24px);
+  }
+}
+
+/* Smal tablet (højst 850px): CE og guide under hinanden */
+@media (max-width: 850px) {
+  .laege-henvisning-indhold {
+    grid-template-columns: 1fr;
+  }
+
+  .laege-ce-illustration {
+    width: min(65%, 240px);
+  }
+}
+
+/* APP-SKÆRME */
+
+/* App-skærmene (fælles stil i komponenter.css) placeres i anden kolonne ved siden af teksten */
+@media (min-width: 641px) {
+  .laege-vaerktoej .laege-appskift {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: min(100%, 330px);
+    padding-block: 12px 0;
+  }
+}
+
+/* MOBIL */
+
+/* Fordelskort i to kolonner (højst 800px) */
 @media (max-width: 800px) {
   .laege-fordele-kortliste {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* Mobil (højst 640px) */
 @media (max-width: 640px) {
+  /* Fordele: mindre afstand, kortene bliver en vandret karrusel */
   .laege-fordele {
     padding-block: 26px;
     overflow-x: clip;
@@ -79,7 +252,8 @@
     margin-bottom: 26px;
   }
 
-  #laege-fordele-kortliste {
+  /* Vandret scrollbar liste med snap og skjult scrollbar */
+  .laege-fordele-kortliste {
     display: flex;
     flex-flow: row nowrap;
     gap: 12px;
@@ -92,12 +266,13 @@
     scrollbar-width: none;
   }
 
-  #laege-fordele-kortliste::-webkit-scrollbar {
+  /* Skjuler scrollbaren i Safari/Chrome */
+  .laege-fordele-kortliste::-webkit-scrollbar {
     display: none;
   }
 
-  #laege-fordele-kortliste > .laege-fordele-kort {
-    box-sizing: border-box;
+  /* Hvert kort fylder halvdelen af bredden */
+  .laege-fordele-kortliste > .laege-fordele-kort {
     flex: 0 0 calc((100% - 12px) / 2);
     min-width: 0;
     min-height: 172px;
@@ -106,6 +281,7 @@
     scroll-snap-align: start;
   }
 
+  /* Pil-hint til højre for karrusellen */
   .laege-fordele-karrusel__hint {
     position: absolute;
     z-index: 1;
@@ -119,129 +295,56 @@
     border-radius: 50%;
     background: var(--white);
     box-shadow: 0 2px 6px rgba(34, 45, 61, 0.2);
-    color: #3180ed;
+    color: var(--blue);
     font-size: 26px;
     line-height: 1;
     pointer-events: none;
   }
 
-  #laege-fordele-kortliste .laege-fordele-kort img {
+  /* Mindre ikon, overskrift og tekst i kortene */
+  .laege-fordele-kortliste .laege-fordele-kort img {
     width: 38px;
     height: 38px;
     padding: 11px;
     margin-bottom: 12px;
   }
 
-  #laege-fordele-kortliste .laege-fordele-kort h3 {
+  .laege-fordele-kortliste .laege-fordele-kort h3 {
     margin: 0 0 12px;
     font-size: 15px;
     line-height: 1.2;
   }
 
-  #laege-fordele-kortliste .laege-fordele-kort p {
+  .laege-fordele-kortliste .laege-fordele-kort p {
     font-size: 13px;
     line-height: 1.35;
   }
 
-  #laege-fordele-kortliste:focus-visible {
-    outline: 2px solid #3180ED;
+  /* Tastaturfokus på karrusellen */
+  .laege-fordele-kortliste:focus-visible {
+    outline: 2px solid var(--blue);
     outline-offset: -2px;
   }
 
-  #laege-fordele-kortliste.er-under-traek {
+  /* Mens man trækker med musen (sat af JS) */
+  .laege-fordele-kortliste.er-under-traek {
     cursor: grabbing;
     scroll-snap-type: none;
     user-select: none;
   }
-}
 
-/* Et digitalt værktøj til lænderygsmerter */
-
-.laege-vaerktoej {
-padding-top: clamp(12px, 1.8vw, 24px);
-padding-bottom: clamp(32px, 5vw, 64px);
-  background-color: var(--light);
-}
-
-.laege-vaerktoej-indhold {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(28px, 5vw, 72px);
-}
-
-.laege-vaerktoej-tekst h2 {
-  margin-bottom: clamp(20px, 3vw, 36px);
-}
-
-.laege-vaerktoej-tekst p {
-  max-width: 39ch;
-  margin: 0;
-}
-
-.laege-vaerktoej-tekst p + p {
-  margin-top: 20px;
-}
-
-.laege-vaerktoej-billede {
-  justify-self: center;
-  width: min(100%, 400px);
-  height: auto;
-}
-
-@media (max-width: 640px) {
+  /* Værktøj: tekst og skærme under hinanden */
   .laege-vaerktoej-indhold {
     grid-template-columns: 1fr;
   }
 
-  .laege-vaerktoej-billede {
-    width: min(100%, 300px);
-  }
-}
-
-/* Dokumenteret effekt */
-
-.laege-effekt {
-  padding-block: clamp(42px, 6vw, 78px);
-  background-color: var(--white);
-}
-
-.laege-effekt h2 {
-  margin-bottom: 24px;
-}
-
-.laege-effekt-intro {
-  max-width: 70ch;
-  margin: 0;
-}
-
-.laege-effekt-tal {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 5vw, 72px);
-  max-width: 900px;
-  margin: 44px auto 0;
-  padding: 0;
-  list-style: none;
-  text-align: center;
-}
-
-.laege-effekt-tal strong {
-  display: block;
-  margin-bottom: 6px;
-  color: #3180ED;
-  font-family: "Roboto", Arial, sans-serif;
-  font-size: clamp(30px, 3.2vw, 42px);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
-@media (max-width: 640px) {
+  /* Skiftende baggrunde mellem sektionerne */
   .laege-vaerktoej,
   .laege-effekt + .laege-henvisning {
     background-color: var(--white);
   }
 
+  /* Effekt: kompakt sektion med tal under hinanden */
   .laege-effekt {
     padding-block: 24px;
     background-color: var(--light);
@@ -271,211 +374,8 @@ padding-bottom: clamp(32px, 5vw, 64px);
     line-height: 1.35;
     text-wrap: balance;
   }
-}
 
-/* CE-mærkning og henvisning */
-
-.laege-henvisning {
-  padding-top: clamp(44px, 7vw, 88px);
-  background-color: var(--light);
-}
-
-.laege-henvisning-indhold {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(32px, 5vw, 68px);
-}
-
-.laege-henvisning h2 {
-  margin-bottom: clamp(24px, 3vw, 36px);
-}
-
-.laege-ce {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.laege-ce p {
-  max-width: 46ch;
-  margin: 0 0 36px;
-  font-size: 18px;
-  line-height: 1.5;
-}
-
-.laege-ce-illustration {
-  align-self: center;
-  width: min(72%, 320px);
-  height: auto;
-  margin-top: auto;
-}
-
-.laege-henvisning-guide {
-  padding-bottom: clamp(32px, 5vw, 54px);
-}
-
-.laege-henvisning-trin {
-  --trin-blaa: #3180ED;
-  --trin-afstand: 16px;
-  --markoer-midte: 32px;
-  --linje-venstre: 16px;
-
-  display: grid;
-  gap: var(--trin-afstand);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.laege-henvisning-trin > li {
-  position: relative;
-  padding-left: 84px;
-}
-
-/* Linjen forbinder dette trins markør med den næste. */
-.laege-henvisning-trin > li:not(:last-child)::before {
-  position: absolute;
-  top: var(--markoer-midte);
-  bottom: calc(0px - var(--trin-afstand) - var(--markoer-midte));
-  left: var(--linje-venstre);
-  width: 2px;
-  transform: translateX(-50%);
-  background-color: var(--trin-blaa);
-  content: "";
-}
-
-.laege-henvisning-trin > li::after {
-  position: absolute;
-  z-index: 1;
-  top: var(--markoer-midte);
-  left: var(--linje-venstre);
-  width: 30px;
-  height: 30px;
-  transform: translate(-50%, -50%);
-  border: 3px solid var(--light);
-  border-radius: 50%;
-  outline: 1px solid var(--trin-blaa);
-  background-color: var(--trin-blaa);
-  content: "";
-}
-
-.laege-henvisning-nummer {
-  position: absolute;
-  z-index: 2;
-  top: var(--markoer-midte);
-  left: 52px;
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  transform: translateY(-50%);
-  border-radius: 50%;
-  background-color: var(--trin-blaa);
-  color: var(--white);
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.laege-henvisning-nummer::before {
-  position: absolute;
-  top: 50%;
-  right: calc(100% - 3px);
-  transform: translateY(-50%);
-  border-top: 6px solid transparent;
-  border-right: 14px solid var(--trin-blaa);
-  border-bottom: 6px solid transparent;
-  content: "";
-}
-
-.laege-henvisning-kort {
-  min-height: 80px;
-  padding: 14px 18px 16px 50px;
-  border-radius: 8px;
-  background-color: var(--white);
-  box-shadow: 0 2px 6px rgba(34, 45, 61, 0.12);
-}
-
-.laege-henvisning-kort h3 {
-  margin: 0 0 6px;
-  font-size: 20px;
-  line-height: 1.2;
-}
-
-.laege-henvisning-kort p {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.4;
-}
-
-@media (min-width: 641px) {
-  .laege-henvisning-trin > li:not(:last-child)::before {
-    top: 78.48px;
-    bottom: calc(4px - var(--trin-afstand));
-    left: 6px;
-    width: 2.69px;
-  }
-
-  .laege-henvisning-trin > li::after {
-    top: -5px;
-    left: -14.74px;
-    width: 167.13px;
-    height: 84.48px;
-    transform: none;
-    border: 0;
-    border-radius: 0;
-    outline: 0;
-    background: url("../files/trinfraettilfire.svg") 0 var(--trin-grafik-y, 0px) / 100% auto no-repeat;
-    pointer-events: none;
-  }
-
-  .laege-henvisning-trin > li:nth-child(2) {
-    --trin-grafik-y: -148.43px;
-  }
-
-  .laege-henvisning-trin > li:nth-child(3) {
-    --trin-grafik-y: -296.86px;
-  }
-
-  .laege-henvisning-trin > li:nth-child(4) {
-    --trin-grafik-y: -445.4px;
-  }
-
-  .laege-henvisning-nummer {
-    top: -5px;
-    left: 67.91px;
-    width: 84.48px;
-    height: 84.48px;
-    transform: none;
-    background: none;
-  }
-
-  .laege-henvisning-nummer::before {
-    content: none;
-  }
-
-  .laege-henvisning-kort {
-    padding-left: 82px;
-  }
-}
-
-@media (min-width: 851px) {
-  .laege-ce-illustration {
-    transform: translateX(-24px);
-  }
-}
-
-@media (max-width: 850px) {
-  .laege-henvisning-indhold {
-    grid-template-columns: 1fr;
-  }
-
-  .laege-ce-illustration {
-    width: min(65%, 240px);
-  }
-}
-
-@media (max-width: 640px) {
+  /* Guiden får egen lys baggrund over fuld skærmbredde */
   .laege-henvisning-guide {
     position: relative;
     isolation: isolate;
@@ -493,257 +393,33 @@ padding-bottom: clamp(32px, 5vw, 64px);
     content: "";
   }
 
-.laege-henvisning-guide h2 {
-  margin-inline: calc(0px - clamp(4px, 3vw, 14px));
-}
+  .laege-henvisning-guide h2 {
+    margin-inline: calc(0px - clamp(4px, 3vw, 14px));
+  }
 
+  /* Trin-komponenten i mobilmål */
   .laege-henvisning-trin {
-    --trin-blaa: #3180ed;
     --trin-afstand: 14px;
-    --grafik-bredde: 110px;
-    --grafik-hoejde: 56px;
-
-    display: grid;
-    gap: var(--trin-afstand);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .laege-henvisning-trin > li {
-    position: relative;
-    min-width: 0;
-    padding-left: 72px;
-    list-style: none;
-  }
-
-  .laege-henvisning-trin > li:not(:last-child)::before {
-    position: absolute;
-    top: 42px;
-    bottom: calc(0px - var(--trin-afstand) - 14px);
-    left: 13.65px;
-    display: block;
-    width: 1.8px;
-    transform: translateX(-50%);
-    background-color: var(--trin-blaa);
-    content: "";
-  }
-
-  .laege-henvisning-trin > li::after {
-    position: absolute;
-    z-index: 1;
-    inset: 0 auto auto 0;
-    display: block;
-    width: var(--grafik-bredde);
-    height: var(--grafik-hoejde);
-    transform: none;
-    border: 0;
-    border-radius: 0;
-    outline: 0;
-    background: url("../files/trinfraettilfire.svg") 0 var(--trin-grafik-y, 0px) / 100% auto no-repeat;
-    pointer-events: none;
-    content: "";
-  }
-
-  /* Udsnit af SVG'en ved de fire trin. */
-  .laege-henvisning-trin > li:nth-child(2) {
-    --trin-grafik-y: -97.69px;
-  }
-
-  .laege-henvisning-trin > li:nth-child(3) {
-    --trin-grafik-y: -195.38px;
-  }
-
-  .laege-henvisning-trin > li:nth-child(4) {
-    --trin-grafik-y: -293.14px;
-  }
-
-  .laege-henvisning-nummer {
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    left: 82.2px;
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    transform: translateX(-50%);
-    background: none;
-    color: #fff;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .laege-henvisning-nummer::before {
-    content: none;
-  }
-
-  .laege-henvisning-kort {
-    box-sizing: border-box;
-    min-height: 70px;
-    padding: 8px 12px 8px 51px;
-    border-radius: 11px;
-    background-color: var(--white, #fff);
-    box-shadow: 0 2px 4px rgba(34, 45, 61, 0.22);
-  }
-
-  .laege-henvisning-kort h3 {
-    margin: 0 0 3px;
-    font-size: 16px;
-    line-height: 1.2;
-  }
-
-  .laege-henvisning-kort p {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.35;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .laege-henvisning-trin.har-indfading .laege-henvisning-kort,
-  .laege-henvisning-trin.har-indfading .laege-henvisning-nummer {
-    opacity: 0;
-    transition: opacity 900ms ease-in-out;
-  }
-
-  .laege-henvisning-trin.har-indfading .er-synligt .laege-henvisning-kort,
-  .laege-henvisning-trin.har-indfading .er-synligt .laege-henvisning-nummer {
-    opacity: 1;
-  }
-}
-
-/* Skift mellem appskærme */
-
-.laege-appskift {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-self: center;
-  width: min(100%, 400px);
-  padding-block: 18px;
-}
-
-.laege-appskift-skaerm {
-  grid-area: 1 / 1;
-  place-self: center;
-  width: 42%;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  cursor: pointer;
-  transform: translateX(var(--forskydning, 0%)) scale(0.9);
-  transition: transform 380ms ease-in-out;
-}
-
-.laege-appskift-skaerm[data-placering="venstre"] {
-  --forskydning: -68%;
-}
-
-.laege-appskift-skaerm[data-placering="hoejre"] {
-  --forskydning: 68%;
-}
-
-.laege-appskift-skaerm[aria-pressed="true"] {
-  z-index: 1;
-  transform: translateX(0) scale(1.07);
-}
-
-.laege-appskift-skaerm img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 2.08;
-  object-fit: contain;
-}
-
-.laege-appskift-skaerm:focus-visible {
-  position: relative;
-  outline: none;
-}
-
-.laege-appskift-skaerm:focus-visible::after {
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  width: 20px;
-  height: 3px;
-  transform: translateX(-50%);
-  border-radius: 2px;
-  background-color: #3180ED;
-  content: "";
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .laege-appskift-skaerm {
-    transition: none;
-  }
-}
-
-.laege-appskift-kontrol:not([hidden]) {
-  position: relative;
-  grid-area: 2 / 1;
-  display: grid;
-  justify-items: center;
-  margin-top: 16px;
-}
-
-.laege-appskift-prikker {
-  display: flex;
-}
-
-.laege-appskift-prik {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-}
-
-.laege-appskift-prik::before {
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--muted);
-  border-radius: 50%;
-  content: "";
-}
-
-.laege-appskift-prik[aria-pressed="true"]::before {
-  border-color: #3180ED;
-  background-color: #3180ED;
-}
-
-.laege-appskift-kontrol button:focus-visible {
-  outline: 2px solid #3180ED;
-  outline-offset: 2px;
-}
-
-@media (min-width: 641px) {
-  .laege-fordele {
-    padding-bottom: 28px;
-  }
-
-  .laege-vaerktoej {
-    padding-top: 12px;
-    padding-bottom: 32px;
-  }
-
-  .laege-vaerktoej-indhold {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: clamp(28px, 5vw, 72px);
-  }
-
-  .laege-vaerktoej .laege-appskift {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
-    width: min(100%, 330px);
-    padding-block: 12px 0;
+    --trin-liste-venstre: 72px;
+    --trin-linje-top: 42px;
+    --trin-linje-bund: -28px;
+    --trin-linje-venstre: 13.65px;
+    --trin-linje-bredde: 1.8px;
+    --trin-grafik-top: 0px;
+    --trin-grafik-venstre: 0px;
+    --trin-grafik-bredde: 110px;
+    --trin-grafik-hoejde: 56px;
+    --trin-grafik-y2: -97.69px;
+    --trin-grafik-y3: -195.38px;
+    --trin-grafik-y4: -293.14px;
+    --trin-nummer-venstre: 54.2px;
+    --trin-kort-hoejde: 70px;
+    --trin-kort-padding: 8px 12px 8px 51px;
+    --trin-kort-radius: 11px;
+    --trin-kort-skygge: 0 2px 4px rgba(34, 45, 61, 0.22);
+    --trin-overskrift-afstand: 3px;
+    --trin-overskrift-stoerrelse: 16px;
+    --trin-tekst-stoerrelse: 13px;
+    --trin-tekst-linjehoejde: 1.35;
   }
 }

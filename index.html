@@ -13,31 +13,38 @@
     <link rel="stylesheet" href="css/forside.css">
   </head>
   <body class="homepage">
+    <!-- HEADER: logo og hovedmenu (burger-knap på mobil) -->
     <header class="site-header">
       <div class="container navbar">
+        <!-- Logo, linker til forsiden -->
         <a class="brand" href="index.html" aria-label="SelfBack forsiden">
           <img src="files/selfback-logo-color.svg" alt="">
         </a>
+        <!-- Burger-knap til mobilmenuen (styres af js/main.js) -->
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Åbn menu">
           <span></span><span></span><span></span>
         </button>
+        <!-- Navigation: den aktive side er markeret med class="active" -->
         <nav id="main-navigation" class="nav-links" aria-label="Hovednavigation">
           <a class="active" href="index.html">Forside</a>
-          <a href="borger.html">Borger</a>
-          <a href="klinikpersonale.html">Klinikpersonale</a>
-          <a href="laege.html">Praktiserende Læge</a>
+          <a href="pages/borger.html">Borger</a>
+          <a href="pages/klinikpersonale.html">Klinikpersonale</a>
+          <a href="pages/laege.html">Praktiserende Læge</a>
         </nav>
       </div>
     </header>
 
     <main>
+      <!-- HERO: logo, overskrift, app-knapper og telefonbillede -->
       <section class="hero">
         <div class="container hero-grid">
+          <!-- Tekstkolonne -->
           <div class="hero-content">
             <div class="hero-brand">
               <img class="hero-logo" src="files/selfback-logo-white.png" alt="SelfBack">
             </div>
             <h2>En ny vej til at håndtere lænderygsmerter – anbefalet af Lægemiddelstyrelsen</h2>
+            <!-- Links til App Store og Google Play -->
             <div class="store-links" aria-label="Hent appen">
               <a class="store-link" href="#" aria-label="Hent SelfBack i App Store">
                 <img src="files/appstore-button.png" alt="Download på App Store">
@@ -47,6 +54,7 @@
               </a>
             </div>
           </div>
+          <!-- Telefonbillede (glider ind via js/mobil-slide.js) -->
           <div class="hero-image">
             <img
               class="hero-phone-image"
@@ -57,46 +65,52 @@
         </div>
       </section>
 
+      <!-- VÆLG DIN VEJ: tre kort, der leder til undersiderne -->
       <section class="path-section">
         <div class="container">
           <h2>Vælg din vej</h2>
-          <div class="path-grid">
-            <article class="path-card">
+          <ul class="path-grid" role="list">
+            <!-- Kort: borger -->
+            <li class="path-card">
               <p class="card-label"><img class="label-icon" src="files/patientmedhjerte.svg" alt="" aria-hidden="true"> Til borgerne</p>
               <h3>Har du rygsmerter?</h3>
               <p>Bliv klogere på SelfBack, hvordan appen fungerer, og hvordan du kan få adgang gennem din læge.</p>
               <div class="card-bottom">
-                <a class="button" href="borger.html">Se dine muligheder</a>
+                <a class="button" href="pages/borger.html">Se dine muligheder</a>
               </div>
-              <img src="files/person-borger.png?v=20261203" alt="" class="card-illustration card-illustration--citizen">
-            </article>
+              <img src="files/person-borger.png" alt="" class="card-illustration card-illustration--citizen">
+            </li>
 
-            <article class="path-card">
+            <!-- Kort: klinikpersonale -->
+            <li class="path-card">
               <p class="card-label"><img class="label-icon" src="files/personermedetkryds.svg" alt="" aria-hidden="true"> Til klinikpersonale</p>
               <h3>Arbejder du i en klinik?</h3>
               <p>Få overblik over SelfBack, godkendelsen og hvordan du hjælper borgere i gang.</p>
               <div class="card-bottom">
-                <a class="button" href="klinikpersonale.html">Få overblikket</a>
+                <a class="button" href="pages/klinikpersonale.html">Få overblikket</a>
               </div>
               <img src="files/person-klinik.png" alt="" class="card-illustration card-illustration--clinic">
-            </article>
+            </li>
 
-            <article class="path-card">
+            <!-- Kort: læge -->
+            <li class="path-card">
               <p class="card-label"><img class="label-icon" src="files/laege.svg" alt="" aria-hidden="true"> Til lægerne</p>
               <h3>Er du praktiserende læge?</h3>
               <p>Find faglig information om SelfBack, appens funktion og hvordan du henviser patienter.</p>
               <div class="card-bottom">
-                <a class="button" href="laege.html">Læs om henvisning</a>
+                <a class="button" href="pages/laege.html">Læs om henvisning</a>
               </div>
               <img src="files/person-laege.png" alt="" class="card-illustration card-illustration--doctor">
-            </article>
-          </div>
+            </li>
+          </ul>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer homepage-footer">
+    <!-- FOOTER: logo, sociale medier og linkkolonner -->
+    <footer class="site-footer">
       <div class="container footer-grid">
+        <!-- Logo og sociale ikoner -->
         <div class="footer-brand">
           <div class="brand brand-light">
             <img src="files/selfback-logo-white.png" alt="SelfBack">
@@ -113,17 +127,20 @@
             </span>
           </div>
         </div>
+        <!-- Kolonne: Firma -->
         <div class="footer-column">
           <h3>Firma</h3>
           <span>Om SelfBack</span>
           <span>Kontakt SelfBack</span>
           <span>Info</span>
         </div>
+        <!-- Kolonne: Ressourcer -->
         <div class="footer-column">
           <h3>Ressourcer</h3>
           <span>SelfBack Publikationer</span>
           <span>Gode Ressourcer</span>
         </div>
+        <!-- Kolonne: App -->
         <div class="footer-column">
           <h3>App</h3>
           <span>FAQ</span>
@@ -131,6 +148,7 @@
           <span>Tilgængelighed</span>
           <span>Erklæring</span>
         </div>
+        <!-- Kolonne: Site -->
         <div class="footer-column">
           <h3>Site</h3>
           <span>Privatlivspolitik</span>
@@ -138,7 +156,8 @@
         </div>
       </div>
     </footer>
-    <script src="js/main.js"></script>
-    <script src="js/mobil-slide.js"></script>
+    <!-- SCRIPTS: menu og telefonanimation -->
+    <script defer src="js/main.js"></script>
+    <script defer src="js/mobil-slide.js"></script>
   </body>
 </html>

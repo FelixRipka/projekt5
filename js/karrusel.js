@@ -1,7 +1,10 @@
+// Lægesiden: kortlisten "fordele" bliver en uendelig karrusel på mobil (træk med mus, piletaster, kloner af kortene)
 (() => {
+  // Finder listen; stopper på sider uden den
   const liste = document.querySelector("#laege-fordele-kortliste");
   if (!liste) return;
 
+  // Tilstand: kort (inkl. kloner), mobilvisning, musetræk, loop-timer og målinger af cyklussen
   const originaleKort = Array.from(liste.children);
   const mobil = window.matchMedia("(max-width: 640px)");
   const mindreBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -11,10 +14,12 @@
   let originalStart = 0;
   let cyklusLaengde = 0;
 
+  // Kortets placering i listen i forhold til første kort
   function kortposition(element) {
     return element.offsetLeft - kort[0].offsetLeft;
   }
 
+  // Finder det kort, der ligger tættest på den aktuelle scrollposition
   function aktivtKort() {
     return kort.reduce((naermeste, element, indeks) => {
       const afstand = Math.abs(kortposition(element) - liste.scrollLeft);
@@ -22,6 +27,7 @@
     }, { indeks: 0, afstand: Infinity }).indeks;
   }
 
+  // Scroller til et bestemt kort (blødt, medmindre bevægelse er slået fra)
   function gaaTilKort(indeks) {
     const gyldigtIndeks = Math.max(0, Math.min(indeks, kort.length - 1));
     liste.scrollTo({
@@ -30,6 +36,7 @@
     });
   }
 
+  // Laver en skjult, ikke-fokuserbar kopi af et kort til det uendelige loop
   function lavKlon(element) {
     const klon = element.cloneNode(true);
     klon.setAttribute("aria-hidden", "true");
@@ -38,6 +45,7 @@
     return klon;
   }
 
+  // Bygger karrusellen op: fjerner gamle kloner og tilføjer kloner før og efter kortene på mobil
   function opdaterKarrusel() {
     window.clearTimeout(loopTimer);
     liste.querySelectorAll("[data-karrusel-klon]").forEach(klon => klon.remove());
@@ -69,6 +77,7 @@
     liste.tabIndex = 0;
   }
 
+  // Efter endt scroll hoppes usynligt tilbage til de originale kort, så loopet virker uendeligt
   function planlaLoop() {
     window.clearTimeout(loopTimer);
 
@@ -85,6 +94,7 @@
     }, 120);
   }
 
+  // Piletaster flytter ét kort ad gangen
   liste.addEventListener("keydown", (event) => {
     if (!mobil.matches || event.target !== liste) return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -93,6 +103,7 @@
     gaaTilKort(aktivtKort() + (event.key === "ArrowRight" ? 1 : -1));
   });
 
+  // Musetræk: starter ved museknap nede
   liste.addEventListener("pointerdown", (event) => {
     if (!mobil.matches || event.pointerType !== "mouse" || event.button !== 0) return;
 
@@ -102,12 +113,14 @@
     event.preventDefault();
   });
 
+  // Musetræk: scroller listen mens musen bevæges
   liste.addEventListener("pointermove", (event) => {
     if (traek?.id !== event.pointerId) return;
 
     liste.scrollLeft = traek.start + traek.x - event.clientX;
   });
 
+  // Musetræk: slutter og lander på nærmeste kort
   function afslutTraek(event) {
     if (traek?.id !== event.pointerId) return;
 
@@ -120,6 +133,7 @@
     }
   }
 
+  // Kobler loop, træk-afslutning og skift mellem mobil/desktop på, og starter karrusellen
   liste.addEventListener("scroll", planlaLoop, { passive: true });
   liste.addEventListener("lostpointercapture", afslutTraek);
   mobil.addEventListener("change", opdaterKarrusel);
