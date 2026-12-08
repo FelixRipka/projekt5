@@ -1,10 +1,9 @@
-// Klinikpersonale-siden: forløbets fem trin tones ind ét ad gangen, når de scrolles ind i synsfeltet
+// KLINIKPERSONALESIDEN: forløbets fem trin fader ind ét ad gangen
 
-// Sætter fade-in op for forløbet
+// FORLØBSANIMATION: viser kort og tal i rækkefølge, når forløbet scrolles ind i syne
 function startClinicProcessAnimation() {
   const proces = document.querySelector(".clinic-process");
 
-  // Stopper, hvis sektionen mangler, browseren ikke understøtter IntersectionObserver, eller brugeren vil have mindre bevægelse
   if (
     !proces ||
     !("IntersectionObserver" in window) ||
@@ -13,7 +12,7 @@ function startClinicProcessAnimation() {
     return;
   }
 
-  // Henter listen med kort og de tilhørende tal
+  // Elementer: kortliste, kort og tal
   const kortliste = proces.querySelector(".clinic-process__cards");
   const kort = Array.from(proces.querySelectorAll(".clinic-process__card"));
   const tal = Array.from(proces.querySelectorAll(".clinic-process__number"));
@@ -25,7 +24,7 @@ function startClinicProcessAnimation() {
   const tidMellemTrin = 520;
   let animationStartet = false;
 
-  // Viser trin for trin ved at give kort og tal klassen er-synligt
+  // Viser ét trin ad gangen
   function visTrinSekventielt(indeks) {
     if (indeks >= kort.length) {
       return;
@@ -38,7 +37,7 @@ function startClinicProcessAnimation() {
     }, indeks === 0 ? 0 : tidMellemTrin);
   }
 
-  // Starter animationen én gang, når 30 % af listen er synlig
+  // Starter animationen én gang, når listen er synlig
   const observer = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting && !animationStartet) {
       animationStartet = true;
@@ -47,10 +46,9 @@ function startClinicProcessAnimation() {
     }
   }, { threshold: 0.3 });
 
-  // Skjuler trinene (via CSS) og begynder at observere listen
   kortliste.classList.add("har-indfading");
   observer.observe(kortliste);
 }
 
-// Starter forløbsanimationen
+// OPSTART
 startClinicProcessAnimation();

@@ -1,9 +1,9 @@
-// Borgersiden: skiftende app-skærme og fade-in af de fire trin i "Sådan får du adgang til SelfBack"
+// BORGERSIDEN: skiftende app-skærme og fade-in af trin
 
 // Tid mellem automatisk skift af app-skærm (ms)
 const BORGER_APPSKIFT_INTERVAL = 2500;
 
-// Skifter automatisk app-skærm hvert 2,5 sekund, og lader brugeren vælge med klik, prikker og tastatur
+// APP-SKÆRME: skifter automatisk og kan styres med klik, prikker og tastatur
 function startBorgerAppskift() {
   const appskift = document.querySelector(".borger-appskift");
 
@@ -11,7 +11,7 @@ function startBorgerAppskift() {
     return;
   }
 
-  // Henter skærme, prikker og kontrol; stopper hvis markup ikke passer (3 skærme og 3 prikker)
+  // Elementer og placeringer
   const skaerme = Array.from(appskift.querySelectorAll(".borger-appskift-skaerm"));
   const prikker = Array.from(appskift.querySelectorAll(".borger-appskift-prik"));
   const kontrol = appskift.querySelector(".borger-appskift-kontrol");
@@ -21,7 +21,7 @@ function startBorgerAppskift() {
     return;
   }
 
-  // Tilstand: aktiv skærm, om sektionen er synlig, og timer til autoskift
+  // Tilstand: aktiv skærm, synlighed og timer
   const antal = skaerme.length;
   const kanObservere = "IntersectionObserver" in window;
   const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -33,7 +33,7 @@ function startBorgerAppskift() {
   let synlig = !kanObservere;
   let timer;
 
-  // Sætter placering (midte/højre/venstre) og aria-pressed ud fra den aktive skærm
+  // Viser en skærm og opdaterer placering og aria-pressed
   function visSkaerm(indeks) {
     aktiv = indeks;
 
@@ -47,7 +47,7 @@ function startBorgerAppskift() {
     }
   }
 
-  // Starter/stopper autoskift: kun når sektionen er synlig, fanen er aktiv og bevægelse er tilladt
+  // Starter eller stopper automatisk skift
   function opdaterLoop() {
     window.clearInterval(timer);
 
@@ -58,19 +58,19 @@ function startBorgerAppskift() {
     }
   }
 
-  // Brugervalg af skærm: viser den og genstarter timeren
+  // Brugervalg af skærm
   function vaelgSkaerm(indeks) {
     visSkaerm(indeks);
     opdaterLoop();
   }
 
-  // Klik på skærm eller prik vælger skærmen
+  // Klik på skærme og prikker
   skaerme.forEach((skaerm, indeks) => {
     skaerm.addEventListener("click", () => vaelgSkaerm(indeks));
     prikker[indeks].addEventListener("click", () => vaelgSkaerm(indeks));
   });
 
-  // Tastaturstyring: pile skifter, Home/End går til første/sidste
+  // Tastaturstyring
   appskift.addEventListener("keydown", event => {
     let indeks;
 
@@ -94,12 +94,11 @@ function startBorgerAppskift() {
     event.preventDefault();
     vaelgSkaerm(indeks);
 
-    // Flytter fokus til den valgte knap (prik eller skærm)
     const knapper = prikker.includes(event.target) ? prikker : skaerme;
     knapper[indeks].focus();
   });
 
-  // Pauser autoskift, når under 25 % af sektionen er synlig
+  // Pause når sektionen ikke er synlig
   if (kanObservere) {
     const synligGraense = 0.25;
 
@@ -111,21 +110,20 @@ function startBorgerAppskift() {
     observer.observe(appskift);
   }
 
-  // Pauser også ved skjult fane eller ændret bevægelsesindstilling
+  // Pause ved skjult fane eller ændret bevægelsesindstilling
   document.addEventListener("visibilitychange", opdaterLoop);
   reduceretBevaegelse.addEventListener("change", opdaterLoop);
 
-  // Viser kontrollen (skjult uden JS) og starter
+  // Opstart
   kontrol.hidden = false;
   visSkaerm(aktiv);
   opdaterLoop();
 }
 
-// Får trinene til at fade ind ét ad gangen, når de kommer ind i synsfeltet
+// TRIN: de fire adgangstrin fader ind ét ad gangen
 function startBorgerTrinAnimation() {
   const trinliste = document.querySelector(".borger-steps");
 
-  // Stopper, hvis listen mangler, IntersectionObserver ikke findes, eller bevægelse er slået fra
   if (
     !trinliste ||
     !("IntersectionObserver" in window) ||
@@ -134,12 +132,12 @@ function startBorgerTrinAnimation() {
     return;
   }
 
-  // Hvert trin får klassen er-synligt, når 30 % er i syne, med 520 ms mellem trinene
   const trin = Array.from(trinliste.children);
   const synligGraense = 0.3;
   const tidMellemTrin = 520;
   let naesteStart = 0;
 
+  // Viser hvert trin, når det er synligt, med pause mellem trinene
   const observer = new IntersectionObserver((entries) => {
     const synligeTrin = entries
       .filter(entry => entry.intersectionRatio >= synligGraense)
@@ -158,11 +156,10 @@ function startBorgerTrinAnimation() {
     });
   }, { threshold: synligGraense });
 
-  // Skjuler trinene (via CSS) og observerer hvert trin
   trinliste.classList.add("har-indfading");
   trin.forEach(element => observer.observe(element));
 }
 
-// Starter borgersidens effekter
+// OPSTART
 startBorgerAppskift();
 startBorgerTrinAnimation();

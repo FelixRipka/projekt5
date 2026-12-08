@@ -1,13 +1,12 @@
-// Lægesiden: tællere i "effekt"-tallene, fade-in af henvisningstrin og skiftende app-skærme
+// LÆGESIDEN: tællere, fade-in af henvisningstrin og skiftende app-skærme
 
 // Tid mellem automatisk skift af app-skærm (ms)
 const APPSKIFT_INTERVAL = 2500;
 
-// Tæller effekttallene op fra 0 til slutværdien, når de kommer i syne
+// EFFEKTTAL: tæller tallene op fra 0, når de kommer i syne
 function startEffektTaellere() {
   const talgruppe = document.querySelector(".laege-effekt-tal");
 
-  // Stopper, hvis listen mangler, IntersectionObserver ikke findes, eller bevægelse er slået fra
   if (
     !talgruppe ||
     !("IntersectionObserver" in window) ||
@@ -16,7 +15,7 @@ function startEffektTaellere() {
     return;
   }
 
-  // Læser slutværdien fra hvert tal ([data-effekt-tal])
+  // Tallene og deres slutværdier
   const taellere = Array.from(
     talgruppe.querySelectorAll("[data-effekt-tal]"),
     element => ({
@@ -25,7 +24,7 @@ function startEffektTaellere() {
     })
   );
 
-  // Starter optællingen én gang, når mindst 25 % af tallene er synlige
+  // Starter optællingen én gang, når tallene er synlige
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) {
       return;
@@ -33,7 +32,6 @@ function startEffektTaellere() {
 
     observer.disconnect();
 
-    // Nulstiller tallene og tæller op over 2,2 sekunder
     taellere.forEach(({ element }) => {
       element.textContent = "0";
     });
@@ -41,7 +39,7 @@ function startEffektTaellere() {
     const varighed = 2200;
     const starttid = performance.now();
 
-    // Opdaterer tallene ud fra, hvor langt animationen er nået
+    // Opdaterer tallene undervejs i animationen
     function opdaterTal(nu) {
       const fremdrift = Math.min((nu - starttid) / varighed, 1);
 
@@ -60,11 +58,10 @@ function startEffektTaellere() {
   observer.observe(talgruppe);
 }
 
-// Henvisningstrinene tones ind i rækkefølge, når de kommer i syne
+// HENVISNINGSTRIN: fader ind ét ad gangen
 function startHenvisningsAnimation() {
   const trinliste = document.querySelector(".laege-henvisning-trin");
 
-  // Stopper, hvis listen mangler, IntersectionObserver ikke findes, eller bevægelse er slået fra
   if (
     !trinliste ||
     !("IntersectionObserver" in window) ||
@@ -73,12 +70,12 @@ function startHenvisningsAnimation() {
     return;
   }
 
-  // Hvert trin får klassen er-synligt, når 30 % er i syne, med 520 ms mellem trinene
   const trin = Array.from(trinliste.children);
   const synligGraense = 0.3;
   const tidMellemTrin = 520;
   let naesteStart = 0;
 
+  // Viser hvert trin, når det er synligt, med pause mellem trinene
   const observer = new IntersectionObserver((entries) => {
     const synligeTrin = entries
       .filter(entry => entry.intersectionRatio >= synligGraense)
@@ -97,12 +94,11 @@ function startHenvisningsAnimation() {
     });
   }, { threshold: synligGraense });
 
-  // Skjuler trinene (via CSS) og observerer hvert trin
   trinliste.classList.add("har-indfading");
   trin.forEach(element => observer.observe(element));
 }
 
-// Skifter automatisk app-skærm hvert 2,5 sekund, og lader brugeren vælge med klik, prikker og tastatur
+// APP-SKÆRME: skifter automatisk og kan styres med klik, prikker og tastatur
 function startAppskift() {
   const appskift = document.querySelector(".laege-appskift");
 
@@ -110,7 +106,7 @@ function startAppskift() {
     return;
   }
 
-  // Henter skærme, prikker og kontrol; stopper hvis markup ikke passer (3 skærme og 3 prikker)
+  // Elementer og placeringer
   const skaerme = Array.from(appskift.querySelectorAll(".laege-appskift-skaerm"));
   const prikker = Array.from(appskift.querySelectorAll(".laege-appskift-prik"));
   const kontrol = appskift.querySelector(".laege-appskift-kontrol");
@@ -120,7 +116,7 @@ function startAppskift() {
     return;
   }
 
-  // Tilstand: aktiv skærm, om sektionen er synlig, og timer til autoskift
+  // Tilstand: aktiv skærm, synlighed og timer
   const antal = skaerme.length;
   const kanObservere = "IntersectionObserver" in window;
   const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -132,7 +128,7 @@ function startAppskift() {
   let synlig = !kanObservere;
   let timer;
 
-  // Sætter placering (midte/højre/venstre) og aria-pressed ud fra den aktive skærm
+  // Viser en skærm og opdaterer placering og aria-pressed
   function visSkaerm(indeks) {
     aktiv = indeks;
 
@@ -146,7 +142,7 @@ function startAppskift() {
     }
   }
 
-  // Starter/stopper autoskift: kun når sektionen er synlig, fanen er aktiv og bevægelse er tilladt
+  // Starter eller stopper automatisk skift
   function opdaterLoop() {
     window.clearInterval(timer);
 
@@ -157,19 +153,19 @@ function startAppskift() {
     }
   }
 
-  // Brugervalg af skærm: viser den og genstarter timeren
+  // Brugervalg af skærm
   function vaelgSkaerm(indeks) {
     visSkaerm(indeks);
     opdaterLoop();
   }
 
-  // Klik på skærm eller prik vælger skærmen
+  // Klik på skærme og prikker
   skaerme.forEach((skaerm, indeks) => {
     skaerm.addEventListener("click", () => vaelgSkaerm(indeks));
     prikker[indeks].addEventListener("click", () => vaelgSkaerm(indeks));
   });
 
-  // Tastaturstyring: pile skifter, Home/End går til første/sidste
+  // Tastaturstyring
   appskift.addEventListener("keydown", event => {
     let indeks;
 
@@ -193,12 +189,11 @@ function startAppskift() {
     event.preventDefault();
     vaelgSkaerm(indeks);
 
-    // Flytter fokus til den valgte knap (prik eller skærm)
     const knapper = prikker.includes(event.target) ? prikker : skaerme;
     knapper[indeks].focus();
   });
 
-  // Pauser autoskift, når under 25 % af sektionen er synlig
+  // Pause når sektionen ikke er synlig
   if (kanObservere) {
     const synligGraense = 0.25;
 
@@ -210,17 +205,17 @@ function startAppskift() {
     observer.observe(appskift);
   }
 
-  // Pauser også ved skjult fane eller ændret bevægelsesindstilling
+  // Pause ved skjult fane eller ændret bevægelsesindstilling
   document.addEventListener("visibilitychange", opdaterLoop);
   reduceretBevaegelse.addEventListener("change", opdaterLoop);
 
-  // Viser kontrollen (skjult uden JS) og starter
+  // Opstart
   kontrol.hidden = false;
   visSkaerm(aktiv);
   opdaterLoop();
 }
 
-// Starter lægesidens effekter
+// OPSTART
 startEffektTaellere();
 startHenvisningsAnimation();
 startAppskift();

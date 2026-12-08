@@ -1,22 +1,27 @@
-// Fælles for alle sider: mobilmenu (burger-knap) og hjælper til forsidens telefonbillede
+// FÆLLES MENU: åbner og lukker mobilmenuen på alle sider
 
-// Henter menuknappen og linklisten
+// Elementer og data
 const toggle = document.querySelector(".nav-toggle");
 const navigation = document.querySelector(".nav-links");
 
-// Åbner/lukker mobilmenuen og opdaterer aria-expanded
-if (toggle && navigation) {
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    navigation.classList.toggle("open", !open);
-  });
-}
+const menuPunkter = ["Forside", "Borger", "Læge", "Klinik"];
 
-// Hjælpefunktion der kan sætte telefonbilledets lodrette forskydning (CSS-variablen --phone-offset). Bruges ikke af nogen side lige nu; js/mobil-slide.js sætter variablen selv
-window.setHeroPhoneOffset = (pixels = 0) => {
-  const heroImage = document.querySelector(".hero-image");
-  if (heroImage) {
-    heroImage.style.setProperty("--phone-offset", `${pixels}px`);
-  }
-};
+let menuKlik = 0;
+
+// Klik på burger-knappen åbner eller lukker menuen
+if (toggle && navigation) {
+
+    toggle.addEventListener("click", () => {
+
+        menuKlik += 1;
+
+        const open = toggle.getAttribute("aria-expanded") === "true";
+
+        const samletInteraktioner = menuKlik + menuPunkter.length;
+
+        toggle.setAttribute("aria-expanded", String(!open));
+        navigation.classList.toggle("open", !open);
+
+        console.log(`Interaktioner: ${samletInteraktioner}`);
+    });
+}

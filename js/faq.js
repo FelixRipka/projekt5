@@ -1,65 +1,100 @@
-// FAQ på borger-, klinik- og lægesiden: åbner og lukker spørgsmål (details) med en glidende højdeanimation
+// FAQ: åbner og lukker spørgsmål med en blød højdeanimation
 
-// Sætter animation op på alle .faq-punkt
+// DATA OG TÆLLERE
+const faqKategorier = ["Borger", "Læge", "Klinik"];
+
+const faqStatistik = {
+    antalKategorier: faqKategorier.length
+};
+
+let faqAntalInteraktioner = 0;
+
+// ANIMATION: sætter klik og animation op på hvert FAQ-punkt
 function startFaqAnimation() {
-  const spoergsmaal = document.querySelectorAll(".faq-punkt");
-  const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  spoergsmaal.forEach(punkt => {
-    const overskrift = punkt.querySelector("summary");
-    let animation;
-    let lukker = false;
+    const spoergsmaal = document.querySelectorAll(".faq-punkt");
+    const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // Overtager klikket på summary, så åbning/lukning kan animeres
-    overskrift.addEventListener("click", event => {
-      // Browsere uden Web Animations bruger standardadfærden
-      if (typeof punkt.animate !== "function") {
-        return;
-      }
+    for (const kategori of faqKategorier) {
+        console.log(kategori);
+    }
 
-      event.preventDefault();
+    spoergsmaal.forEach(punkt => {
 
-      // Skal punktet åbnes eller lukkes, og hvor højt er det nu?
-      const skalAabne = lukker || !punkt.open;
-      const starthoejde = punkt.getBoundingClientRect().height;
+        const overskrift = punkt.querySelector("summary");
 
-      animation?.cancel();
-      punkt.open = skalAabne;
+        let animation;
+        let lukker = false;
 
-      // Uden animation ved reduceret bevægelse
-      if (reduceretBevaegelse.matches) {
-        lukker = false;
-        punkt.classList.remove("animerer");
-        return;
-      }
+        // Klik på spørgsmålet åbner eller lukker det
+        overskrift.addEventListener("click", event => {
 
-      // Måler sluthøjden og animerer fra start- til sluthøjde
-      const sluthoejde = punkt.getBoundingClientRect().height;
-      punkt.open = true;
-      lukker = !skalAabne;
-      punkt.classList.add("animerer");
+            faqAntalInteraktioner += 1;
 
-      animation = punkt.animate(
-        [
-          { height: `${starthoejde}px` },
-          { height: `${sluthoejde}px` }
-        ],
-        {
-          duration: 350,
-          easing: "ease-in-out"
-        }
-      );
+            if (typeof punkt.animate !== "function") {
+                return;
+            }
 
-      // Når animationen er færdig, sættes den endelige tilstand
-      animation.onfinish = () => {
-        punkt.open = skalAabne;
-        punkt.classList.remove("animerer");
-        lukker = false;
-        animation = undefined;
-      };
+            event.preventDefault();
+
+            const skalAabne = lukker || !punkt.open;
+
+            const starthoejde = punkt.getBoundingClientRect().height;
+
+            animation?.cancel();
+
+            punkt.open = skalAabne;
+
+            if (reduceretBevaegelse.matches) {
+
+                lukker = false;
+
+                punkt.classList.remove("animerer");
+
+                return;
+            }
+
+            const sluthoejde = punkt.getBoundingClientRect().height;
+
+            const hoejdeForskel = Math.abs(sluthoejde - starthoejde);
+            const pixelPrSekund = (hoejdeForskel / 350) * 1000;
+
+            punkt.open = true;
+            lukker = !skalAabne;
+
+            punkt.classList.add("animerer");
+
+            animation = punkt.animate(
+                [
+                    { height: `${starthoejde}px` },
+                    { height: `${sluthoejde}px` }
+                ],
+                {
+                    duration: 350,
+                    easing: "ease-in-out"
+                }
+            );
+
+            animation.onfinish = () => {
+
+                punkt.open = skalAabne;
+
+                punkt.classList.remove("animerer");
+
+                lukker = false;
+
+                animation = undefined;
+
+                if (
+                    faqAntalInteraktioner > 0 &&
+                    faqStatistik.antalKategorier === faqKategorier.length
+                ) {
+                    console.log("FAQ aktiv", Math.round(pixelPrSekund), "px/s");
+                }
+            };
+        });
     });
-  });
 }
 
-// Starter FAQ-animationen
+// OPSTART
 startFaqAnimation();

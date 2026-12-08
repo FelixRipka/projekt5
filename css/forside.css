@@ -1,8 +1,6 @@
 /* FORSIDE */
 
-/* HERO */
-
-/* Heroens baggrund */
+/* HERO: baggrund, tekst og telefonbillede */
 .hero {
   height: 675px;
   position: relative;
@@ -13,7 +11,6 @@
   background: url("../files/hero-billede.png") center center / cover no-repeat;
 }
 
-/* To kolonner: tekst og telefonbillede */
 .hero-grid {
   height: 100%;
   display: grid;
@@ -21,7 +18,6 @@
   align-items: end;
 }
 
-/* Heroens tekstkolonne */
 .hero-content {
   align-self: center;
   padding-bottom: 22px;
@@ -29,18 +25,15 @@
   z-index: 2;
 }
 
-/* Logo-blokken i heroen */
 .hero-brand {
   margin-bottom: 42px;
 }
 
-/* Logoet skalerer med skærmbredden */
 .hero-logo {
   width: clamp(280px, 33vw, 500px);
   height: auto;
 }
 
-/* Heroens overskrift (h2) */
 .hero h2 {
   max-width: 500px;
   font-family: "Open Sans", Arial, sans-serif;
@@ -49,7 +42,7 @@
   margin-bottom: 46px;
 }
 
-/* App Store / Google Play-knapper */
+/* HERO: App Store- og Google Play-knapper */
 .store-links { display: flex; gap: 12px; }
 
 .store-link {
@@ -59,14 +52,13 @@
   overflow: hidden;
 }
 
-/* Størrelse på butiksbilleder */
 .store-link img {
   width: 96px;
   height: 32px;
   object-fit: contain;
 }
 
-/* Kolonnen med telefonbilledet */
+/* HERO: telefonbillede (glider ind via --phone-offset fra JS) */
 .hero-image {
   height: 675px;
   position: relative;
@@ -76,7 +68,6 @@
   justify-content: flex-end;
 }
 
-/* Telefonbilledet: stort, rager ud af heroen og glider ind via --phone-offset (sat af JS) */
 .hero-phone-image {
   position: absolute;
   bottom: -250px;
@@ -90,9 +81,7 @@
   object-position: bottom;
 }
 
-/* VÆLG DIN VEJ */
-
-/* Sektionen med de tre path cards */
+/* VÆLG DIN VEJ: sektion med tre kort */
 .path-section {
   position: relative;
   z-index: 3;
@@ -100,17 +89,14 @@
   padding: 47px 0 66px;
 }
 
-/* Sektionens overskrift */
 .path-section h2 {
   margin-bottom: 20px;
 }
 
-/* Bredere indholdsbredde end standard */
 .path-section .container {
   width: min(1292px, calc(100% - 64px));
 }
 
-/* Kortene ligger i en række (liste uden punkter) */
 .path-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, 420px);
@@ -121,7 +107,7 @@
   list-style: none;
 }
 
-/* Ét path card med illustration nederst til højre */
+/* VÆLG DIN VEJ: ét kort med label, tekst, knap og illustration */
 .path-card {
   position: relative;
   width: 420px;
@@ -134,7 +120,6 @@
   overflow: hidden;
 }
 
-/* Lille label øverst på kortet ("Til borgerne" osv.) */
 .card-label {
   position: relative;
   z-index: 2;
@@ -146,14 +131,12 @@
   margin: 0 0 20px;
 }
 
-/* Ikon i labelen */
 .label-icon {
   width: 22px;
   height: 22px;
   object-fit: contain;
 }
 
-/* Kortets overskrift */
 .path-card h3 {
   position: relative;
   z-index: 2;
@@ -161,7 +144,6 @@
   margin-bottom: 12px;
 }
 
-/* Kortets beskrivelse */
 .path-card > p:not(.card-label) {
   width: 78%;
   min-height: 112px;
@@ -172,7 +154,6 @@
   z-index: 2;
 }
 
-/* Området med knappen nederst på kortet */
 .card-bottom {
   position: absolute;
   right: 26px;
@@ -182,7 +163,6 @@
   align-items: center;
 }
 
-/* Knappen på kortet */
 .card-bottom .button {
   position: relative;
   z-index: 3;
@@ -191,7 +171,6 @@
   font-size: clamp(14px, calc(1vw + 9px), 18px);
 }
 
-/* Illustrationen bag teksten */
 .card-illustration {
   position: absolute;
   right: -80px;
@@ -203,7 +182,6 @@
   object-position: bottom;
 }
 
-/* Finjustering af hver illustrations placering */
 .card-illustration--clinic {
   transform: translateX(24px);
 }
@@ -216,9 +194,8 @@
   transform: translateX(22px);
 }
 
-/* TABLET OG MOBIL (højst 1362px) */
+/* TABLET OG MOBIL (højst 1362px): hero og kort tilpasses */
 @media (max-width: 1362px) {
-  /* Lavere hero; teksten placeres frit oven på billedet */
   .hero {
     height: 493px;
     overflow: hidden;
@@ -254,7 +231,6 @@
     line-height: 1.32;
   }
 
-  /* Butiksknapper under hinanden nederst i heroen */
   .store-links {
     position: absolute;
     left: 0;
@@ -269,7 +245,6 @@
     height: 38px;
   }
 
-  /* Telefonbilledet dækker hele heroen */
   .hero-image {
     position: absolute;
     inset: 0;
@@ -283,7 +258,6 @@
     width: 900px;
   }
 
-  /* Path cards-sektionen: mindre afstande og kortene under hinanden */
   .path-section {
     padding: 49px 0 58px;
   }
@@ -302,7 +276,6 @@
     gap: 20px;
   }
 
-  /* Mindre kort */
   .path-card {
     width: auto;
     height: 294px;
@@ -345,7 +318,6 @@
     padding: 8px 12px;
   }
 
-  /* Illustrationerne justeres, så de ikke dækker teksten */
   .card-illustration--citizen {
     right: -115px;
   }
@@ -355,7 +327,7 @@
   }
 }
 
-/* Knaptekst på path cards brydes ikke over flere linjer (højst 900px) */
+/* KORT-KNAPPER (højst 900px): teksten brydes ikke */
 @media (max-width: 900px) {
   .card-bottom .button {
     white-space: nowrap;

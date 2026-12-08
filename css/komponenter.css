@@ -1,8 +1,6 @@
 /* DELTE KOMPONENTER FOR BORGER- OG LÆGESIDEN */
 
-/* APP-SKÆRME */
-
-/* Container: grid der stabler skærmene oven på hinanden og placerer kontrollen under */
+/* APP-SKÆRME: tre telefonskærme, der skifter plads, og prikker under */
 .borger-appskift,
 .laege-appskift {
   display: grid;
@@ -12,7 +10,6 @@
   padding-block: 18px;
 }
 
-/* Enkelt skærm: knap, der ligger i midten og er lidt formindsket */
 .borger-appskift-skaerm,
 .laege-appskift-skaerm {
   grid-area: 1 / 1;
@@ -27,26 +24,22 @@
   transition: transform 380ms ease-in-out;
 }
 
-/* Skærm til venstre for den valgte */
 .borger-appskift-skaerm[data-placering="venstre"],
 .laege-appskift-skaerm[data-placering="venstre"] {
   --forskydning: -68%;
 }
 
-/* Skærm til højre for den valgte */
 .borger-appskift-skaerm[data-placering="hoejre"],
 .laege-appskift-skaerm[data-placering="hoejre"] {
   --forskydning: 68%;
 }
 
-/* Valgt skærm: midten, forrest og forstørret */
 .borger-appskift-skaerm[aria-pressed="true"],
 .laege-appskift-skaerm[aria-pressed="true"] {
   z-index: 1;
   transform: translateY(var(--appskift-vertikal-forskydning, 0px)) translateX(0) scale(1.07);
 }
 
-/* Skærmbillede */
 .borger-appskift-skaerm img,
 .laege-appskift-skaerm img {
   width: 100%;
@@ -54,14 +47,12 @@
   object-fit: contain;
 }
 
-/* Tastaturfokus på skærm: standardkontur skjules, blå streg vises i stedet */
 .borger-appskift-skaerm:focus-visible,
 .laege-appskift-skaerm:focus-visible {
   position: relative;
   outline: none;
 }
 
-/* Den blå fokusstreg over skærmen */
 .borger-appskift-skaerm:focus-visible::after,
 .laege-appskift-skaerm:focus-visible::after {
   position: absolute;
@@ -75,7 +66,7 @@
   content: "";
 }
 
-/* Kontrol under skærmene (vises når JS har bygget den) */
+/* APP-SKÆRME: kontrol med prikker */
 .borger-appskift-kontrol:not([hidden]),
 .laege-appskift-kontrol:not([hidden]) {
   position: relative;
@@ -86,13 +77,11 @@
   transform: translateY(var(--appskift-vertikal-forskydning, 0px));
 }
 
-/* Række af prikker */
 .borger-appskift-prikker,
 .laege-appskift-prikker {
   display: flex;
 }
 
-/* Prik-knap: stort klikområde omkring selve prikken */
 .borger-appskift-prik,
 .laege-appskift-prik {
   display: grid;
@@ -106,7 +95,6 @@
   cursor: pointer;
 }
 
-/* Selve prikken (tom cirkel) */
 .borger-appskift-prik::before,
 .laege-appskift-prik::before {
   width: 10px;
@@ -116,21 +104,19 @@
   content: "";
 }
 
-/* Valgt prik: udfyldt blå */
 .borger-appskift-prik[aria-pressed="true"]::before,
 .laege-appskift-prik[aria-pressed="true"]::before {
   border-color: var(--blue);
   background-color: var(--blue);
 }
 
-/* Tastaturfokus på prikkerne */
 .borger-appskift-kontrol button:focus-visible,
 .laege-appskift-kontrol button:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
 
-/* Ingen animation for brugere, der har bedt om mindre bevægelse */
+/* APP-SKÆRME: ingen animation ved reduceret bevægelse */
 @media (prefers-reduced-motion: reduce) {
   .borger-appskift-skaerm,
   .laege-appskift-skaerm {
@@ -138,9 +124,7 @@
   }
 }
 
-/* TRIN: nummereret liste med pil-grafik og forbindelseslinje.
-   Størrelser og placering sættes med variabler på den enkelte side. */
-/* Listen: nulstillet ol med afstand mellem trinene */
+/* TRIN: nummereret liste med pil-grafik og forbindelseslinje (mål sættes med variabler på hver side) */
 .trin {
   --trin-afstand: 16px;
 
@@ -151,14 +135,12 @@
   list-style: none;
 }
 
-/* Ét trin: plads til pil-grafikken til venstre */
 .trin > li {
   position: relative;
   min-width: 0;
   padding-left: var(--trin-liste-venstre);
 }
 
-/* Lodret blå forbindelseslinje til næste trin (ikke efter det sidste) */
 .trin > li:not(:last-child)::before {
   position: absolute;
   top: var(--trin-linje-top);
@@ -170,7 +152,6 @@
   content: "";
 }
 
-/* Pil-grafik ved hvert trin (udsnit af SVG-filen) */
 .trin > li::after {
   position: absolute;
   z-index: 1;
@@ -183,12 +164,10 @@
   content: "";
 }
 
-/* Hvilket udsnit af SVG-filen trin 2-4 viser */
 .trin > li:nth-child(2) { --trin-grafik-y: var(--trin-grafik-y2); }
 .trin > li:nth-child(3) { --trin-grafik-y: var(--trin-grafik-y3); }
 .trin > li:nth-child(4) { --trin-grafik-y: var(--trin-grafik-y4); }
 
-/* Trinnets tal, centreret oven på pil-grafikken */
 .trin-nummer {
   position: absolute;
   z-index: 2;
@@ -204,7 +183,7 @@
   line-height: 1;
 }
 
-/* Hvidt kort med trinnets tekst */
+/* TRIN: hvidt kort med tekst */
 .trin-kort {
   min-height: var(--trin-kort-hoejde, 80px);
   padding: var(--trin-kort-padding);
@@ -213,21 +192,19 @@
   box-shadow: var(--trin-kort-skygge, 0 2px 6px rgba(34, 45, 61, 0.12));
 }
 
-/* Kortets overskrift */
 .trin-kort h3 {
   margin: 0 0 var(--trin-overskrift-afstand, 6px);
   font-size: var(--trin-overskrift-stoerrelse, 20px);
   line-height: 1.2;
 }
 
-/* Kortets brødtekst */
 .trin-kort p {
   margin: 0;
   font-size: var(--trin-tekst-stoerrelse, 18px);
   line-height: var(--trin-tekst-linjehoejde, 1.4);
 }
 
-/* Fade-in: JS tilføjer .har-indfading på listen og .er-synligt på hvert trin, når det scrolles ind */
+/* TRIN: fade-in, når trinene scrolles ind i syne */
 @media (prefers-reduced-motion: no-preference) {
   .trin.har-indfading .trin-kort,
   .trin.har-indfading .trin-nummer {

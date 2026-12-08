@@ -2,6 +2,7 @@
 <!doctype html>
 <html lang="da">
 <head>
+  <!-- HEAD: metadata, favicon, skrifttyper og stylesheets -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Læs om SelfBack, et digitalt forløb med øvelser, viden og redskaber til at håndtere lænderygsmerter.">
@@ -22,19 +23,14 @@
   <!-- HEADER: logo og hovedmenu (burger-knap på mobil) -->
   <header class="site-header">
     <div class="container navbar">
-      <!-- Logo, linker til forsiden -->
       <a class="brand" href="../index.html" aria-label="SelfBack forsiden">
         <img src="../files/selfback-logo-color.svg" alt="SelfBack">
       </a>
-
-      <!-- Burger-knap til mobilmenuen (styres af js/main.js) -->
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Åbn menu">
         <span></span>
         <span></span>
         <span></span>
       </button>
-
-      <!-- Navigation: den aktive side er markeret med class="active" -->
       <nav id="main-navigation" class="nav-links" aria-label="Hovednavigation">
         <a href="../index.html">Forside</a>
         <a class="active" href="borger.html" aria-current="page">Borger</a>
@@ -49,8 +45,6 @@
     <!-- HERO: overskrift, tekst og video -->
     <section class="subpage-hero borger-hero" aria-labelledby="borger-hero-title">
       <div class="container subpage-hero__grid">
-
-        <!-- Tekstkolonne -->
         <div class="subpage-hero__content">
           <h2 id="borger-hero-title">Har du rygsmerter?</h2>
 
@@ -58,8 +52,6 @@
             SelfBack er en app til dig, der gerne vil lære at håndtere dine rygsmerter selv. Selfback er udviklet i samarbejde med nogle af verdens mest anerkendte forskere, og giver dig effektive redskaber til at tage hånd om dine smerter.
           </p>
         </div>
-
-        <!-- Video af appen (kun pynt) -->
         <div class="subpage-hero__visual" aria-hidden="true">
           <video autoplay loop muted playsinline preload="metadata" poster="../files/iphone-billede-transparent.png">
             <source src="../files/iphone_video_transparent.webm" type="video/webm">
@@ -72,11 +64,7 @@
     <!-- SÅDAN HJÆLPER SELFBACK: tre fordele samt tekst og illustration -->
     <section class="borger-help" aria-labelledby="borger-help-title">
       <div class="container borger-help__grid">
-
-        <!-- Liste med tre fordele (ikon, overskrift og tekst) -->
         <ul class="borger-help__features" role="list">
-
-          <!-- Fordel: øvelser -->
           <li class="borger-feature">
             <span class="borger-feature__icon">
               <img src="../files/haandvaegt.svg" alt="">
@@ -86,8 +74,6 @@
               <p>Daglige øvelser tilpasset dine personlige behov</p>
             </div>
           </li>
-
-          <!-- Fordel: viden -->
           <li class="borger-feature">
             <span class="borger-feature__icon">
               <img src="../files/bog.svg" alt="">
@@ -97,8 +83,6 @@
               <p>Lær mere om rygsmerter og forstå din krop</p>
             </div>
           </li>
-
-          <!-- Fordel: selvhjælp -->
           <li class="borger-feature">
             <span class="borger-feature__icon">
               <img src="../files/cirkelmedtjektegn.svg" alt="">
@@ -110,8 +94,6 @@
           </li>
 
         </ul>
-
-        <!-- Tekst og illustration -->
         <div class="borger-help__text">
           <h2 id="borger-help-title">Sådan fungerer SelfBack</h2>
 
@@ -135,8 +117,6 @@
     <!-- ADGANG TIL SELFBACK: intro med app-skærme og de fire trin -->
     <section class="borger-access" aria-labelledby="borger-access-title">
       <div class="container borger-access__grid">
-
-        <!-- Intro og skiftende app-skærme (styres af js/borger.js) -->
         <div class="borger-access__intro">
           <h2 id="borger-access-title">Sådan får du adgang til SelfBack</h2>
 
@@ -144,10 +124,7 @@
             Gennemgå træningen og følg med i din udvikling gennem SelfBack.
             Få et bedre overblik over din proces og dine fremskridt undervejs.
           </p>
-
-          <!-- Tre app-skærme: klik, prikker eller piletaster skifter den valgte -->
           <div class="borger-appskift" role="group" aria-label="Vælg en skærm fra SelfBack-appen">
-            <!-- Skærm til venstre -->
             <button
               class="borger-appskift-skaerm"
               type="button"
@@ -157,8 +134,6 @@
             >
               <img src="../files/stepsmobil.png" alt="">
             </button>
-
-            <!-- Skærm i midten (valgt fra start) -->
             <button
               class="borger-appskift-skaerm"
               type="button"
@@ -168,8 +143,6 @@
             >
               <img src="../files/planmobil.png" alt="">
             </button>
-
-            <!-- Skærm til højre -->
             <button
               class="borger-appskift-skaerm"
               type="button"
@@ -179,8 +152,6 @@
             >
               <img src="../files/programmobil.png" alt="">
             </button>
-
-            <!-- Prikker under skærmene (skjult, indtil JS er klar) -->
             <div class="borger-appskift-kontrol" role="group" aria-label="Styr appvisningen" hidden>
               <div class="borger-appskift-prikker" role="group" aria-label="Vælg appskærm">
                 <button type="button" class="borger-appskift-prik" data-skaerm="0"
@@ -195,8 +166,6 @@
             </div>
           </div>
         </div>
-
-        <!-- De fire trin til at komme i gang (komponent: css/komponenter.css) -->
         <ol class="trin borger-steps" role="list" aria-label="Fire trin til at komme i gang med SelfBack">
 
           <li>
@@ -274,8 +243,6 @@
             informationssider for at læse mere om appen.
           </p>
         </details>
-
-        <!-- Download-knapper -->
         <div class="faq-downloads">
           <a href="https://apps.apple.com/dk/app/selfback/id1599252333">
             <img src="../files/appstore-button.png" alt="Hent SelfBack i App Store" loading="lazy">
@@ -293,8 +260,6 @@
   <!-- FOOTER: logo, sociale medier og linkkolonner -->
   <footer class="site-footer">
     <div class="container footer-grid">
-
-      <!-- Logo og sociale ikoner -->
       <div class="footer-brand">
         <div class="brand brand-light">
           <img src="../files/selfback-logo-white.png" alt="SelfBack">
@@ -312,23 +277,17 @@
           </span>
         </div>
       </div>
-
-      <!-- Kolonne: Firma -->
       <div class="footer-column">
         <h3>Firma</h3>
         <span>Om SelfBack</span>
         <span>Kontakt SelfBack</span>
         <span>Info</span>
       </div>
-
-      <!-- Kolonne: Ressourcer -->
       <div class="footer-column">
         <h3>Ressourcer</h3>
         <span>SelfBack Publikationer</span>
         <span>Gode Ressourcer</span>
       </div>
-
-      <!-- Kolonne: App -->
       <div class="footer-column">
         <h3>App</h3>
         <span>FAQ</span>
@@ -336,8 +295,6 @@
         <span>Tilgængelighed</span>
         <span>Erklæring</span>
       </div>
-
-      <!-- Kolonne: Site -->
       <div class="footer-column">
         <h3>Site</h3>
         <span>Privatlivspolitik</span>

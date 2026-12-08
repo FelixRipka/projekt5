@@ -1,14 +1,14 @@
-// Forsiden: telefonbilledet i heroen glider ind nedefra ved sideindlæsning
+// FORSIDEN: telefonbilledet i heroen glider ind nedefra
 
-// Finder billedets container og spørger, om brugeren har slået "reducer bevægelse" til i sit system
+// Elementer og indstilling for reduceret bevægelse
 const heroBillede = document.querySelector(".hero-image");
 const reduceretBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// Hvis bevægelse er tilladt: sæt billedet langt nede og lad det glide op (CSS står for selve overgangen)
+// Indgangsanimation (springes over ved reduceret bevægelse)
 if (heroBillede && !reduceretBevaegelse.matches) {
   const telefon = heroBillede.querySelector(".hero-phone-image");
 
-  // Sætter startpositionen uden overgang og tvinger den tegnet, så billedet ikke først glider nedad
+  // Startposition uden overgang
   if (telefon) telefon.style.transition = "none";
   heroBillede.style.setProperty("--phone-offset", "600px");
   if (telefon) {
@@ -16,7 +16,7 @@ if (heroBillede && !reduceretBevaegelse.matches) {
     telefon.style.transition = "";
   }
 
-  // Glider billedet op til normal position (efter to billedopdateringer, så startpositionen er tegnet)
+  // Glider billedet op til normal position
   const glidInd = () => {
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
@@ -25,6 +25,7 @@ if (heroBillede && !reduceretBevaegelse.matches) {
     });
   };
 
+  // Starter når billedet er indlæst
   if (!telefon || telefon.complete) {
     glidInd();
   } else {

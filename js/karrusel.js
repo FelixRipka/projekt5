@@ -1,144 +1,185 @@
-// Lægesiden: kortlisten "fordele" bliver en uendelig karrusel på mobil (træk med mus, piletaster, kloner af kortene)
-(() => {
-  // Finder listen; stopper på sider uden den
-  const liste = document.querySelector("#laege-fordele-kortliste");
-  if (!liste) return;
+// LÆGESIDEN: kortlisten "fordele" bliver en uendelig karrusel på mobil
 
-  // Tilstand: kort (inkl. kloner), mobilvisning, musetræk, loop-timer og målinger af cyklussen
-  const originaleKort = Array.from(liste.children);
-  const mobil = window.matchMedia("(max-width: 640px)");
-  const mindreBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let kort = originaleKort;
-  let traek = null;
-  let loopTimer;
-  let originalStart = 0;
-  let cyklusLaengde = 0;
+// Indstillinger
+const KARRUSEL_MOBIL_BREDDE = 640;
+const KARRUSEL_LOOP_FORSINKELSE = 120;
 
-  // Kortets placering i listen i forhold til første kort
-  function kortposition(element) {
-    return element.offsetLeft - kort[0].offsetLeft;
+// Elementer og medieforespørgsler
+const karruselListe = document.querySelector("#laege-fordele-kortliste");
+const karruselMobil = window.matchMedia(`(max-width: ${KARRUSEL_MOBIL_BREDDE}px)`);
+const karruselMindreBevaegelse = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+const karruselOriginaleKort = karruselListe ? Array.from(karruselListe.children) : [];
+
+// Tilstand
+let karruselKort = karruselOriginaleKort;
+let karruselTraek = null;
+let karruselLoopTimer;
+let karruselHarKloner = false;
+let karruselOriginalStart = 0;
+let karruselCyklusLaengde = 0;
+
+// Kortets placering i forhold til første kort
+function kortposition(element) {
+  return element.offsetLeft - karruselKort[0].offsetLeft;
+}
+
+// Finder det kort, der ligger tættest på scrollpositionen
+function aktivtKort() {
+  let naermesteIndeks = 0;
+  let mindsteAfstand = Infinity;
+
+  for (let indeks = 0; indeks < karruselKort.length; indeks++) {
+    const afstand = Math.abs(kortposition(karruselKort[indeks]) - karruselListe.scrollLeft);
+
+    if (afstand < mindsteAfstand) {
+      mindsteAfstand = afstand;
+      naermesteIndeks = indeks;
+    }
   }
 
-  // Finder det kort, der ligger tættest på den aktuelle scrollposition
-  function aktivtKort() {
-    return kort.reduce((naermeste, element, indeks) => {
-      const afstand = Math.abs(kortposition(element) - liste.scrollLeft);
-      return afstand < naermeste.afstand ? { indeks, afstand } : naermeste;
-    }, { indeks: 0, afstand: Infinity }).indeks;
+  return naermesteIndeks;
+}
+
+// Scroller til et bestemt kort
+function gaaTilKort(indeks) {
+  const gyldigtIndeks = Math.max(0, Math.min(indeks, karruselKort.length - 1));
+
+  karruselListe.scrollTo({
+    left: kortposition(karruselKort[gyldigtIndeks]),
+    behavior: karruselMindreBevaegelse.matches ? "auto" : "smooth"
+  });
+}
+
+// Laver en skjult kopi af et kort til det uendelige loop
+function lavKlon(element) {
+  const klon = element.cloneNode(true);
+  klon.setAttribute("aria-hidden", "true");
+  klon.setAttribute("inert", "");
+  klon.dataset.karruselKlon = "";
+  return klon;
+}
+
+// Bygger karrusellen op (på mobil tilføjes kloner før og efter kortene)
+function opdaterKarrusel() {
+  window.clearTimeout(karruselLoopTimer);
+  karruselListe.querySelectorAll("[data-karrusel-klon]").forEach(klon => klon.remove());
+  karruselListe.scrollLeft = 0;
+  karruselKort = karruselOriginaleKort;
+  karruselHarKloner = false;
+  karruselOriginalStart = 0;
+  karruselCyklusLaengde = 0;
+
+  if (!karruselMobil.matches || karruselOriginaleKort.length < 2) {
+    karruselListe.removeAttribute("tabindex");
+    return;
   }
 
-  // Scroller til et bestemt kort (blødt, medmindre bevægelse er slået fra)
-  function gaaTilKort(indeks) {
-    const gyldigtIndeks = Math.max(0, Math.min(indeks, kort.length - 1));
-    liste.scrollTo({
-      left: kortposition(kort[gyldigtIndeks]),
-      behavior: mindreBevaegelse.matches ? "auto" : "smooth"
-    });
-  }
+  const foerKloner = document.createDocumentFragment();
+  const efterKloner = document.createDocumentFragment();
+  const foersteEfterKlon = lavKlon(karruselOriginaleKort[0]);
 
-  // Laver en skjult, ikke-fokuserbar kopi af et kort til det uendelige loop
-  function lavKlon(element) {
-    const klon = element.cloneNode(true);
-    klon.setAttribute("aria-hidden", "true");
-    klon.setAttribute("inert", "");
-    klon.dataset.karruselKlon = "";
-    return klon;
-  }
+  karruselOriginaleKort.forEach(element => {
+    foerKloner.append(lavKlon(element));
+    efterKloner.append(element === karruselOriginaleKort[0] ? foersteEfterKlon : lavKlon(element));
+  });
 
-  // Bygger karrusellen op: fjerner gamle kloner og tilføjer kloner før og efter kortene på mobil
-  function opdaterKarrusel() {
-    window.clearTimeout(loopTimer);
-    liste.querySelectorAll("[data-karrusel-klon]").forEach(klon => klon.remove());
-    liste.scrollLeft = 0;
-    kort = originaleKort;
-    originalStart = 0;
-    cyklusLaengde = 0;
+  karruselListe.prepend(foerKloner);
+  karruselListe.append(efterKloner);
+  karruselKort = Array.from(karruselListe.children);
+  karruselHarKloner = true;
+  karruselOriginalStart = kortposition(karruselOriginaleKort[0]);
+  karruselCyklusLaengde = foersteEfterKlon.offsetLeft - karruselOriginaleKort[0].offsetLeft;
+  karruselListe.scrollLeft = karruselOriginalStart;
+  karruselListe.tabIndex = 0;
+}
 
-    if (!mobil.matches || originaleKort.length < 2) {
-      liste.removeAttribute("tabindex");
+// Hopper usynligt tilbage til de originale kort, så loopet virker uendeligt
+function planlaLoop() {
+  window.clearTimeout(karruselLoopTimer);
+
+  if (!karruselMobil.matches || !karruselHarKloner) return;
+
+  karruselLoopTimer = window.setTimeout(() => {
+    if (karruselTraek !== null) return;
+
+    if (karruselListe.scrollLeft < karruselOriginalStart) {
+      karruselListe.scrollLeft += karruselCyklusLaengde;
+    } else if (karruselListe.scrollLeft >= karruselOriginalStart + karruselCyklusLaengde) {
+      karruselListe.scrollLeft -= karruselCyklusLaengde;
+    }
+  }, KARRUSEL_LOOP_FORSINKELSE);
+}
+
+// TASTATUR: piletaster flytter ét kort ad gangen
+function haandterTaster(event) {
+  if (!karruselMobil.matches || event.target !== karruselListe) return;
+
+  let skridt = 0;
+
+  switch (event.key) {
+    case "ArrowLeft":
+      skridt = -1;
+      break;
+    case "ArrowRight":
+      skridt = 1;
+      break;
+    default:
       return;
-    }
-
-    const foerKloner = document.createDocumentFragment();
-    const efterKloner = document.createDocumentFragment();
-    const foersteEfterKlon = lavKlon(originaleKort[0]);
-
-    originaleKort.forEach(element => {
-      foerKloner.append(lavKlon(element));
-      efterKloner.append(element === originaleKort[0] ? foersteEfterKlon : lavKlon(element));
-    });
-
-    liste.prepend(foerKloner);
-    liste.append(efterKloner);
-    kort = Array.from(liste.children);
-    originalStart = kortposition(originaleKort[0]);
-    cyklusLaengde = foersteEfterKlon.offsetLeft - originaleKort[0].offsetLeft;
-    liste.scrollLeft = originalStart;
-    liste.tabIndex = 0;
   }
 
-  // Efter endt scroll hoppes usynligt tilbage til de originale kort, så loopet virker uendeligt
-  function planlaLoop() {
-    window.clearTimeout(loopTimer);
+  event.preventDefault();
+  gaaTilKort(aktivtKort() + skridt);
+}
 
-    if (!mobil.matches || !cyklusLaengde) return;
+// MUSETRÆK: start
+function startTraek(event) {
+  if (!karruselMobil.matches || event.pointerType !== "mouse" || event.button !== 0) return;
 
-    loopTimer = window.setTimeout(() => {
-      if (traek) return;
+  karruselTraek = { id: event.pointerId, x: event.clientX, start: karruselListe.scrollLeft };
+  karruselListe.setPointerCapture(event.pointerId);
+  karruselListe.classList.add("er-under-traek");
+  event.preventDefault();
+}
 
-      if (liste.scrollLeft < originalStart) {
-        liste.scrollLeft += cyklusLaengde;
-      } else if (liste.scrollLeft >= originalStart + cyklusLaengde) {
-        liste.scrollLeft -= cyklusLaengde;
-      }
-    }, 120);
+// MUSETRÆK: bevægelse
+function flytTraek(event) {
+  if (karruselTraek === null || karruselTraek.id !== event.pointerId) return;
+
+  karruselListe.scrollLeft = karruselTraek.start + karruselTraek.x - event.clientX;
+}
+
+// MUSETRÆK: slut (listen lander på nærmeste kort)
+function afslutTraek(event) {
+  if (karruselTraek === null || karruselTraek.id !== event.pointerId) return;
+
+  const indeks = karruselMobil.matches ? aktivtKort() : 0;
+  karruselTraek = null;
+  karruselListe.classList.remove("er-under-traek");
+
+  if (karruselMobil.matches) {
+    gaaTilKort(indeks);
+    planlaLoop();
   }
+}
 
-  // Piletaster flytter ét kort ad gangen
-  liste.addEventListener("keydown", (event) => {
-    if (!mobil.matches || event.target !== liste) return;
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+// OPSTART: kobler events på og bygger karrusellen
+function startKarrusel() {
+  karruselListe.addEventListener("keydown", haandterTaster);
+  karruselListe.addEventListener("pointerdown", startTraek);
+  karruselListe.addEventListener("pointermove", flytTraek);
+  karruselListe.addEventListener("lostpointercapture", afslutTraek);
+  karruselListe.addEventListener("scroll", planlaLoop, { passive: true });
 
-    event.preventDefault();
-    gaaTilKort(aktivtKort() + (event.key === "ArrowRight" ? 1 : -1));
-  });
-
-  // Musetræk: starter ved museknap nede
-  liste.addEventListener("pointerdown", (event) => {
-    if (!mobil.matches || event.pointerType !== "mouse" || event.button !== 0) return;
-
-    traek = { id: event.pointerId, x: event.clientX, start: liste.scrollLeft };
-    liste.setPointerCapture(event.pointerId);
-    liste.classList.add("er-under-traek");
-    event.preventDefault();
-  });
-
-  // Musetræk: scroller listen mens musen bevæges
-  liste.addEventListener("pointermove", (event) => {
-    if (traek?.id !== event.pointerId) return;
-
-    liste.scrollLeft = traek.start + traek.x - event.clientX;
-  });
-
-  // Musetræk: slutter og lander på nærmeste kort
-  function afslutTraek(event) {
-    if (traek?.id !== event.pointerId) return;
-
-    const indeks = mobil.matches ? aktivtKort() : 0;
-    traek = null;
-    liste.classList.remove("er-under-traek");
-    if (mobil.matches) {
-      gaaTilKort(indeks);
-      planlaLoop();
-    }
-  }
-
-  // Kobler loop, træk-afslutning og skift mellem mobil/desktop på, og starter karrusellen
-  liste.addEventListener("scroll", planlaLoop, { passive: true });
-  liste.addEventListener("lostpointercapture", afslutTraek);
-  mobil.addEventListener("change", opdaterKarrusel);
+  karruselMobil.addEventListener("change", opdaterKarrusel);
   window.addEventListener("resize", () => {
-    if (mobil.matches) opdaterKarrusel();
+    if (karruselMobil.matches) opdaterKarrusel();
   });
+
   opdaterKarrusel();
-})();
+}
+
+// Starter kun på sider, hvor listen findes
+if (karruselListe) {
+  startKarrusel();
+}

@@ -1,22 +1,20 @@
 /* FAQ: bruges på borger-, klinikpersonale- og lægesiden */
 
-/* Sektionen med spørgsmål */
+/* SEKTION: overskrift og spørgsmålsliste */
 .faq-section {
   padding-block: clamp(44px, 7vw, 88px);
   background-color: var(--white);
 }
 
-/* Sektionens overskrift */
 .faq-section h2 {
   margin-bottom: 12px;
 }
 
-/* Ét spørgsmål (details) med streg under */
+/* SPØRGSMÅL: klikbar linje med plus/minus-ikon */
 .faq-punkt {
   border-bottom: 1px solid #d5d9df;
 }
 
-/* Spørgsmålet (klikbar linje) med plads til plus-ikon til højre */
 .faq-punkt summary {
   display: flex;
   align-items: center;
@@ -32,12 +30,10 @@
   cursor: pointer;
 }
 
-/* Skjuler browserens standardtrekant */
 .faq-punkt summary::-webkit-details-marker {
   display: none;
 }
 
-/* Plus-ikon tegnet med to streger */
 .faq-punkt summary::after {
   flex: 0 0 20px;
   height: 20px;
@@ -47,23 +43,20 @@
   content: "";
 }
 
-/* Åbent spørgsmål: blå tekst */
 .faq-punkt[open] > summary {
   color: var(--blue);
 }
 
-/* Åbent spørgsmål: plus bliver til minus */
 .faq-punkt[open] > summary::after {
   background-size: 20px 1px, 0 0;
 }
 
-/* Tastaturfokus */
 .faq-punkt summary:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 4px;
 }
 
-/* Svaret */
+/* SVAR: tekst og links */
 .faq-punkt p {
   max-width: 70ch;
   margin: 0;
@@ -71,14 +64,13 @@
   font-size: 18px;
 }
 
-/* Links i svaret */
 .faq-punkt p a {
   color: var(--blue-link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* App Store / Google Play-knapper under FAQ'en */
+/* DOWNLOADS: App Store og Google Play under FAQ'en */
 .faq-downloads {
   display: flex;
   flex-wrap: wrap;
@@ -88,20 +80,18 @@
   margin-top: clamp(40px, 7vw, 88px);
 }
 
-/* Hvert download-link */
 .faq-downloads a {
   display: grid;
   place-items: center;
   min-height: 44px;
 }
 
-/* Download-billedets størrelse */
 .faq-downloads img {
   width: 108px;
   height: auto;
 }
 
-/* Under åbning/lukning (sat af JS): indholdet klippes, så højden kan animeres */
+/* ANIMATION: klasse sat af JS under åbning/lukning */
 .faq-punkt.animerer {
   overflow: hidden;
 }
@@ -110,7 +100,6 @@
   outline-offset: -2px;
 }
 
-/* Blødt farveskift på spørgsmålet, hvis bevægelse er tilladt */
 @media (prefers-reduced-motion: no-preference) {
   .faq-punkt summary {
     transition: color 180ms ease;

@@ -1,0 +1,169 @@
+/* ØV-DIG-QUIZ PÅ KLINIKPERSONALESIDEN */
+
+/* SEKTION: overskrift, intro og fremdrift */
+.quiz {
+  padding-block: clamp(44px, 7vw, 88px);
+  background: #f3f5fa;
+}
+
+.quiz h2 {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.quiz-intro {
+  max-width: 60ch;
+  margin: 0 auto clamp(24px, 3vw, 36px);
+  text-align: center;
+}
+
+.quiz-status-tekst {
+  max-width: 760px;
+  margin: 0 auto 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* FREMDRIFTSBJÆLKE */
+.quiz-bar {
+  max-width: 760px;
+  height: 10px;
+  margin: 0 auto 24px;
+  border-radius: 5px;
+  background: #d5d9df;
+  overflow: hidden;
+}
+
+.quiz-bar__fyld {
+  width: 0;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-bar__fyld {
+    transition: width 400ms ease-in-out;
+  }
+}
+
+/* SPØRGSMÅLSKORT: tema og patientens spørgsmål */
+.quiz-kort {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid #e1e3e8;
+  border-radius: 7px;
+  background: var(--white);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.07);
+}
+
+.quiz-kort:focus {
+  outline: none;
+}
+
+.quiz-kort:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.quiz-tema {
+  margin: 0 0 8px;
+  color: var(--blue-link);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.quiz-patient {
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+/* SVARMULIGHEDER */
+.quiz-svarliste {
+  display: grid;
+  gap: 12px;
+}
+
+.quiz-svar {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 1px solid #d5d9df;
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.quiz-svar:hover:not(:disabled) {
+  border-color: var(--blue);
+}
+
+.quiz-svar:disabled {
+  cursor: default;
+}
+
+.quiz-svar:focus-visible,
+.quiz-knap:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* RIGTIGT OG FORKERT SVAR: farve og tegn */
+.quiz-svar.er-rigtig {
+  border-color: #1f7a45;
+  background: #e6f4ec;
+}
+
+.quiz-svar.er-rigtig::before {
+  content: "✓ ";
+  font-weight: 700;
+}
+
+.quiz-svar.er-forkert {
+  border-color: #b3261e;
+  background: #fbeae9;
+}
+
+.quiz-svar.er-forkert::before {
+  content: "✗ ";
+  font-weight: 700;
+}
+
+/* FEEDBACK OG RESULTAT */
+.quiz-feedback,
+.quiz-resultat {
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* KNAP: næste spørgsmål og start forfra (bruger .button fra global.css) */
+.quiz-knap {
+  margin-top: 20px;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* MOBIL (højst 640px) */
+@media (max-width: 640px) {
+  .quiz {
+    padding-block: 28px;
+  }
+
+  .quiz-patient {
+    font-size: 18px;
+  }
+
+  .quiz-svar {
+    font-size: 15px;
+  }
+}

@@ -1,36 +1,28 @@
 /* LÆGESIDEN */
 
-/* HERO */
-
-/* Billede bag heroen */
+/* HERO: baggrundsbillede */
 .laege-hero {
   --subpage-hero-image: url("../files/laege-hero.jpg");
 }
 
-/* DERFOR KAN DU TRYGT HENVISE */
-
-/* Sektionen med fire fordelskort */
+/* DERFOR KAN DU TRYGT HENVISE: fire fordelskort */
 .laege-fordele {
   padding-block: clamp(36px, 6vw, 76px) 28px;
   background-color: var(--light);
 }
 
-/* Sektionens overskrift */
 .laege-fordele h2 {
   margin-bottom: clamp(22px, 3vw, 40px);
 }
 
-/* Ramme om kortlisten (bruges til karrusel på mobil) */
 .laege-fordele-karrusel {
   position: relative;
 }
 
-/* Pil-hint til karrusellen: skjult på desktop */
 .laege-fordele-karrusel__hint {
   display: none;
 }
 
-/* Kortlisten: fire kolonner på desktop (liste uden punkter) */
 .laege-fordele-kortliste {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -40,7 +32,6 @@
   list-style: none;
 }
 
-/* Ét fordelskort */
 .laege-fordele-kort {
   padding: clamp(16px, 2vw, 24px);
   border-radius: 6px;
@@ -48,7 +39,6 @@
   box-shadow: 0 2px 6px rgba(34, 45, 61, 0.1);
 }
 
-/* Ikon i blå cirkel */
 .laege-fordele-kort img {
   width: 56px;
   height: 56px;
@@ -58,7 +48,6 @@
   object-fit: contain;
 }
 
-/* Kortets overskrift og tekst */
 .laege-fordele-kort h3 {
   margin: 0 0 8px;
 }
@@ -67,15 +56,12 @@
   margin: 0;
 }
 
-/* ET DIGITALT VÆRKTØJ TIL LÆNDERYGSMERTER */
-
-/* Sektionen med tekst og app-skærme */
+/* ET DIGITALT VÆRKTØJ: tekst og app-skærme */
 .laege-vaerktoej {
   padding-block: 12px 32px;
   background-color: var(--light);
 }
 
-/* To kolonner: tekst og app-skærme */
 .laege-vaerktoej-indhold {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -83,7 +69,6 @@
   gap: clamp(28px, 5vw, 72px);
 }
 
-/* Tekstkolonnen */
 .laege-vaerktoej-tekst h2 {
   margin-bottom: clamp(20px, 3vw, 36px);
 }
@@ -93,14 +78,11 @@
   margin: 0;
 }
 
-/* Afstand mellem afsnit */
 .laege-vaerktoej-tekst p + p {
   margin-top: 20px;
 }
 
-/* DOKUMENTERET EFFEKT */
-
-/* Sektion med nøgletal */
+/* DOKUMENTERET EFFEKT: intro og tre nøgletal */
 .laege-effekt {
   padding-block: clamp(42px, 6vw, 78px);
   background-color: var(--white);
@@ -110,13 +92,11 @@
   margin-bottom: 24px;
 }
 
-/* Introtekst over tallene */
 .laege-effekt-intro {
   max-width: 70ch;
   margin: 0;
 }
 
-/* Tre tal ved siden af hinanden (liste uden punkter) */
 .laege-effekt-tal {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -128,7 +108,6 @@
   text-align: center;
 }
 
-/* Selve tallet (tælles op af JS) */
 .laege-effekt-tal strong {
   display: block;
   margin-bottom: 6px;
@@ -139,15 +118,12 @@
   line-height: 1;
 }
 
-/* CE-MÆRKNING OG HENVISNING */
-
-/* Sektionen med CE-mærke og henvisningstrin */
+/* CE-MÆRKNING OG HENVISNING: CE-kolonne og guide med trin */
 .laege-henvisning {
   padding-top: clamp(44px, 7vw, 88px);
   background-color: var(--light);
 }
 
-/* To kolonner: CE-mærke og guide */
 .laege-henvisning-indhold {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -158,7 +134,6 @@
   margin-bottom: clamp(24px, 3vw, 36px);
 }
 
-/* CE-kolonnen: tekst øverst og illustration nederst */
 .laege-ce {
   display: flex;
   flex-direction: column;
@@ -177,12 +152,11 @@
   margin-top: auto;
 }
 
-/* Guide-kolonnen med trin */
 .laege-henvisning-guide {
   padding-bottom: clamp(32px, 5vw, 54px);
 }
 
-/* Mål og placering for trin-komponenten (se komponenter.css), desktop */
+/* TRIN: mål til trin-komponenten (desktop) */
 .laege-henvisning-trin {
   --trin-liste-venstre: 84px;
   --trin-linje-top: 78.48px;
@@ -200,14 +174,14 @@
   --trin-kort-padding: 14px 18px 16px 82px;
 }
 
-/* CE-illustrationen flyttes lidt til venstre på bredere skærme */
+/* BREDERE SKÆRME (mindst 851px) */
 @media (min-width: 851px) {
   .laege-ce-illustration {
     transform: translateX(-24px);
   }
 }
 
-/* Smal tablet (højst 850px): CE og guide under hinanden */
+/* SMAL TABLET (højst 850px): CE og guide under hinanden */
 @media (max-width: 850px) {
   .laege-henvisning-indhold {
     grid-template-columns: 1fr;
@@ -218,9 +192,7 @@
   }
 }
 
-/* APP-SKÆRME */
-
-/* App-skærmene (fælles stil i komponenter.css) placeres i anden kolonne ved siden af teksten */
+/* APP-SKÆRME: i anden kolonne ved siden af teksten (mindst 641px) */
 @media (min-width: 641px) {
   .laege-vaerktoej .laege-appskift {
     grid-column: 2;
@@ -231,18 +203,16 @@
   }
 }
 
-/* MOBIL */
-
-/* Fordelskort i to kolonner (højst 800px) */
+/* TABLET/MOBIL (højst 800px): fordelskort i to kolonner */
 @media (max-width: 800px) {
   .laege-fordele-kortliste {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Mobil (højst 640px) */
+/* MOBIL (højst 640px) */
 @media (max-width: 640px) {
-  /* Fordele: mindre afstand, kortene bliver en vandret karrusel */
+  /* Fordele: vandret karrusel */
   .laege-fordele {
     padding-block: 26px;
     overflow-x: clip;
@@ -252,7 +222,6 @@
     margin-bottom: 26px;
   }
 
-  /* Vandret scrollbar liste med snap og skjult scrollbar */
   .laege-fordele-kortliste {
     display: flex;
     flex-flow: row nowrap;
@@ -266,12 +235,10 @@
     scrollbar-width: none;
   }
 
-  /* Skjuler scrollbaren i Safari/Chrome */
   .laege-fordele-kortliste::-webkit-scrollbar {
     display: none;
   }
 
-  /* Hvert kort fylder halvdelen af bredden */
   .laege-fordele-kortliste > .laege-fordele-kort {
     flex: 0 0 calc((100% - 12px) / 2);
     min-width: 0;
@@ -281,7 +248,6 @@
     scroll-snap-align: start;
   }
 
-  /* Pil-hint til højre for karrusellen */
   .laege-fordele-karrusel__hint {
     position: absolute;
     z-index: 1;
@@ -301,7 +267,6 @@
     pointer-events: none;
   }
 
-  /* Mindre ikon, overskrift og tekst i kortene */
   .laege-fordele-kortliste .laege-fordele-kort img {
     width: 38px;
     height: 38px;
@@ -320,31 +285,28 @@
     line-height: 1.35;
   }
 
-  /* Tastaturfokus på karrusellen */
   .laege-fordele-kortliste:focus-visible {
     outline: 2px solid var(--blue);
     outline-offset: -2px;
   }
 
-  /* Mens man trækker med musen (sat af JS) */
   .laege-fordele-kortliste.er-under-traek {
     cursor: grabbing;
     scroll-snap-type: none;
     user-select: none;
   }
 
-  /* Værktøj: tekst og skærme under hinanden */
+  /* Værktøj og skiftende baggrunde */
   .laege-vaerktoej-indhold {
     grid-template-columns: 1fr;
   }
 
-  /* Skiftende baggrunde mellem sektionerne */
   .laege-vaerktoej,
   .laege-effekt + .laege-henvisning {
     background-color: var(--white);
   }
 
-  /* Effekt: kompakt sektion med tal under hinanden */
+  /* Effekt: tal under hinanden */
   .laege-effekt {
     padding-block: 24px;
     background-color: var(--light);
@@ -375,7 +337,7 @@
     text-wrap: balance;
   }
 
-  /* Guiden får egen lys baggrund over fuld skærmbredde */
+  /* Guide: lys baggrund over fuld skærmbredde */
   .laege-henvisning-guide {
     position: relative;
     isolation: isolate;
@@ -392,12 +354,13 @@
     clip-path: inset(0 -100vmax);
     content: "";
   }
+  
 
   .laege-henvisning-guide h2 {
     margin-inline: calc(0px - clamp(4px, 3vw, 14px));
   }
 
-  /* Trin-komponenten i mobilmål */
+  /* Trin i mobilmål */
   .laege-henvisning-trin {
     --trin-afstand: 14px;
     --trin-liste-venstre: 72px;

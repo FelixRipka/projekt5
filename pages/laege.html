@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="da">
   <head>
+    <!-- HEAD: metadata, favikon, skrifttyper og stylesheets -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SelfBack | Praktiserende læge</title>
@@ -18,19 +19,16 @@
     <!-- HEADER: logo og hovedmenu (burger-knap på mobil) -->
     <header class="site-header">
       <div class="container navbar">
-        <!-- Logo, linker til forsiden -->
         <a class="brand" href="../index.html" aria-label="SelfBack forsiden">
           <img src="../files/selfback-logo-color.svg" alt="">
         </a>
 
-        <!-- Burger-knap til mobilmenuen (styres af js/main.js) -->
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Åbn menu">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <!-- Navigation: den aktive side er markeret med class="active" -->
         <nav id="main-navigation" class="nav-links" aria-label="Hovednavigation">
           <a href="../index.html">Forside</a>
           <a href="borger.html">Borger</a>
@@ -44,7 +42,6 @@
       <!-- HERO: overskrift, tekst og video -->
       <section class="subpage-hero laege-hero" aria-labelledby="laege-hero-titel">
         <div class="container subpage-hero__grid">
-          <!-- Tekstkolonne -->
           <div class="subpage-hero__content">
             <h2 id="laege-hero-titel">Er du praktiserende læge?</h2>
             <p>
@@ -54,7 +51,6 @@
             </p>
           </div>
 
-          <!-- Video af appen -->
           <div class="subpage-hero__visual">
             <video
               autoplay
@@ -79,38 +75,32 @@
             Derfor kan du trygt henvise til SelfBack
           </h2>
 
-          <!-- Karrusel med kort og pil-hint (kun mobil) -->
           <div class="laege-fordele-karrusel">
             <ul id="laege-fordele-kortliste" class="laege-fordele-kortliste" role="list" aria-labelledby="laege-fordele-titel">
-              <!-- Kort: CE-mærket -->
               <li class="laege-fordele-kort">
                 <img src="../files/cemaerke.svg" alt="">
                 <h3>CE-mærket</h3>
                 <p>Opfylder EU's krav til sikkerhed, sundhed og kvalitet.</p>
               </li>
 
-              <!-- Kort: officielt anbefalet -->
               <li class="laege-fordele-kort">
                 <img src="../files/krone.svg" alt="">
                 <h3>Officielt anbefalet</h3>
                 <p>SelfBack er anbefalet af Lægemiddelstyrelsen.</p>
               </li>
 
-              <!-- Kort: fagligt anerkendt -->
               <li class="laege-fordele-kort">
                 <img src="../files/reagensglas.svg" alt="">
                 <h3>Fagligt anerkendt</h3>
                 <p>Udviklet i samarbejde med eksperter og baseret på forskning.</p>
               </li>
 
-              <!-- Kort: Sundhed.dk -->
               <li class="laege-fordele-kort">
                 <img src="../files/hjerte.svg" alt="">
                 <h3>Sundhed.dk</h3>
                 <p>Er på Sundhed.dk's liste over anbefalede sundhedsapps.</p>
               </li>
             </ul>
-            <!-- Pil der viser, at der kan scrolles (kun pynt, vises kun på mobil) -->
             <span class="laege-fordele-karrusel__hint" aria-hidden="true">›</span>
           </div>
         </div>
@@ -119,7 +109,6 @@
       <!-- VÆRKTØJ: tekst og skiftende app-skærme (js/laege.js) -->
       <section class="laege-vaerktoej" aria-labelledby="laege-vaerktoej-titel">
         <div class="container laege-vaerktoej-indhold">
-          <!-- Tekst -->
           <div class="laege-vaerktoej-tekst">
             <h2 id="laege-vaerktoej-titel">Et digitalt værktøj til lænderygsmerter</h2>
 
@@ -135,9 +124,7 @@
             </p>
           </div>
 
-          <!-- Tre app-skærme: klik, prikker eller piletaster skifter den valgte -->
           <div class="laege-appskift" role="group" aria-label="Vælg en skærm fra SelfBack-appen">
-            <!-- Skærm til venstre -->
             <button
               class="laege-appskift-skaerm"
               type="button"
@@ -148,7 +135,6 @@
               <img src="../files/stepsmobil.png" alt="">
             </button>
 
-            <!-- Skærm i midten (valgt fra start) -->
             <button
               class="laege-appskift-skaerm"
               type="button"
@@ -159,7 +145,6 @@
               <img src="../files/planmobil.png" alt="">
             </button>
 
-            <!-- Skærm til højre -->
             <button
               class="laege-appskift-skaerm"
               type="button"
@@ -170,7 +155,6 @@
               <img src="../files/programmobil.png" alt="">
             </button>
 
-            <!-- Prikker under skærmene (skjult, indtil JS er klar) -->
             <div class="laege-appskift-kontrol" role="group" aria-label="Styr appvisningen" hidden>
               <div class="laege-appskift-prikker" role="group" aria-label="Vælg appskærm">
                 <button type="button" class="laege-appskift-prik" data-skaerm="0"
@@ -196,7 +180,6 @@
           <p class="laege-effekt-intro">
             SelfBack har vist dokumenterbare og betydelige effekter på patienter med uspecifikke lænderygsmerter.
           </p>
-          <!-- Tre nøgletal -->
           <ul class="laege-effekt-tal" role="list">
   <li>
     <strong><span data-effekt-tal>38</span>%</strong>
@@ -217,7 +200,6 @@
       <!-- HENVISNING: CE-mærkning og guide til at henvise -->
       <section class="laege-henvisning" aria-labelledby="laege-henvisning-titel">
         <div class="container laege-henvisning-indhold">
-          <!-- CE-mærkning: tekst og illustration -->
           <div class="laege-ce">
             <h2>CE-mærkning og godkendelser</h2>
 
@@ -235,7 +217,6 @@
             >
           </div>
 
-          <!-- Guide: fire trin til at henvise (komponent: css/komponenter.css) -->
           <div class="laege-henvisning-guide">
             <h2 id="laege-henvisning-titel">Sådan henviser du til SelfBack</h2>
 
@@ -309,7 +290,6 @@
             </p>
           </details>
 
-          <!-- Download-knapper -->
           <div class="faq-downloads">
             <a href="https://apps.apple.com/dk/app/selfback/id1599252333">
               <img src="../files/appstore-button.png" alt="Hent SelfBack i App Store" loading="lazy">
@@ -326,7 +306,6 @@
     <!-- FOOTER: logo, sociale medier og linkkolonner -->
     <footer class="site-footer">
       <div class="container footer-grid">
-        <!-- Logo og sociale ikoner -->
         <div class="footer-brand">
           <div class="brand brand-light">
             <img src="../files/selfback-logo-white.png" alt="SelfBack">
@@ -343,20 +322,17 @@
             </span>
           </div>
         </div>
-        <!-- Kolonne: Firma -->
         <div class="footer-column">
           <h3>Firma</h3>
           <span>Om SelfBack</span>
           <span>Kontakt SelfBack</span>
           <span>Info</span>
         </div>
-        <!-- Kolonne: Ressourcer -->
         <div class="footer-column">
           <h3>Ressourcer</h3>
           <span>SelfBack Publikationer</span>
           <span>Gode Ressourcer</span>
         </div>
-        <!-- Kolonne: App -->
         <div class="footer-column">
           <h3>App</h3>
           <span>FAQ</span>
@@ -364,7 +340,6 @@
           <span>Tilgængelighed</span>
           <span>Erklæring</span>
         </div>
-        <!-- Kolonne: Site -->
         <div class="footer-column">
           <h3>Site</h3>
           <span>Om SelfBack</span>

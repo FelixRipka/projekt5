@@ -1,8 +1,6 @@
 /* GLOBALE STILE: bruges på alle sider */
 
-/* VARIABLER */
-
-/* Farver og header-højde, som resten af siden bruger */
+/* VARIABLER: farver og header-højde */
 :root {
   --header-height: 90px;
   --blue: #3180ed;
@@ -14,15 +12,11 @@
   --deep-blue: #464f74;
 }
 
-/* BASIS */
-
-/* Padding og kant regnes med i elementets bredde */
+/* BASIS: nulstilling, tekst og overskrifter */
 * { box-sizing: border-box; }
 
-/* Blød scroll til ankerlinks */
 html { scroll-behavior: smooth; }
 
-/* Standardskrift og plads til den faste header */
 body {
   margin: 0;
   padding-top: var(--header-height);
@@ -33,13 +27,10 @@ body {
   line-height: 1.5;
 }
 
-/* Billeder skalerer med containeren */
 img { max-width: 100%; display: block; }
 
-/* Links arver farve og har ingen understregning */
 a { color: inherit; text-decoration: none; }
 
-/* Overskrifter: fælles skrifttype */
 h1, h2, h3 {
   margin-top: 0;
   font-family: "Roboto", Arial, sans-serif;
@@ -47,25 +38,21 @@ h1, h2, h3 {
   line-height: 1.15;
 }
 
-/* Størrelser på overskrifter */
 h1, h2 { font-size: 32px; }
 h3 { font-size: 20px; }
 
-/* Brødtekst */
 p {
   margin-top: 0;
   font-size: 18px;
 }
 
-/* Centreret indholdsbredde */
+/* INDHOLDSBREDDE */
 .container {
   width: min(1120px, calc(100% - 48px));
   margin-inline: auto;
 }
 
-/* HEADER */
-
-/* Fast header øverst på siden */
+/* HEADER: fast menu øverst */
 .site-header {
   height: var(--header-height);
   background: rgba(255, 255, 255, 0.98);
@@ -76,7 +63,6 @@ p {
   z-index: 20;
 }
 
-/* Logo til venstre, menu til højre */
 .navbar {
   height: var(--header-height);
   display: flex;
@@ -84,19 +70,16 @@ p {
   justify-content: space-between;
 }
 
-/* Logo-link */
 .brand {
   display: inline-flex;
   align-items: center;
 }
 
-/* Logoets størrelse */
 .brand img {
   width: 150px;
   height: auto;
 }
 
-/* Menulinks på desktop */
 .nav-links {
   display: flex;
   align-items: center;
@@ -106,7 +89,6 @@ p {
   font-weight: 400;
 }
 
-/* Hvert menulink fylder headerens højde */
 .nav-links a {
   height: 100%;
   display: flex;
@@ -114,18 +96,14 @@ p {
   padding-top: 3px;
 }
 
-/* Den aktive side er fed */
 .nav-links a.active { font-weight: 700; }
 
-/* Burger-knappen er skjult på desktop */
 .nav-toggle { display: none; }
 
-/* Mobilmenu (højst 800px) */
+/* HEADER PÅ MOBIL (højst 800px): burger-menu */
 @media (max-width: 800px) {
-  /* Smallere sidemargen */
   .container { width: min(100% - 32px, 1120px); }
 
-  /* Burger-knappen vises */
   .nav-toggle {
     display: flex;
     width: 42px;
@@ -138,10 +116,8 @@ p {
     padding: 10px;
   }
 
-  /* De tre streger i burger-ikonet */
   .nav-toggle span { width: 22px; height: 2px; background: var(--ink); }
 
-  /* Menuen er skjult og folder ned under headeren, når den åbnes */
   .nav-links {
     display: none;
     position: absolute;
@@ -154,14 +130,12 @@ p {
     box-shadow: 0 12px 24px rgba(22, 45, 82, 0.12);
   }
 
-  /* Åben menu: links under hinanden */
   .nav-links.open { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
 
-  /* Større trykområde pr. link */
   .nav-links a { height: 48px; padding: 0 10px; }
 }
 
-/* Smal mobil (højst 620px): højere header, smallere navbar og mindre logo */
+/* HEADER PÅ SMAL MOBIL (højst 620px) */
 @media (max-width: 620px) {
   :root { --header-height: 94px; }
 
@@ -170,9 +144,7 @@ p {
   .site-header .brand img { width: 80px; }
 }
 
-/* KNAP */
-
-/* Blå knap, bruges til links og handlinger */
+/* KNAP: fælles blå knap */
 .button {
   min-height: 44px;
   display: inline-flex;
@@ -186,12 +158,9 @@ p {
   font-weight: 700;
 }
 
-/* Mørkere blå ved hover */
 .button:hover { background: var(--blue-hover); }
 
-/* FOOTER */
-
-/* Footerens baggrund */
+/* FOOTER: logo, sociale medier og linkkolonner */
 .site-footer {
   position: relative;
   z-index: 2;
@@ -201,29 +170,24 @@ p {
   padding: 54px 0;
 }
 
-/* Fem kolonner på desktop: logo/sociale medier og fire linkkolonner */
 .footer-grid {
   display: grid;
   grid-template-columns: repeat(5, max-content);
   justify-content: space-between;
 }
 
-/* Lys farve til logotekst i footeren */
 .brand-light { color: #bdc9d8; }
 
-/* En linkkolonne med overskrift og punkter */
 .footer-column { display: flex; flex-direction: column; gap: 8px; }
 .footer-column h3 { margin: 0 0 6px; white-space: nowrap; }
 .footer-column span { color: #dfe6ef; white-space: nowrap; }
 
-/* Række af ikoner for sociale medier */
 .social-links {
   display: flex;
   gap: 10px;
   margin-top: 38px;
 }
 
-/* Ét ikon */
 .social-links a,
 .social-links span {
   width: 22px;
@@ -232,32 +196,27 @@ p {
   place-items: center;
 }
 
-/* Ikonets billede */
 .social-links img {
   max-width: 100%;
   height: auto;
 }
 
-/* Kompakt footer (højst 1362px) */
+/* FOOTER KOMPAKT (højst 1362px) */
 @media (max-width: 1362px) {
-  /* Lavere footer */
   .site-footer {
     min-height: 0;
     padding: 26px 0 40px;
   }
 
-  /* To kolonner */
   .site-footer .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px 18px;
   }
 
-  /* Logo og sociale ikoner placeres direkte i griden */
   .site-footer .footer-brand {
     display: contents;
   }
 
-  /* Logo i første kolonne */
   .site-footer .brand {
     grid-column: 1;
   }
@@ -266,14 +225,12 @@ p {
     width: 86px;
   }
 
-  /* Sociale ikoner i anden kolonne */
   .site-footer .social-links {
     grid-column: 2;
     align-self: center;
     margin: 0;
   }
 
-  /* Mindre afstand og tekst i linkkolonner */
   .site-footer .footer-column {
     gap: 6px;
   }
@@ -288,9 +245,7 @@ p {
   }
 }
 
-/* HERO PÅ UNDERSIDER */
-
-/* Hero-sektion med baggrundsbillede (sættes via --subpage-hero-image) og mørk overlay */
+/* HERO PÅ UNDERSIDER: baggrundsbillede, tekst og video */
 .subpage-hero {
   position: relative;
   height: 483px;
@@ -306,7 +261,6 @@ p {
   background-repeat: no-repeat;
 }
 
-/* To kolonner: tekst og video */
 .subpage-hero__grid {
   position: relative;
   display: grid;
@@ -316,7 +270,6 @@ p {
   gap: 30px;
 }
 
-/* Teksten i heroen */
 .subpage-hero__content {
   position: relative;
   z-index: 2;
@@ -324,14 +277,12 @@ p {
   padding-block: 42px;
 }
 
-/* Heroens overskrift */
 .subpage-hero__content h2 {
   margin-bottom: 18px;
   color: var(--white);
   line-height: 1.2;
 }
 
-/* Heroens brødtekst */
 .subpage-hero__content p {
   max-width: 52ch;
   margin: 0;
@@ -339,7 +290,6 @@ p {
   line-height: 1.55;
 }
 
-/* Området med videoen */
 .subpage-hero__visual {
   position: relative;
   align-self: stretch;
@@ -347,7 +297,6 @@ p {
   overflow: visible;
 }
 
-/* Videoen er centreret og må løbe ud over kolonnen */
 .subpage-hero__visual video {
   position: absolute;
   top: 50%;
@@ -359,7 +308,7 @@ p {
   object-fit: contain;
 }
 
-/* Hero på tablet (højst 900px): lavere hero og mindre video */
+/* HERO PÅ TABLET (højst 900px) */
 @media (max-width: 900px) {
   .subpage-hero,
   .subpage-hero__grid {
@@ -378,7 +327,7 @@ p {
   }
 }
 
-/* Hero på mobil (højst 640px): tekst over video i én kolonne */
+/* HERO PÅ MOBIL (højst 640px): tekst over video */
 @media (max-width: 640px) {
   .subpage-hero {
     min-height: 0;
@@ -395,7 +344,6 @@ p {
     padding: 42px 0 4px;
   }
 
-  /* Videoområdet får fast højde og klipper videoen */
   .subpage-hero__visual {
     height: 260px;
     overflow: hidden;

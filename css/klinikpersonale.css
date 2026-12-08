@@ -1,30 +1,24 @@
 /* KLINIKPERSONALESIDEN */
 
-/* HERO */
-
-/* Billede bag heroen (--subpage-hero-* bruges af global.css) */
+/* HERO: baggrundsbillede (--subpage-hero-* bruges af global.css) */
 .clinic-hero {
   --subpage-hero-image: url("../files/klinikpersonale-hero.jpg");
   --subpage-hero-position: center 85%;
 }
 
-/* CE-MÆRKNING */
-
-/* Hele sektionen */
+/* CE-MÆRKNING: illustration og tekst */
 .clinic-approval {
   background: var(--white);
   padding: 45px 0 0;
   overflow: hidden;
 }
 
-/* To kolonner: illustration og tekst */
 .clinic-approval__grid {
   display: grid;
   grid-template-columns: 45% 55%;
   min-height: 350px;
 }
 
-/* Illustrationen */
 .clinic-approval__image {
   display: flex;
   justify-content: center;
@@ -38,7 +32,6 @@
   height: auto;
 }
 
-/* Teksten */
 .clinic-approval__content {
   align-self: center;
   padding: 35px 30px 60px 20px;
@@ -54,9 +47,7 @@
   max-width: 600px;
 }
 
-/* FORLØB */
-
-/* Sektionen med forløbets fem trin */
+/* FORLØB: sektion med overskrift */
 .clinic-process {
   background: #f3f5fa;
   padding-block: clamp(44px, 7vw, 88px);
@@ -66,9 +57,7 @@
   margin-bottom: clamp(24px, 3vw, 36px);
 }
 
-/* Tidslinje med tal */
-
-/* Billedet af tidslinjen (kun desktop) */
+/* FORLØB: tidslinjebillede med tal (kun desktop) */
 .clinic-process__visual {
   position: relative;
   width: 90.5%;
@@ -80,7 +69,6 @@
   height: auto;
 }
 
-/* Trinnets tal ligger oven på tidslinjen (fade-in via JS) */
 .clinic-process__number {
   position: absolute;
   top: 77.5%;
@@ -91,16 +79,13 @@
   z-index: 2;
 }
 
-/* Hvert tals vandrette placering */
 .clinic-process__number:nth-of-type(1) { left: 4.84%; }
 .clinic-process__number:nth-of-type(2) { left: 27.42%; }
 .clinic-process__number:nth-of-type(3) { left: 50%; }
 .clinic-process__number:nth-of-type(4) { left: 72.58%; }
 .clinic-process__number:nth-of-type(5) { left: 95.16%; }
 
-/* Trin */
-
-/* Fem kort ved siden af hinanden (liste uden punkter) */
+/* FORLØB: fem trinkort */
 .clinic-process__cards {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -111,7 +96,6 @@
   align-items: start;
 }
 
-/* Ét trinkort */
 .clinic-process__card {
   width: 100%;
   background: var(--white);
@@ -130,7 +114,7 @@
   line-height: 1.5;
 }
 
-/* Fade-in: JS tilføjer .har-indfading på listen og .er-synligt på kort og tal, ét ad gangen */
+/* FORLØB: fade-in af kort og tal (klasser sat af JS) */
 @media (prefers-reduced-motion: no-preference) {
   .clinic-process__cards.har-indfading .clinic-process__card,
   .clinic-process__number {
@@ -154,14 +138,12 @@
   }
 }
 
-/* Mobil (højst 640px): kompakt layout og lodret tidslinje */
+/* MOBIL (højst 640px): kompakt layout og lodret tidslinje */
 @media (max-width: 640px) {
-  /* Mindre sidemargener (kun på denne side) */
   .container {
     width: min(100% - 44px, 1120px);
   }
 
-  /* Hero: mørkere overlay og mindre tekst */
   .clinic-hero {
     background-image:
       linear-gradient(rgba(28, 40, 70, 0.68), rgba(28, 40, 70, 0.68)),
@@ -173,7 +155,6 @@
     padding: 18px 0 4px;
   }
 
-  /* CE-mærkning: én kolonne, illustrationen skjules */
   .clinic-approval {
     padding: 18px 0;
   }
@@ -191,7 +172,6 @@
     padding: 0;
   }
 
-  /* Mindre afstand under overskrifterne */
   .clinic-approval__content h2,
   .clinic-process__timeline h2,
   .faq-section h2 {
@@ -207,7 +187,6 @@
     display: none;
   }
 
-  /* Forløb: kompakt sektion, tidslinjebilledet skjules */
   .clinic-process {
     padding-block: 18px 22px;
   }
@@ -216,7 +195,7 @@
     display: none;
   }
 
-  /* Kortene bliver en lodret tidslinje med blå streg til venstre */
+  /* Kortene bliver en lodret tidslinje med blå streg */
   .clinic-process__cards {
     position: relative;
     grid-template-columns: 1fr;
@@ -226,7 +205,6 @@
     counter-reset: clinic-step;
   }
 
-  /* Den lodrette blå streg */
   .clinic-process__cards::before {
     position: absolute;
     top: 22px;
@@ -237,7 +215,6 @@
     content: "";
   }
 
-  /* Kort med nummereret pil-grafik (tal fra CSS-tæller) til venstre */
   .clinic-process__card {
     --clinic-step-svg-offset: 0px;
 
@@ -248,7 +225,6 @@
     counter-increment: clinic-step;
   }
 
-  /* Pil-grafik og tal */
   .clinic-process__card::before {
     position: absolute;
     top: 0;
@@ -266,7 +242,6 @@
     text-align: center;
   }
 
-  /* Hvilket udsnit af SVG-filen kort 2-5 viser */
   .clinic-process__card:nth-child(2) {
     --clinic-step-svg-offset: -72.82px;
   }
@@ -283,7 +258,6 @@
     --clinic-step-svg-offset: -291.28px;
   }
 
-  /* Mindre tekst i kortene */
   .clinic-process__card h3 {
     margin-bottom: 3px;
     font-size: 14px;

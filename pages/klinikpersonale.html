@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="da">
   <head>
+    <!-- HEAD: metadata, favikon, skrifttyper og stylesheets -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SelfBack | Klinikpersonale</title>
@@ -12,25 +13,23 @@
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/klinikpersonale.css">
     <link rel="stylesheet" href="../css/faq.css">
+    <link rel="stylesheet" href="../css/quiz.css">
   </head>
 
   <body>
     <!-- HEADER: logo og hovedmenu (burger-knap på mobil) -->
     <header class="site-header">
       <div class="container navbar">
-        <!-- Logo, linker til forsiden -->
         <a class="brand" href="../index.html" aria-label="SelfBack forsiden">
           <img src="../files/selfback-logo-color.svg" alt="">
         </a>
 
-        <!-- Burger-knap til mobilmenuen (styres af js/main.js) -->
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Åbn menu">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <!-- Navigation: den aktive side er markeret med class="active" -->
         <nav id="main-navigation" class="nav-links" aria-label="Hovednavigation">
           <a href="../index.html">Forside</a>
           <a href="borger.html">Borger</a>
@@ -44,7 +43,6 @@
       <!-- HERO: overskrift, tekst og video -->
       <section class="subpage-hero clinic-hero">
         <div class="container subpage-hero__grid">
-          <!-- Tekstkolonne -->
           <div class="subpage-hero__content">
             <h2>Er du klinikpersonale?</h2>
 
@@ -53,7 +51,6 @@
             </p>
           </div>
 
-          <!-- Video af appen -->
           <div class="subpage-hero__visual">
             <video autoplay loop muted playsinline preload="metadata"
               poster="../files/iphone-billede-transparent.png"
@@ -68,12 +65,10 @@
       <!-- CE-MÆRKNING: billede og tekst om godkendelser -->
       <section class="clinic-approval">
         <div class="container clinic-approval__grid">
-          <!-- Billede -->
           <div class="clinic-approval__image">
             <img src="../files/damemedtommelop.png" alt="">
           </div>
 
-          <!-- Tekst -->
           <div class="clinic-approval__content">
             <h2>CE-mærkning og godkendelser</h2>
 
@@ -96,7 +91,6 @@
           <div class="clinic-process__timeline">
             <h2>Sådan hjælper du borgeren i gang</h2>
 
-            <!-- Tidslinje-billede (kun desktop) med tallene 1-5 oven på -->
             <div class="clinic-process__visual">
               <img src="../files/trinfraettilfem.svg" alt="" aria-hidden="true">
 
@@ -107,7 +101,6 @@
               <span class="clinic-process__number number-5">5</span>
             </div>
 
-            <!-- TRIN: ét kort pr. trin i forløbet -->
             <ol class="clinic-process__cards" role="list">
               <li class="clinic-process__card">
                 <h3>Konsultation hos læge</h3>
@@ -185,7 +178,6 @@
             </p>
           </details>
 
-          <!-- Download-knapper -->
           <div class="faq-downloads">
             <a href="https://apps.apple.com/dk/app/selfback/id1599252333">
               <img src="../files/appstore-button.png" alt="Hent SelfBack i App Store" loading="lazy">
@@ -197,12 +189,32 @@
           </div>
         </div>
       </section>
+
+      <!-- QUIZ: øv svar på patientspørgsmål (js/quiz.js) -->
+      <section class="quiz" aria-labelledby="quiz-titel">
+        <div class="container">
+          <h2 id="quiz-titel">Øv dig: spørgsmål fra patienter</h2>
+
+          <div class="quiz-vaerktoej" hidden>
+            <p class="quiz-intro">
+              Test, hvordan du svarer på de spørgsmål, patienterne oftest stiller om SelfBack.
+              Vælg det svar, du mener passer bedst, og få svaret forklaret.
+            </p>
+
+            <p id="quiz-status-tekst" class="quiz-status-tekst" aria-live="polite"></p>
+            <div class="quiz-bar" role="progressbar" aria-label="Besvarede spørgsmål" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="quiz-bar__fyld"></div>
+            </div>
+
+            <div id="quiz-kort" class="quiz-kort" tabindex="-1"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- FOOTER: logo, sociale medier og linkkolonner -->
     <footer class="site-footer">
       <div class="container footer-grid">
-        <!-- Logo og sociale ikoner -->
         <div class="footer-brand">
           <div class="brand brand-light">
             <img src="../files/selfback-logo-white.png" alt="SelfBack">
@@ -219,20 +231,17 @@
             </span>
           </div>
         </div>
-        <!-- Kolonne: Firma -->
         <div class="footer-column">
           <h3>Firma</h3>
           <span>Om SelfBack</span>
           <span>Kontakt SelfBack</span>
           <span>Info</span>
         </div>
-        <!-- Kolonne: Ressourcer -->
         <div class="footer-column">
           <h3>Ressourcer</h3>
           <span>SelfBack Publikationer</span>
           <span>Gode Ressourcer</span>
         </div>
-        <!-- Kolonne: App -->
         <div class="footer-column">
           <h3>App</h3>
           <span>FAQ</span>
@@ -240,7 +249,6 @@
           <span>Tilgængelighed</span>
           <span>Erklæring</span>
         </div>
-        <!-- Kolonne: Site -->
         <div class="footer-column">
           <h3>Site</h3>
           <span>Privatlivspolitik</span>
@@ -253,5 +261,6 @@
     <script defer src="../js/main.js"></script>
     <script defer src="../js/klinikpersonale.js"></script>
     <script defer src="../js/faq.js"></script>
+    <script defer src="../js/quiz.js"></script>
   </body>
 </html>
